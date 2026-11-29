@@ -1,15 +1,15 @@
 {
-  "fetchedAt": "2026-11-28T03:18:56.543Z",
+  "fetchedAt": "2026-11-29T02:03:48.942Z",
   "login": "kandotrun",
   "totals": {
     "publicRepos": 82,
     "stars": 17,
     "followers": 46,
-    "commits": 4074,
-    "pullRequests": 295,
+    "commits": 4071,
+    "pullRequests": 296,
     "issues": 45,
     "reviews": 4,
-    "contributions": 16059
+    "contributions": 15986
   },
   "languages": [
     {
@@ -18,19 +18,19 @@
       "bytes": 24455222
     },
     {
+      "name": "Swift",
+      "color": "#F05138",
+      "bytes": 2593202
+    },
+    {
       "name": "Rust",
       "color": "#dea584",
       "bytes": 2279235
     },
     {
-      "name": "Swift",
-      "color": "#F05138",
-      "bytes": 2230432
-    },
-    {
       "name": "Python",
       "color": "#3572A5",
-      "bytes": 2146754
+      "bytes": 2189868
     },
     {
       "name": "HTML",
@@ -53,6 +53,11 @@
       "bytes": 63894
     },
     {
+      "name": "C",
+      "color": "#555555",
+      "bytes": 37097
+    },
+    {
       "name": "C++",
       "color": "#f34b7d",
       "bytes": 34290
@@ -65,7 +70,7 @@
     {
       "name": "Just",
       "color": "#384d54",
-      "bytes": 10732
+      "bytes": 11451
     },
     {
       "name": "Dockerfile",
@@ -74,22 +79,8 @@
     }
   ],
   "contributions": {
-    "total": 16059,
+    "total": 15986,
     "weeks": [
-      {
-        "days": [
-          {
-            "date": "2025-11-28",
-            "count": 77,
-            "level": 1
-          },
-          {
-            "date": "2025-11-29",
-            "count": 32,
-            "level": 1
-          }
-        ]
-      },
       {
         "days": [
           {
@@ -2113,8 +2104,17 @@
           },
           {
             "date": "2026-11-28",
-            "count": 7,
+            "count": 11,
             "level": 1
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-11-29",
+            "count": 0,
+            "level": 0
           }
         ]
       }
