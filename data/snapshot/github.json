@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T02:43:00.545Z",
+  "fetchedAt": "2026-12-01T09:55:51.642Z",
   "login": "kandotrun",
   "totals": {
     "publicRepos": 82,
@@ -9,7 +9,7 @@
     "pullRequests": 290,
     "issues": 45,
     "reviews": 4,
-    "contributions": 15949
+    "contributions": 15955
   },
   "languages": [
     {
@@ -79,15 +79,10 @@
     }
   ],
   "contributions": {
-    "total": 15949,
+    "total": 15955,
     "weeks": [
       {
         "days": [
-          {
-            "date": "2025-11-30",
-            "count": 0,
-            "level": 0
-          },
           {
             "date": "2025-12-01",
             "count": 5,
@@ -2089,7 +2084,7 @@
           },
           {
             "date": "2026-11-25",
-            "count": 10,
+            "count": 9,
             "level": 1
           },
           {
@@ -2118,8 +2113,13 @@
           },
           {
             "date": "2026-11-30",
-            "count": 0,
-            "level": 0
+            "count": 4,
+            "level": 1
+          },
+          {
+            "date": "2026-12-01",
+            "count": 3,
+            "level": 1
           }
         ]
       }
