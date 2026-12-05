@@ -298,11 +298,6 @@ export const profile: Profile = {
       src: "https://oura-arena.vercel.app/api/card/kan.svg",
       href: "https://github.com/kandotrun/oura-arena",
     },
-    {
-      alt: "Hermes tokens",
-      src: "https://raw.githubusercontent.com/kandotrun/hermes-symphony-token-card/main/public/hermes.svg?v=badge-20260521",
-      href: "https://github.com/kandotrun/hermes-symphony-token-card",
-    },
   ],
   website: "https://kan.run",
   zennUser: "nixo",

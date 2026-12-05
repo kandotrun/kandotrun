@@ -33,8 +33,7 @@ third-party image services that rate-limit or go down.
    phones, followed by `<p><br clear="all"></p>` — a bare `<br clear>` does not
    clear them in Safari/iOS). Regenerated daily; view counts come from yt-dlp
    listing the channel's Videos tab (no API key).
-5. **SENSORS** — existing external badges (Oura health card, Hermes tokens), on
-   one Markdown line.
+5. **SENSORS** — the external Oura health card badge, on one Markdown line.
 6. **WORK** (最近つくっているもの) — what is being built lately, as a list.
 7. **PRODUCTS** — Tashika, JRM, Voice2Agent with demo links.
 8. **HISTOGRAM** — language mix drawn like a camera histogram, plus an

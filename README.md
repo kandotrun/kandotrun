@@ -57,7 +57,7 @@ TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェント
 
 ### SENSORS <sub>センサー</sub>
 
-<a href="https://github.com/kandotrun/oura-arena"><img src="https://oura-arena.vercel.app/api/card/kan.svg" alt="Health Status"></a> <a href="https://github.com/kandotrun/hermes-symphony-token-card"><img src="https://raw.githubusercontent.com/kandotrun/hermes-symphony-token-card/main/public/hermes.svg?v=badge-20260521" alt="Hermes tokens"></a>
+<a href="https://github.com/kandotrun/oura-arena"><img src="https://oura-arena.vercel.app/api/card/kan.svg" alt="Health Status"></a>
 
 ### WORK <sub>最近つくっているもの</sub>
 
