@@ -28,9 +28,9 @@ const RAW_HEADERS = {
 const GENERATED_PICTURES = 3 + profile.featured.length;
 
 const WIDTHS = [
-  { label: "desktop", column: 846, viewport: { width: 1280, height: 900 }, framesPerRow: 3, cardsPerRow: 3 },
-  { label: "mid", column: 766, viewport: { width: 1200, height: 900 }, framesPerRow: 2, cardsPerRow: 3 },
-  { label: "phone", column: 311, viewport: { width: 393, height: 852 }, framesPerRow: 1, cardsPerRow: 1 },
+  { label: "desktop", column: 846, viewport: { width: 1280, height: 900 }, framesPerRow: 3 },
+  { label: "mid", column: 766, viewport: { width: 1200, height: 900 }, framesPerRow: 2 },
+  { label: "phone", column: 311, viewport: { width: 393, height: 852 }, framesPerRow: 1 },
 ] as const;
 
 function token(): string {
@@ -91,9 +91,8 @@ test("GitHub's sanitizer keeps every theme-aware <picture>", () => {
 });
 
 test("no soft line breaks: the API renders them as <br>, github.com's README view does not", () => {
-  // Every <br> the README means is inside a YouTube card cell or the float clear.
-  const outsideCells = html.replace(/<td[\s\S]*?<\/td>/g, "").match(/<br(?![^>]*clear)[^>]*>/g) ?? [];
-  expect(outsideCells).toEqual([]);
+  const breaks = html.match(/<br(?![^>]*clear)[^>]*>/g) ?? [];
+  expect(breaks).toEqual([]);
 });
 
 for (const scheme of ["dark", "light"] as const) {
@@ -125,7 +124,7 @@ for (const scheme of ["dark", "light"] as const) {
   }
 }
 
-for (const { label, column, viewport, framesPerRow, cardsPerRow } of WIDTHS) {
+for (const { label, column, viewport, framesPerRow } of WIDTHS) {
   test(`${label} contact sheet: ${framesPerRow} per row, only the last row may be short`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await open(page, "dark", column);
@@ -134,21 +133,5 @@ for (const { label, column, viewport, framesPerRow, cardsPerRow } of WIDTHS) {
     const rows = perRow(tops);
     expect(rows.slice(0, -1).every((n) => n === framesPerRow), `frames per row: ${rows.join(",")}`).toBe(true);
     expect(rows.at(-1) ?? 0).toBeLessThanOrEqual(framesPerRow);
-  });
-
-  test(`${label} YouTube cards: ${cardsPerRow} per row, next section below them`, async ({ page }) => {
-    await page.setViewportSize(viewport);
-    await open(page, "dark", column);
-    const boxes = await page.$$eval('table[align="left"]', (tables) =>
-      tables.map((t) => {
-        const r = t.getBoundingClientRect();
-        return { top: r.top, bottom: r.bottom };
-      }),
-    );
-    expect(boxes.length).toBeGreaterThan(0);
-    expect(perRow(boxes.map((b) => b.top))[0]).toBe(Math.min(cardsPerRow, boxes.length));
-    const lastBottom = Math.max(...boxes.map((b) => b.bottom));
-    const nextHeading = await page.locator("h3", { hasText: "SENSORS" }).boundingBox();
-    expect(nextHeading?.y ?? 0).toBeGreaterThanOrEqual(lastBottom);
   });
 }

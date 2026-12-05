@@ -54,7 +54,7 @@ export function renderReadme({ profile, feeds }: ReadmeInput): string {
     profile.intro,
     [heading("NOW", "いまやっていること"), "", ...profile.now.map((item) => `- ${item}`)].join("\n"),
     [heading("CONTACT SHEET", "つくったもの"), "", contactSheet(profile)].join("\n"),
-    media ? [heading("MEDIA", "新しい記事と人気の動画"), "", media].join("\n") : "",
+    media ? [heading("MEDIA", "新しい記事"), "", media].join("\n") : "",
     profile.badges.length
       ? [
           heading("SENSORS", "センサー"),

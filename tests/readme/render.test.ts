@@ -13,15 +13,7 @@ const feeds: FeedSnapshot = {
       publishedAt: "2026-10-01T09:00:00.000Z",
     },
   ],
-  youtube: [
-    {
-      id: "rRWcNvxJvfk",
-      title: "90万円のDGX SparkでDeepSeek V4を動かした結論",
-      url: "https://www.youtube.com/watch?v=rRWcNvxJvfk",
-      thumbnail: "https://i.ytimg.com/vi/rRWcNvxJvfk/mqdefault.jpg",
-      viewCount: 9539,
-    },
-  ],
+  youtube: [],
 };
 
 const readme = renderReadme({ profile, feeds });
@@ -67,10 +59,11 @@ describe("renderReadme", () => {
     }
   });
 
-  it("includes the Zenn articles and popular YouTube videos under MEDIA", () => {
-    expect(readme).toMatch(/^### MEDIA <sub>新しい記事と人気の動画<\/sub>$/m);
+  it("includes the Zenn articles under MEDIA, without the YouTube block", () => {
+    expect(readme).toMatch(/^### MEDIA <sub>新しい記事<\/sub>$/m);
     expect(readme).toContain("https://zenn.dev/nixo/articles/abc");
-    expect(readme).toContain("https://www.youtube.com/watch?v=rRWcNvxJvfk");
+    expect(readme).not.toContain("#### YouTube");
+    expect(readme).not.toContain("回再生");
   });
 
   it("keeps the existing badges as links", () => {

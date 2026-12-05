@@ -26,7 +26,7 @@ TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェント
 <a href="https://github.com/kandotrun/kururi-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/09-kururi-ai-dark.svg"><img src="assets/generated/frames/09-kururi-ai-light.svg" alt="Kururi AI — 横向き・逆さの写真を正す CLI" width="266"></picture></a>
 </p>
 
-### MEDIA <sub>新しい記事と人気の動画</sub>
+### MEDIA <sub>新しい記事</sub>
 
 #### Zenn <sub>新着記事</sub>
 
@@ -35,25 +35,6 @@ TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェント
 - `2026-05-27` · [【2026・夏最新版】皆様にGoogle CloudでのRAG・Embeddingの最強を、お伝えしたかった。](https://zenn.dev/fp16/articles/c3a080a68b3b59)
 - `2026-05-26` · [【調子いい!!】令和のスクレイピングは、これが良いと思う。【Perplexity Agent API】](https://zenn.dev/fp16/articles/58ae408cdd5539)
 - `2026-02-12` · [【2026年版】日本語RAGのEmbeddingモデル、結局どれが最強なのか？6構成で2000問ベンチマークした](https://zenn.dev/fp16/articles/aa48dcae23974e)
-
-#### YouTube <sub>再生数トップ 3</sub>
-
-<table align="left">
-<tr>
-<td width="246" valign="top"><a href="https://www.youtube.com/watch?v=vwBRNTa6gVY"><img src="https://i.ytimg.com/vi/vwBRNTa6gVY/mqdefault.jpg" width="219" alt="Mac mini品薄だけど、ローカルLLMは実用的じゃない【エンジニアの本音】"></a><br><sub>▶ 7.7万回再生</sub><br><a href="https://www.youtube.com/watch?v=vwBRNTa6gVY">Mac mini品薄だけど、ローカルLLMは実用的じゃない【エンジニアの本音】</a></td>
-</tr>
-</table>
-<table align="left">
-<tr>
-<td width="246" valign="top"><a href="https://www.youtube.com/watch?v=8FmOzkeUvJ8"><img src="https://i.ytimg.com/vi/8FmOzkeUvJ8/mqdefault.jpg" width="219" alt="3万円 vs 100万円 vs 300万円｜ローカルLLMはいくらあれば快適に動くのか検証してみた"></a><br><sub>▶ 4.8万回再生</sub><br><a href="https://www.youtube.com/watch?v=8FmOzkeUvJ8">3万円 vs 100万円 vs 300万円｜ローカルLLMはいくらあれば快適に動くのか検証してみた</a></td>
-</tr>
-</table>
-<table align="left">
-<tr>
-<td width="246" valign="top"><a href="https://www.youtube.com/watch?v=rRWcNvxJvfk"><img src="https://i.ytimg.com/vi/rRWcNvxJvfk/mqdefault.jpg" width="219" alt="90万円のDGX SparkでDeepSeek V4を動かした結論。MacBookでいい"></a><br><sub>▶ 1.1万回再生</sub><br><a href="https://www.youtube.com/watch?v=rRWcNvxJvfk">90万円のDGX SparkでDeepSeek V4を動かした結論。MacBookでいい</a></td>
-</tr>
-</table>
-<p><br clear="all"></p>
 
 ### SENSORS <sub>センサー</sub>
 

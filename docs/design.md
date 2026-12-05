@@ -27,12 +27,9 @@ third-party image services that rate-limit or go down.
    (`frames/NN-<id>-<theme>.svg`), each its own SVG wrapped in a link. All frames
    sit in one centred paragraph that wraps with the column: 3 per line at 846 px,
    2 at 590–806 px, 1 on phones (fixed rows of three left orphan frames).
-4. **MEDIA** — newest Zenn articles (Markdown list) and the three most viewed
-   regular YouTube videos (linked 320×180 `mqdefault` thumbnails with view counts,
-   each a floated `<table align="left">` card: 3 per row on desktop, stacked on
-   phones, followed by `<p><br clear="all"></p>` — a bare `<br clear>` does not
-   clear them in Safari/iOS). Regenerated daily; view counts come from yt-dlp
-   listing the channel's Videos tab (no API key).
+4. **MEDIA** — newest Zenn articles as a Markdown list, regenerated daily.
+   (The three most-viewed YouTube videos were dropped from the README on
+   2026-12-05; `data/snapshot/feeds.json` still carries them for now.)
 5. **SENSORS** — the external Oura health card badge, on one Markdown line.
 6. **WORK** (最近つくっているもの) — what is being built lately, as a list.
 7. **PRODUCTS** — Tashika, JRM, Voice2Agent with demo links.
@@ -118,9 +115,9 @@ src/cli/snapshot.ts  runs the fetchers
   profile page: README column 846 px (wide window), 766 px (~1200 px window)
   and 311 px (iPhone), 14 px text (`f5`). It asserts every image loads in the
   right theme, nothing overflows the column, the contact sheet has no orphan
-  frames, the next section starts below the YouTube cards, and the README has
-  no soft line breaks (the API's gfm mode renders them as `<br>`, github.com's
-  README view does not). Screenshots go to `.preview/e2e/`.
+  frames, and the README has no soft line breaks (the API's gfm mode renders
+  them as `<br>`, github.com's README view does not). Screenshots go to
+  `.preview/e2e/`.
 
 ## Publishing
 
