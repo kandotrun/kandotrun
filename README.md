@@ -4,7 +4,7 @@
 
 TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェントと Web プロダクトを 0→1 でつくっています。企画・実装・公開・運用まで一人で通すのが得意です。広島を拠点に、写真・映像・音を扱うクリエイティブなソフトウェアも並行して開発しています。
 
-### NOW <sub>いまやっていること</sub>
+### NOW
 
 - AI エージェントと Web プロダクトの 0→1 開発（TypeScript / Next.js / Hono / Cloudflare）
 - 新規プロダクトの立ち上げ支援（業務委託・フルリモート）
@@ -12,7 +12,7 @@ TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェント
 - YouTube 向けの自動編集 AI と映像制作
 - TeslaCam の同期再生・書き出し、DGX Spark でのローカル LLM 検証
 
-### CONTACT SHEET <sub>つくったもの</sub>
+### CONTACT SHEET
 
 <p align="center">
 <a href="https://giga-site.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/01-giga-site-dark.svg"><img src="assets/generated/frames/01-giga-site-light.svg" alt="ギガサイト便 — AI 生成 HTML を認証つき URL で共有" width="266"></picture></a>
@@ -26,9 +26,9 @@ TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェント
 <a href="https://github.com/kandotrun/kururi-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/09-kururi-ai-dark.svg"><img src="assets/generated/frames/09-kururi-ai-light.svg" alt="Kururi AI — 横向き・逆さの写真を正す CLI" width="266"></picture></a>
 </p>
 
-### MEDIA <sub>新しい記事</sub>
+### MEDIA
 
-#### Zenn <sub>新着記事</sub>
+#### Zenn
 
 - `2026-06-22` · [AI生成HTMLを「信頼せず」に配信する ― Cloudflare Workers + Hono で作る認証付きホスティングの設計](https://zenn.dev/nixo/articles/8f5807a6cefd36)
 - `2026-06-12` · [【国内最強(俺調べ)】「辛いラーメン」を「つらいラーメン」と読むTTSにキレて、日本語読み推定モデルを自作した【1268問ベンチマーク】](https://zenn.dev/nixo/articles/3139042d4034f2)
@@ -36,34 +36,34 @@ TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェント
 - `2026-05-26` · [【調子いい!!】令和のスクレイピングは、これが良いと思う。【Perplexity Agent API】](https://zenn.dev/fp16/articles/58ae408cdd5539)
 - `2026-02-12` · [【2026年版】日本語RAGのEmbeddingモデル、結局どれが最強なのか？6構成で2000問ベンチマークした](https://zenn.dev/fp16/articles/aa48dcae23974e)
 
-### SENSORS <sub>センサー</sub>
+### SENSORS
 
 <a href="https://github.com/kandotrun/oura-arena"><img src="https://oura-arena.vercel.app/api/card/kan.svg" alt="Health Status"></a>
 
-### WORK <sub>最近つくっているもの</sub>
+### WORK
 
 - [ギガサイト便](https://giga-site.com/) — HTML や zip をすぐに共有サイトとして公開できるサービス
 - [{TRAC}](https://apps.apple.com/us/app/trac-travel-memories/id6755861910) — 旅の記憶を残す iPhone アプリ
 - 月間約 500 万 PV 規模のクローズドな Web サービス群
 - AI エージェント、ユーティリティ、インターネットツールまわりの OSS
 
-### PRODUCTS <sub>プロダクト</sub>
+### PRODUCTS
 
 - **Tashika** — 日本語の技術口述や文字起こしを補正する API（[Demo](https://voice.2-38.com/demo)）
 - **JRM (Japanese Reading Model)** — 日本語の読み・発音・TTS 前処理のためのクローズドソースモデル（[Demo](https://jrm-demo.2-38.com/)）
 - **Voice2Agent** — 音声メモを Hermes、Claude Code、Codex、ChatGPT へ渡しやすいプロンプトに整えるデモ（[Demo](https://voice2agent.2-38.com/)）
 
-### HISTOGRAM <sub>使っている言語と活動量</sub>
+### HISTOGRAM
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg"><img src="assets/generated/stats-light.svg" alt="使用言語の比率と直近 1 年の活動量" width="100%"></picture>
 
-### CONTRIBUTION SCAN <sub>直近 1 年の草</sub>
+### CONTRIBUTION SCAN
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/contrib-dark.svg"><img src="assets/generated/contrib-light.svg" alt="直近 1 年のコントリビューションをスキャンするアニメーション" width="100%"></picture>
 
-### OSS <sub>オープンソース</sub>
+### OSS
 
-#### AI / エージェント
+#### AI / AGENTS
 
 - [reframe](https://github.com/kandotrun/reframe) — 変化を追える根拠と意思決定のワークスペース。PyTorch で学習し、ブラウザの WASM で推論（[Live](https://reframe.2-38.com)）
 - [r1-hermes](https://github.com/kandotrun/r1-hermes) — Rabbit R1 から Hermes Agent を安全に使うためのゲートウェイアダプター
@@ -71,7 +71,7 @@ TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェント
 - [we-are-agents](https://github.com/kandotrun/we-are-agents) — 自前のリレーで AI エージェントをつなぐ（Python、MCP、iroh）
 - [hermes-video-understanding](https://github.com/kandotrun/hermes-video-understanding) — 映像解析と文字起こしを組み合わせて動画を理解する Python ツール
 
-#### ツール / アプリ
+#### TOOLS / APPS
 
 - [traceglass](https://github.com/kandotrun/traceglass) — Rust、GPUI Kit、WebAssembly でつくったブラウザイベントエクスプローラー（[Live](https://traceglass.2-38.com)）
 - [life-atlas](https://github.com/kandotrun/life-atlas) — Google Timeline のエクスポートを地図とタイムラインでローカル閲覧するダッシュボード

@@ -31,7 +31,7 @@ third-party image services that rate-limit or go down.
    (The three most-viewed YouTube videos were dropped from the README on
    2026-12-05; `data/snapshot/feeds.json` still carries them for now.)
 5. **SENSORS** — the external Oura health card badge, on one Markdown line.
-6. **WORK** (最近つくっているもの) — what is being built lately, as a list.
+6. **WORK** — what is being built lately, as a list.
 7. **PRODUCTS** — Tashika, JRM, Voice2Agent with demo links.
 8. **HISTOGRAM** — language mix drawn like a camera histogram, plus an
    exposure-meter style activity readout. Regenerated daily.
@@ -43,6 +43,11 @@ Layout revised 2026-12-05: the sheet was trimmed from seventeen frames to nine
 strongest Web / AI / Cloudflare works (the rest moved into the OSS list) and
 MEDIA, WORK and PRODUCTS moved above the stats panels, so the Zenn articles and
 products a CTO came from a DM to read sit near the top.
+
+Headings are English-only (`### NOW`, `### CONTACT SHEET`, `#### Zenn`), with no
+Japanese `<sub>...</sub>` subtitles: the iOS GitHub app drew those below the
+heading baseline as a step (2026-12-05). OSS categories follow the same rule
+(`#### AI / AGENTS`, `#### TOOLS / APPS`).
 
 Content rules: no job titles, company names, age or family details in the
 README (GitHub's sidebar already shows the company). Only public facts.

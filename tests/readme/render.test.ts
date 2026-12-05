@@ -60,10 +60,21 @@ describe("renderReadme", () => {
   });
 
   it("includes the Zenn articles under MEDIA, without the YouTube block", () => {
-    expect(readme).toMatch(/^### MEDIA <sub>新しい記事<\/sub>$/m);
+    expect(readme).toMatch(/^### MEDIA$/m);
     expect(readme).toContain("https://zenn.dev/nixo/articles/abc");
     expect(readme).not.toContain("#### YouTube");
     expect(readme).not.toContain("回再生");
+  });
+
+  it("uses English-only headings with no <sub> subtitles (they sat below the baseline in the iOS GitHub app)", () => {
+    expect(readme).not.toContain("<sub>");
+    const headings = readme.match(/^### .+$/gm) ?? [];
+    for (const line of headings) expect(line).toMatch(/^### [A-Z][A-Z ]*$/);
+    for (const title of ["NOW", "CONTACT SHEET", "MEDIA", "SENSORS", "WORK", "PRODUCTS", "HISTOGRAM", "CONTRIBUTION SCAN", "OSS"]) {
+      expect(headings).toContain(`### ${title}`);
+    }
+    expect(readme).toContain("#### Zenn");
+    for (const category of profile.oss) expect(readme).toContain(`#### ${category.title}`);
   });
 
   it("keeps the existing badges as links", () => {

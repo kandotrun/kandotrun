@@ -148,7 +148,7 @@ export const profile: Profile = {
   ],
   oss: [
     {
-      title: "AI / エージェント",
+      title: "AI / AGENTS",
       entries: [
         {
           name: "reframe",
@@ -179,7 +179,7 @@ export const profile: Profile = {
       ],
     },
     {
-      title: "ツール / アプリ",
+      title: "TOOLS / APPS",
       entries: [
         {
           name: "traceglass",

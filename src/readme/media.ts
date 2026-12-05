@@ -44,5 +44,5 @@ function zennList(items: readonly FeedItem[]): string {
 
 export function renderMedia(feeds: FeedSnapshot): string {
   if (feeds.zenn.length === 0) return "";
-  return [`#### Zenn <sub>新着記事</sub>`, zennList(feeds.zenn)].join("\n\n");
+  return [`#### Zenn`, zennList(feeds.zenn)].join("\n\n");
 }

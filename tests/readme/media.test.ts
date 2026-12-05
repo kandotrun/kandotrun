@@ -30,7 +30,7 @@ describe("renderMedia", () => {
   it("lists Zenn articles as `YYYY-MM-DD` · [title](url), dated in Japan time", () => {
     expect(md).toBe(
       [
-        "#### Zenn <sub>新着記事</sub>",
+        "#### Zenn",
         "",
         "- `2026-06-22` · [AI生成HTMLを「信頼せず」に配信する](https://zenn.dev/nixo/articles/8f5807a6cefd36)",
         "- `2026-06-12` · [日本語読み推定モデルを自作した](https://zenn.dev/nixo/articles/3139042d4034f2)",
@@ -43,8 +43,8 @@ describe("renderMedia", () => {
   });
 
   it("writes plain Markdown only: no HTML cards and no trailing spaces for stray line breaks", () => {
-    expect(md).not.toMatch(/<(table|br|img|p)\b/);
-    expect(md).toMatch(/#### Zenn[^\n]*\n\n- /);
+    expect(md).not.toMatch(/<(table|br|img|p|sub)\b/);
+    expect(md).toMatch(/#### Zenn\n\n- /);
     expect(md).not.toMatch(/ {2,}$/m);
     expect(md.endsWith("\n")).toBe(false);
   });
