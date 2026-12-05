@@ -22,9 +22,8 @@ TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェント
 <a href="https://github.com/kandotrun/x-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/05-x-mcp-dark.svg"><img src="assets/generated/frames/05-x-mcp-light.svg" alt="x-mcp — X を検索・取得する read-only MCP" width="266"></picture></a>
 <a href="https://github.com/kandotrun/afterimage-app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/06-afterimage-app-dark.svg"><img src="assets/generated/frames/06-afterimage-app-light.svg" alt="Afterimage — 動画を検索できる iOS ライフログ" width="266"></picture></a>
 <a href="https://jrm-demo.2-38.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/07-jrm-dark.svg"><img src="assets/generated/frames/07-jrm-light.svg" alt="Japanese Reading Model — 日本語の読み・発音・TTS 前処理モデル" width="266"></picture></a>
-<a href="https://github.com/kandotrun/hermes-video-understanding"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/08-hermes-video-understanding-dark.svg"><img src="assets/generated/frames/08-hermes-video-understanding-light.svg" alt="Hermes Video Understanding — 映像解析と文字起こしで動画を理解" width="266"></picture></a>
-<a href="https://github.com/kandotrun/by-human"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/09-by-human-dark.svg"><img src="assets/generated/frames/09-by-human-light.svg" alt="BY (HUMAN) — OpenClaw の 8 か月前に作った自律 AI エージェント" width="266"></picture></a>
-<a href="https://github.com/kandotrun/kururi-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/10-kururi-ai-dark.svg"><img src="assets/generated/frames/10-kururi-ai-light.svg" alt="Kururi AI — 横向き・逆さの写真を正す CLI" width="266"></picture></a>
+<a href="https://github.com/kandotrun/by-human"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/08-by-human-dark.svg"><img src="assets/generated/frames/08-by-human-light.svg" alt="BY (HUMAN) — OpenClaw の 8 か月前に作った自律 AI エージェント" width="266"></picture></a>
+<a href="https://github.com/kandotrun/kururi-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/09-kururi-ai-dark.svg"><img src="assets/generated/frames/09-kururi-ai-light.svg" alt="Kururi AI — 横向き・逆さの写真を正す CLI" width="266"></picture></a>
 </p>
 
 ### MEDIA <sub>新しい記事と人気の動画</sub>
@@ -89,6 +88,7 @@ TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェント
 - [r1-hermes](https://github.com/kandotrun/r1-hermes) — Rabbit R1 から Hermes Agent を安全に使うためのゲートウェイアダプター
 - [gemini-indoor-localization](https://github.com/kandotrun/gemini-indoor-localization) — Gemini Embedding 2 を使った参照画像ベースの屋内位置推定
 - [we-are-agents](https://github.com/kandotrun/we-are-agents) — 自前のリレーで AI エージェントをつなぐ（Python、MCP、iroh）
+- [hermes-video-understanding](https://github.com/kandotrun/hermes-video-understanding) — 映像解析と文字起こしを組み合わせて動画を理解する Python ツール
 
 #### ツール / アプリ
 
