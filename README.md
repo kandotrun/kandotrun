@@ -2,45 +2,30 @@
 
 <a href="https://kan.run"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/hero-dark.svg"><img src="assets/generated/hero-light.svg" alt="Kan Ninomiya — software engineer &amp; product builder in Hiroshima, JP. 写真の上で AF 枠と検出ボックスが動くビューファインダー" width="100%"></picture></a>
 
-広島を拠点に、AI エージェント、Web サービス、開発者向けツール、写真・映像・音を扱うソフトウェアをつくっています。思いついたものをすばやく形にして、企画から実装、公開、運用まで自分で進めるのが好きです。
+TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェントと Web プロダクトを 0→1 でつくっています。企画・実装・公開・運用まで一人で通すのが得意です。広島を拠点に、写真・映像・音を扱うクリエイティブなソフトウェアも並行して開発しています。
 
 ### NOW <sub>いまやっていること</sub>
 
-- YouTube 向けの自動編集 AI と映像制作
+- AI エージェントと Web プロダクトの 0→1 開発（TypeScript / Next.js / Hono / Cloudflare）
+- 新規プロダクトの立ち上げ支援（業務委託・フルリモート）
 - 動画の映像解析と音声文字起こしを組み合わせる AI ツール
-- TeslaCam 映像の整理・同期再生・合成動画出力
-- DGX Spark を使ったローカル LLM の実用検証
-- AI エージェントと小さな公開プロダクト
+- YouTube 向けの自動編集 AI と映像制作
+- TeslaCam の同期再生・書き出し、DGX Spark でのローカル LLM 検証
 
 ### CONTACT SHEET <sub>つくったもの</sub>
 
 <p align="center">
 <a href="https://giga-site.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/01-giga-site-dark.svg"><img src="assets/generated/frames/01-giga-site-light.svg" alt="ギガサイト便 — AI 生成 HTML を認証つき URL で共有" width="266"></picture></a>
-<a href="https://github.com/kandotrun/afterimage-app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/02-afterimage-app-dark.svg"><img src="assets/generated/frames/02-afterimage-app-light.svg" alt="Afterimage — 動画を検索できる iOS ライフログ" width="266"></picture></a>
-<a href="https://github.com/kandotrun/kururi-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/03-kururi-ai-dark.svg"><img src="assets/generated/frames/03-kururi-ai-light.svg" alt="Kururi AI — 横向き・逆さの写真を正す CLI" width="266"></picture></a>
-<a href="https://txt.2-38.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/04-txt-dark.svg"><img src="assets/generated/frames/04-txt-light.svg" alt="txt — パスキーで暗号化した 1 枚のテキスト" width="266"></picture></a>
-<a href="https://human-required-blog.2-38.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/05-human-required-blog-dark.svg"><img src="assets/generated/frames/05-human-required-blog-light.svg" alt="Human Required Blog — World ID で人間だけが読めるブログ" width="266"></picture></a>
-<a href="https://github.com/mukumo/tamago-muku"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/06-tamago-muku-dark.svg"><img src="assets/generated/frames/06-tamago-muku-light.svg" alt="tamago-muku — 携帯ゲーム機で暮らす Rust 製ペット" width="266"></picture></a>
-<a href="https://github.com/kandotrun/teslacam-viewer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/07-teslacam-viewer-dark.svg"><img src="assets/generated/frames/07-teslacam-viewer-light.svg" alt="TeslaCam Viewer — 6 カメラ同期再生と合成動画の書き出し" width="266"></picture></a>
-<a href="https://send.2-38.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/08-send-dark.svg"><img src="assets/generated/frames/08-send-light.svg" alt="send — 端末で暗号化して渡すファイル転送" width="266"></picture></a>
-<a href="https://github.com/kandotrun/hermes-video-understanding"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/09-hermes-video-understanding-dark.svg"><img src="assets/generated/frames/09-hermes-video-understanding-light.svg" alt="Hermes Video Understanding — 映像解析と文字起こしで動画を理解" width="266"></picture></a>
-<a href="https://github.com/kandotrun/x-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/10-x-mcp-dark.svg"><img src="assets/generated/frames/10-x-mcp-light.svg" alt="x-mcp — X を検索・取得する read-only MCP" width="266"></picture></a>
-<a href="https://jrm-demo.2-38.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/11-jrm-dark.svg"><img src="assets/generated/frames/11-jrm-light.svg" alt="Japanese Reading Model — 日本語の読み・発音・TTS 前処理モデル" width="266"></picture></a>
-<a href="https://github.com/kandotrun/supercamera"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/12-supercamera-dark.svg"><img src="assets/generated/frames/12-supercamera-light.svg" alt="SuperCamera — 独自 USB 内視鏡カメラを MJPEG 配信" width="266"></picture></a>
-<a href="https://github.com/kandotrun/r2-mountain"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/13-r2-mountain-dark.svg"><img src="assets/generated/frames/13-r2-mountain-light.svg" alt="R2 Mountain — R2 を Finder にマウントする Mac アプリ" width="266"></picture></a>
-<a href="https://github.com/kandotrun/voiceinput"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/14-voiceinput-dark.svg"><img src="assets/generated/frames/14-voiceinput-light.svg" alt="voiceinput — 右 Option で話して挿入する Mac 音声入力" width="266"></picture></a>
-<a href="https://github.com/kandotrun/by-human"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/15-by-human-dark.svg"><img src="assets/generated/frames/15-by-human-light.svg" alt="BY (HUMAN) — OpenClaw の 8 か月前に作った自律 AI エージェント" width="266"></picture></a>
-<a href="https://github.com/kandotrun/we-are-agents"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/16-we-are-agents-dark.svg"><img src="assets/generated/frames/16-we-are-agents-light.svg" alt="We Are Agents — 自前のリレーで AI エージェントをつなぐ" width="266"></picture></a>
-<a href="https://github.com/kandotrun/oh-my-openclaw-ios"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/17-oh-my-openclaw-ios-dark.svg"><img src="assets/generated/frames/17-oh-my-openclaw-ios-light.svg" alt="Oh My OpenClaw — OpenClaw と話すネイティブ iOS アプリ" width="266"></picture></a>
+<a href="https://txt.2-38.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/02-txt-dark.svg"><img src="assets/generated/frames/02-txt-light.svg" alt="txt — パスキーで暗号化した 1 枚のテキスト" width="266"></picture></a>
+<a href="https://send.2-38.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/03-send-dark.svg"><img src="assets/generated/frames/03-send-light.svg" alt="send — 端末で暗号化して渡すファイル転送" width="266"></picture></a>
+<a href="https://human-required-blog.2-38.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/04-human-required-blog-dark.svg"><img src="assets/generated/frames/04-human-required-blog-light.svg" alt="Human Required Blog — World ID で人間だけが読めるブログ" width="266"></picture></a>
+<a href="https://github.com/kandotrun/x-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/05-x-mcp-dark.svg"><img src="assets/generated/frames/05-x-mcp-light.svg" alt="x-mcp — X を検索・取得する read-only MCP" width="266"></picture></a>
+<a href="https://github.com/kandotrun/afterimage-app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/06-afterimage-app-dark.svg"><img src="assets/generated/frames/06-afterimage-app-light.svg" alt="Afterimage — 動画を検索できる iOS ライフログ" width="266"></picture></a>
+<a href="https://jrm-demo.2-38.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/07-jrm-dark.svg"><img src="assets/generated/frames/07-jrm-light.svg" alt="Japanese Reading Model — 日本語の読み・発音・TTS 前処理モデル" width="266"></picture></a>
+<a href="https://github.com/kandotrun/hermes-video-understanding"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/08-hermes-video-understanding-dark.svg"><img src="assets/generated/frames/08-hermes-video-understanding-light.svg" alt="Hermes Video Understanding — 映像解析と文字起こしで動画を理解" width="266"></picture></a>
+<a href="https://github.com/kandotrun/by-human"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/09-by-human-dark.svg"><img src="assets/generated/frames/09-by-human-light.svg" alt="BY (HUMAN) — OpenClaw の 8 か月前に作った自律 AI エージェント" width="266"></picture></a>
+<a href="https://github.com/kandotrun/kururi-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/frames/10-kururi-ai-dark.svg"><img src="assets/generated/frames/10-kururi-ai-light.svg" alt="Kururi AI — 横向き・逆さの写真を正す CLI" width="266"></picture></a>
 </p>
-
-### HISTOGRAM <sub>使っている言語と活動量</sub>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg"><img src="assets/generated/stats-light.svg" alt="使用言語の比率と直近 1 年の活動量" width="100%"></picture>
-
-### CONTRIBUTION SCAN <sub>直近 1 年の草</sub>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/contrib-dark.svg"><img src="assets/generated/contrib-light.svg" alt="直近 1 年のコントリビューションをスキャンするアニメーション" width="100%"></picture>
 
 ### MEDIA <sub>新しい記事と人気の動画</sub>
 
@@ -88,6 +73,14 @@
 - **JRM (Japanese Reading Model)** — 日本語の読み・発音・TTS 前処理のためのクローズドソースモデル（[Demo](https://jrm-demo.2-38.com/)）
 - **Voice2Agent** — 音声メモを Hermes、Claude Code、Codex、ChatGPT へ渡しやすいプロンプトに整えるデモ（[Demo](https://voice2agent.2-38.com/)）
 
+### HISTOGRAM <sub>使っている言語と活動量</sub>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg"><img src="assets/generated/stats-light.svg" alt="使用言語の比率と直近 1 年の活動量" width="100%"></picture>
+
+### CONTRIBUTION SCAN <sub>直近 1 年の草</sub>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/contrib-dark.svg"><img src="assets/generated/contrib-light.svg" alt="直近 1 年のコントリビューションをスキャンするアニメーション" width="100%"></picture>
+
 ### OSS <sub>オープンソース</sub>
 
 #### AI / エージェント
@@ -95,6 +88,7 @@
 - [reframe](https://github.com/kandotrun/reframe) — 変化を追える根拠と意思決定のワークスペース。PyTorch で学習し、ブラウザの WASM で推論（[Live](https://reframe.2-38.com)）
 - [r1-hermes](https://github.com/kandotrun/r1-hermes) — Rabbit R1 から Hermes Agent を安全に使うためのゲートウェイアダプター
 - [gemini-indoor-localization](https://github.com/kandotrun/gemini-indoor-localization) — Gemini Embedding 2 を使った参照画像ベースの屋内位置推定
+- [we-are-agents](https://github.com/kandotrun/we-are-agents) — 自前のリレーで AI エージェントをつなぐ（Python、MCP、iroh）
 
 #### ツール / アプリ
 
@@ -103,6 +97,12 @@
 - [tapo-care-backup](https://github.com/kandotrun/tapo-care-backup) — 自分の Tapo Care クラウド録画をバックアップする非公式 CLI / watcher
 - [koreka](https://github.com/kandotrun/koreka) — 次に何をするかを決めるリアルタイムカード投票 PWA
 - [kaiwa](https://github.com/kandotrun/kaiwa) — Cloudflare Workers と WebRTC でつくるプログラマブルネットワーク
+- [teslacam-viewer](https://github.com/kandotrun/teslacam-viewer) — TeslaCam の 6 カメラ同期再生と合成動画の書き出し
+- [voiceinput](https://github.com/kandotrun/voiceinput) — 右 Option で話して挿入する Mac 音声入力
+- [oh-my-openclaw-ios](https://github.com/kandotrun/oh-my-openclaw-ios) — OpenClaw と話すネイティブ iOS アプリ
+- [r2-mountain](https://github.com/kandotrun/r2-mountain) — R2 を Finder にマウントする Mac アプリ
+- [supercamera](https://github.com/kandotrun/supercamera) — 独自 USB 内視鏡カメラを MJPEG 配信する C++ ツール
+- [tamago-muku](https://github.com/mukumo/tamago-muku) — 携帯ゲーム機で暮らす Rust 製ペット
 
 <details>
 <summary>アーカイブ済み</summary>

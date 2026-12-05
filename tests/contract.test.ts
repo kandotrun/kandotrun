@@ -18,8 +18,9 @@ describe("profile contract", () => {
   });
 
   it("puts every pinned repository on the contact sheet", () => {
+    // The sheet is curated to nine frames; tamago-muku moved to the OSS list when it was trimmed.
     const ids = profile.featured.map((p) => p.id);
-    for (const pinned of ["afterimage-app", "kururi-ai", "giga-site", "txt", "human-required-blog", "tamago-muku"]) {
+    for (const pinned of ["afterimage-app", "kururi-ai", "giga-site", "txt", "human-required-blog", "jrm"]) {
       expect(ids).toContain(pinned);
     }
   });

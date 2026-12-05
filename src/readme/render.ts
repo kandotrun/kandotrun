@@ -54,12 +54,6 @@ export function renderReadme({ profile, feeds }: ReadmeInput): string {
     profile.intro,
     [heading("NOW", "いまやっていること"), "", ...profile.now.map((item) => `- ${item}`)].join("\n"),
     [heading("CONTACT SHEET", "つくったもの"), "", contactSheet(profile)].join("\n"),
-    [heading("HISTOGRAM", "使っている言語と活動量"), "", picture("stats", "使用言語の比率と直近 1 年の活動量")].join("\n"),
-    [
-      heading("CONTRIBUTION SCAN", "直近 1 年の草"),
-      "",
-      picture("contrib", "直近 1 年のコントリビューションをスキャンするアニメーション"),
-    ].join("\n"),
     media ? [heading("MEDIA", "新しい記事と人気の動画"), "", media].join("\n") : "",
     profile.badges.length
       ? [
@@ -74,6 +68,12 @@ export function renderReadme({ profile, feeds }: ReadmeInput): string {
       heading("PRODUCTS", "プロダクト"),
       "",
       ...profile.products.map((p) => `- **${p.name}** — ${p.summary}${p.demo ? `（[Demo](${p.demo})）` : ""}`),
+    ].join("\n"),
+    [heading("HISTOGRAM", "使っている言語と活動量"), "", picture("stats", "使用言語の比率と直近 1 年の活動量")].join("\n"),
+    [
+      heading("CONTRIBUTION SCAN", "直近 1 年の草"),
+      "",
+      picture("contrib", "直近 1 年のコントリビューションをスキャンするアニメーション"),
     ].join("\n"),
     [
       heading("OSS", "オープンソース"),

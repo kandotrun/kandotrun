@@ -23,24 +23,30 @@ third-party image services that rate-limit or go down.
    `KAN NINOMIYA▍` typed in. Dark = viewfinder, light = print with crop marks.
    Selected from three competing concepts by a three-judge panel.
 2. Intro paragraph + **NOW** list (Japanese).
-3. **CONTACT SHEET** — twelve featured projects as 35mm film frames
+3. **CONTACT SHEET** — nine featured projects as 35mm film frames
    (`frames/NN-<id>-<theme>.svg`), each its own SVG wrapped in a link. All frames
    sit in one centred paragraph that wraps with the column: 3 per line at 846 px,
    2 at 590–806 px, 1 on phones (fixed rows of three left orphan frames).
-4. **HISTOGRAM** — language mix drawn like a camera histogram, plus an
-   exposure-meter style activity readout. Regenerated daily.
-5. **CONTRIBUTION SCAN** — contribution grid "develops" under a scan line;
-   an AF box locks onto the busiest week. Regenerated daily.
-6. **MEDIA** — newest Zenn articles (Markdown list) and the three most viewed
+4. **MEDIA** — newest Zenn articles (Markdown list) and the three most viewed
    regular YouTube videos (linked 320×180 `mqdefault` thumbnails with view counts,
    each a floated `<table align="left">` card: 3 per row on desktop, stacked on
    phones, followed by `<p><br clear="all"></p>` — a bare `<br clear>` does not
    clear them in Safari/iOS). Regenerated daily; view counts come from yt-dlp
    listing the channel's Videos tab (no API key).
-7. **SENSORS** — existing external badges (Oura health card, Hermes tokens), on
+5. **SENSORS** — existing external badges (Oura health card, Hermes tokens), on
    one Markdown line.
-8. **WORK** (最近つくっているもの) — what is being built lately, as a list.
-9. Products, OSS by category, archived OSS in `<details>`.
+6. **WORK** (最近つくっているもの) — what is being built lately, as a list.
+7. **PRODUCTS** — Tashika, JRM, Voice2Agent with demo links.
+8. **HISTOGRAM** — language mix drawn like a camera histogram, plus an
+   exposure-meter style activity readout. Regenerated daily.
+9. **CONTRIBUTION SCAN** — contribution grid "develops" under a scan line;
+   an AF box locks onto the busiest week. Regenerated daily.
+10. **OSS** by category, archived OSS in `<details>`.
+
+Layout revised 2026-12-05: the sheet was trimmed from seventeen frames to nine
+strongest Web / AI / Cloudflare works (the rest moved into the OSS list) and
+MEDIA, WORK and PRODUCTS moved above the stats panels, so the Zenn articles and
+products a CTO came from a DM to read sit near the top.
 
 Content rules: no job titles, company names, age or family details in the
 README (GitHub's sidebar already shows the company). Only public facts.
