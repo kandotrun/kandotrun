@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T13:06:17.168Z",
+  "fetchedAt": "2026-12-06T02:19:35.637Z",
   "login": "kandotrun",
   "totals": {
     "publicRepos": 82,
@@ -9,13 +9,13 @@
     "pullRequests": 290,
     "issues": 45,
     "reviews": 4,
-    "contributions": 15914
+    "contributions": 15902
   },
   "languages": [
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "bytes": 24455222
+      "bytes": 24446523
     },
     {
       "name": "Swift",
@@ -79,22 +79,8 @@
     }
   ],
   "contributions": {
-    "total": 15914,
+    "total": 15902,
     "weeks": [
-      {
-        "days": [
-          {
-            "date": "2025-12-05",
-            "count": 12,
-            "level": 1
-          },
-          {
-            "date": "2025-12-06",
-            "count": 0,
-            "level": 0
-          }
-        ]
-      },
       {
         "days": [
           {
@@ -2120,6 +2106,15 @@
             "date": "2026-12-05",
             "count": 5,
             "level": 1
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-12-06",
+            "count": 0,
+            "level": 0
           }
         ]
       }
