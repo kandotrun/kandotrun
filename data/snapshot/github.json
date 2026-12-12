@@ -1,21 +1,21 @@
 {
-  "fetchedAt": "2026-12-10T09:33:49.201Z",
+  "fetchedAt": "2026-12-12T11:03:43.695Z",
   "login": "kandotrun",
   "totals": {
-    "publicRepos": 82,
+    "publicRepos": 93,
     "stars": 17,
     "followers": 47,
-    "commits": 4053,
+    "commits": 4089,
     "pullRequests": 290,
     "issues": 45,
     "reviews": 4,
-    "contributions": 16000
+    "contributions": 16019
   },
   "languages": [
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "bytes": 24446523
+      "bytes": 25949569
     },
     {
       "name": "Swift",
@@ -79,20 +79,10 @@
     }
   ],
   "contributions": {
-    "total": 16000,
+    "total": 16019,
     "weeks": [
       {
         "days": [
-          {
-            "date": "2025-12-10",
-            "count": 18,
-            "level": 1
-          },
-          {
-            "date": "2025-12-11",
-            "count": 10,
-            "level": 1
-          },
           {
             "date": "2025-12-12",
             "count": 8,
@@ -226,7 +216,7 @@
         "days": [
           {
             "date": "2026-01-04",
-            "count": 4,
+            "count": 3,
             "level": 1
           },
           {
@@ -348,7 +338,7 @@
           },
           {
             "date": "2026-01-26",
-            "count": 25,
+            "count": 24,
             "level": 1
           },
           {
@@ -368,7 +358,7 @@
           },
           {
             "date": "2026-01-30",
-            "count": 25,
+            "count": 24,
             "level": 1
           },
           {
@@ -387,7 +377,7 @@
           },
           {
             "date": "2026-02-02",
-            "count": 40,
+            "count": 39,
             "level": 1
           },
           {
@@ -426,7 +416,7 @@
           },
           {
             "date": "2026-02-09",
-            "count": 18,
+            "count": 17,
             "level": 1
           },
           {
@@ -514,7 +504,7 @@
           },
           {
             "date": "2026-02-25",
-            "count": 41,
+            "count": 40,
             "level": 1
           },
           {
@@ -582,7 +572,7 @@
           },
           {
             "date": "2026-03-09",
-            "count": 83,
+            "count": 81,
             "level": 1
           },
           {
@@ -592,12 +582,12 @@
           },
           {
             "date": "2026-03-11",
-            "count": 40,
+            "count": 39,
             "level": 1
           },
           {
             "date": "2026-03-12",
-            "count": 48,
+            "count": 46,
             "level": 1
           },
           {
@@ -2119,6 +2109,16 @@
           {
             "date": "2026-12-10",
             "count": 22,
+            "level": 1
+          },
+          {
+            "date": "2026-12-11",
+            "count": 57,
+            "level": 1
+          },
+          {
+            "date": "2026-12-12",
+            "count": 1,
             "level": 1
           }
         ]
