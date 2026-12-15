@@ -36,6 +36,10 @@ export function createFsAssetLoader(root: string): AssetLoader {
   };
 
   return {
+    async frames(id) {
+      if (!/^(chat-(dark|light)|satoyama|shiomi)$/.test(id)) throw new Error("Unknown frame atlas");
+      return dataUri("image/webp", await readFile(join(root, "assets/showcase", id + "-frames.webp")));
+    },
     async fontCss(role, text) {
       const spec = FONTS[role];
       // Always include space and basic punctuation so layout never falls back mid-word.

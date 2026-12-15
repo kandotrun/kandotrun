@@ -26,7 +26,9 @@ const RAW_HEADERS = {
   "x-content-type-options": "nosniff",
 };
 const { zenn } = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds.json", "utf8")));
-const GENERATED_PICTURES = zenn.length ? 24 : 23;
+const BUBBLES = zenn.length ? 24 : 23;
+const LABELS = 40 + zenn.length;
+const GENERATED_PICTURES = BUBBLES + LABELS + 3;
 
 const WIDTHS = [
   { label: "desktop", column: 846, viewport: { width: 1280, height: 900 } },
@@ -108,7 +110,7 @@ for (const scheme of ["dark", "light"] as const) {
       expect(local.length).toBe(GENERATED_PICTURES);
       for (const img of local) expect(new URL(img.src).pathname.endsWith(`-${scheme}.svg`), img.src).toBe(true);
 
-      expect(images.some(img => img.src.endsWith(`/chat-${scheme}.webp`))).toBe(true);
+      expect(new Set(images.map(img => new URL(img.src).pathname)).size).toBe(1);
       expect(await page.locator("a[href*='zenn.dev/'][href*='/articles/']:visible").count()).toBe(zenn.length);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       expect(await page.locator("a:not(:visible)").count()).toBe(0);
@@ -131,13 +133,13 @@ for (const scheme of ["dark", "light"] as const) {
     await page.setViewportSize({ width: 393, height: 852 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, scheme, 311);
-    const images = await page.locator('img[src*="showcase/"]').evaluateAll(imgs =>
+    const images = await page.locator('img[src$="#opening"],img[src$="#satoyama"],img[src$="#shiomi"]').evaluateAll(imgs =>
       imgs.map(el => ({ src: (el as HTMLImageElement).currentSrc, bottom: el.getBoundingClientRect().bottom })),
     );
     expect(images).toHaveLength(3);
-    const bubbles = await page.locator("article img[src*=generated]").evaluateAll(nodes =>
+    const bubbles = await page.locator('article img:not([src$="#opening"]):not([src$="#satoyama"]):not([src$="#shiomi"])').evaluateAll(nodes =>
       nodes.map(node => new URL((node as HTMLImageElement).currentSrc).pathname));
-    expect(bubbles).toHaveLength(GENERATED_PICTURES);
+    expect(bubbles).toHaveLength(BUBBLES + LABELS);
     expect(bubbles.every(path => path.endsWith(`/chat-still-${scheme}.svg`))).toBe(true);
     expect(images[0]?.src).toMatch(new RegExp(`chat-still-${scheme}.webp$`));
     for (const image of images.slice(1)) expect(image.src).toMatch(/-still\.webp$/);

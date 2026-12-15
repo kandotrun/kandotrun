@@ -1,31 +1,25 @@
 # Chat transcript
 
-Run `just build` after editing `src/readme/messages.ts` for the bubbles or
-`src/readme/render.ts` for the links and attachments. The scheduled build
-uses the same template. Activity charts are still generated independently.
+Run `just build` after editing `src/readme/messages.ts` or `src/readme/render.ts`.
+The scheduled update runs the same generator, including the Zenn labels.
 
-The opening WebP contains four messages and a game recording on one
-timeline. It plays once. The terrain approximates the visible features of
-the overhead shot. Keep the transcript in the alt attribute in sync with
-the clip. Reduced motion selects a still showing the complete conversation
-and the transition from lines to color.
+Each theme uses a single SVG. Named views select the opening, bubbles, two
+video attachments, and the visible text of each anchor. The SVG timeline starts
+when the browser loads the sheet. Bubbles, footage, and captions share that
+clock. Clips start 300 ms after their message and captions start 260 ms after
+theirs. The opening holds its final frame. Both gameplay clips repeat.
 
-Each subsequent message references a named view of one shared SVG. The
-browser fetches one file per theme and motion preference. Views use a common
-aspect ratio so WebKit and Chromium allocate the same space. The delay table
-in `src/readme/messages.ts` is in seconds **from SVG load**. The opening
-WebP has a separate clock. GitHub must preserve the fragment in each image
-URL. Verify that the first and last bubbles differ on the branch before
-publishing. Actual timing depends on network, visibility and browser behavior.
+The WebP frame grids in `assets/showcase` were exported at 12 fps from the
+existing public WebPs. The opening uses the video area from 2.25 seconds
+onwards (9 columns, 8 rows). Gameplay grids have 7 columns, with 43 and 40
+frames respectively. Keep the ordering and dimensions in sync with `film`.
+The grid files contain only presentation frames, without audio or metadata.
 
-Use a separate static sheet through `picture` for reduced motion. The link to
-`assets/generated/conversation.md` also offers immediate plain text and still
-images for anyone skipping ahead. All project links are normal HTML anchors
-outside the SVG and are available from page load. Article aliases use article
-IDs and fall back to the feed title.
-
-Keep exported game footage and stills in `assets/showcase/`. The build
-clears only `assets/generated/`. Run `just e2e` for layout checks.
+GitHub must preserve the SVG fragment. Verify the first and last views on
+the branch. GitHub sanitizes README markup, so the outer HTML anchors remain
+active even before the caption becomes visible. Keep their bounds close to
+the caption. Reduced motion uses a static sheet and three still images.
+The transcript is also available at `assets/generated/conversation.md`.
 
 ---
 

@@ -18,17 +18,17 @@
 
 <p align="center">ゲームのほかにも、ブラウザで使える 道具をいくつか作ってます</p>
 
-<p align="center">AIで作ったHTML、特定の人にだけ 見せたいことありませんか？<br>ギガサイト便なら、パスワード付きの URLでそのまま渡せます<br><a href="https://giga-site.com/">ギガサイト便</a>（<a href="https://github.com/kandotrun/ai-slop">ソース</a>）</p>
+<p align="center">AIで作ったHTML、特定の人にだけ 見せたいことありませんか？<br>ギガサイト便なら、パスワード付きの URLでそのまま渡せます<br><a href="https://giga-site.com/">ギガサイト便</a>　·　<a href="https://github.com/kandotrun/ai-slop">ソース</a></p>
 
-<p align="center">ファイルを送るならsend. 名前ごと手元で暗号化します<br><a href="https://send.2-38.com/">send.</a>（<a href="https://github.com/kandotrun/send">ソース</a>）</p>
+<p align="center">ファイルを送るならsend. 名前ごと手元で暗号化します<br><a href="https://send.2-38.com/">send.</a>　·　<a href="https://github.com/kandotrun/send">ソース</a></p>
 
-<p align="center">テキストの共有や、みんなで次に 何をするか決める投票ツールも<br><a href="https://txt.2-38.com/">txt</a>（<a href="https://github.com/kandotrun/txt">ソース</a>）　·　<a href="https://github.com/kandotrun/human-required-blog">Human Required Blog</a><br><a href="https://github.com/kandotrun/koreka">koreka</a>　·　<a href="https://github.com/kandotrun/kaiwa">kaiwa</a></p>
+<p align="center">テキストの共有や、みんなで次に 何をするか決める投票ツールも<br><a href="https://txt.2-38.com/">txt</a>　·　<a href="https://github.com/kandotrun/txt">ソース</a>　·　<a href="https://github.com/kandotrun/human-required-blog">Human Required Blog</a><br><a href="https://github.com/kandotrun/koreka">koreka</a>　·　<a href="https://github.com/kandotrun/kaiwa">kaiwa</a></p>
 
 <p align="center">「辛いラーメン」の「辛い」は 「つらい」じゃなくて「からい」 読みを推定するモデルも作ってます<br><a href="https://jrm-demo.2-38.com/">Japanese Reading Model</a></p>
 
 <p align="center">逆に、話した言葉を文字にして AIへの指示にするのがVoice2Agent<br><a href="https://voice2agent.2-38.com/">Voice2Agent</a>　·　<a href="https://voice.2-38.com/demo">Tashika</a>　·　<a href="https://github.com/kandotrun/voiceinput">voiceinput</a></p>
 
-<p align="center">法令や天気をAIで調べられるように 11のMCPサーバーをmcp-hubに まとめてます<br><a href="https://mcp-hub.2-38.com/">mcp-hub</a>　·　<a href="https://github.com/kandotrun/mcp-hub">ソース</a><br><a href="https://github.com/kandotrun/x-mcp">x-mcp</a>　·　<a href="https://github.com/kandotrun/reframe">reframe</a>（<a href="https://reframe.2-38.com">デモ</a>）</p>
+<p align="center">法令や天気をAIで調べられるように 11のMCPサーバーをmcp-hubに まとめてます<br><a href="https://mcp-hub.2-38.com/">mcp-hub</a>　·　<a href="https://github.com/kandotrun/mcp-hub">ソース</a><br><a href="https://github.com/kandotrun/x-mcp">x-mcp</a>　·　<a href="https://github.com/kandotrun/reframe">reframe</a>　·　<a href="https://reframe.2-38.com">デモ</a></p>
 
 <p align="center">AI同士をつないだり、iPhoneから 話しかけたりもできます<br><a href="https://github.com/kandotrun/by-human">BY (HUMAN)</a>　·　<a href="https://github.com/kandotrun/we-are-agents">we-are-agents</a><br><a href="https://github.com/kandotrun/r1-hermes">r1-hermes</a>　·　<a href="https://github.com/kandotrun/oh-my-openclaw-ios">oh-my-openclaw-ios</a></p>
 
@@ -38,7 +38,7 @@
 
 <p align="center">旅の記録を残すなら{TRAC} 移動履歴を地図で見るならlife-atlas<br><a href="https://apps.apple.com/us/app/trac-travel-memories/id6755861910">{TRAC}</a>　·　<a href="https://github.com/kandotrun/life-atlas">life-atlas</a></p>
 
-<p align="center">MacのFinderからCloudflare R2を 開けるようにしたのがr2-mountain<br><a href="https://github.com/kandotrun/traceglass">traceglass</a>（<a href="https://traceglass.2-38.com">デモ</a>）　·　<a href="https://github.com/kandotrun/r2-mountain">r2-mountain</a></p>
+<p align="center">MacのFinderからCloudflare R2を 開けるようにしたのがr2-mountain<br><a href="https://github.com/kandotrun/traceglass">traceglass</a>　·　<a href="https://traceglass.2-38.com">デモ</a>　·　<a href="https://github.com/kandotrun/r2-mountain">r2-mountain</a></p>
 
 <p align="center">どう作ったかはZennにも書いてます<br><a href="https://zenn.dev/nixo/articles/8f5807a6cefd36">AIが生成したHTMLを安全に配信するには</a><br><a href="https://zenn.dev/nixo/articles/3139042d4034f2">「辛いラーメン」と日本語の読み推定</a><br><a href="https://zenn.dev/fp16/articles/c3a080a68b3b59">Google CloudでのRAGと埋め込みモデル</a><br><a href="https://zenn.dev/fp16/articles/58ae408cdd5539">Perplexity Agent APIでスクレイピング</a><br><a href="https://zenn.dev/fp16/articles/aa48dcae23974e">日本語RAGの6構成を2,000問で比較</a></p>
 

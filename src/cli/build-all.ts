@@ -4,7 +4,7 @@
 import type { FeedSnapshot, GitHubSnapshot, PhotoMeta, Profile } from "../contract/schema";
 import { generatedPath } from "../readme/paths";
 import { renderReadme, transcriptPath } from "../readme/render";
-import { sheetPath, renderSheet } from "../readme/messages";
+import { type Label, sheetPath, renderSheet } from "../readme/messages";
 import { renderContrib } from "../render/contrib";
 import { renderStats } from "../render/stats";
 import { themeNames, themes } from "../render/theme";
@@ -21,15 +21,19 @@ export interface BuildInput {
 export async function buildAll(input: BuildInput, assets: AssetLoader): Promise<Map<string, string>> {
   const { profile, github, feeds } = input;
   const files = new Map<string, string>();
+  const labels: Label[] = [];
+  files.set("README.md", renderReadme({ profile, feeds }, false, labels));
   for (const name of themeNames) {
     const ctx: RenderContext = { theme: themes[name], assets };
-    for (const still of [false, true]) {
-      files.set(sheetPath(name, still), renderSheet(name, still));
-    }
+    files.set(sheetPath(name, true), renderSheet(name, labels));
+    files.set(sheetPath(name), renderSheet(name, labels, {
+      opening: await assets.frames("chat-" + name),
+      satoyama: await assets.frames("satoyama"),
+      shiomi: await assets.frames("shiomi"),
+    }));
     files.set(generatedPath("stats", name), await renderStats(github, ctx));
     files.set(generatedPath("contrib", name), await renderContrib(github, ctx));
   }
-  files.set("README.md", renderReadme({ profile, feeds }));
   files.set(transcriptPath, renderReadme({ profile, feeds }, true));
   return files;
 }

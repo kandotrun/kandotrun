@@ -31,7 +31,7 @@ it("keeps the published files through a failed CLI build and removes stale SVGs 
     expect(await readFile(readme, "utf8")).toBe("Previous profile");
     expect(await readFile(stale, "utf8")).toBe("Previous panel");
 
-    for (const dir of ["fonts", "photos"]) {
+    for (const dir of ["fonts", "photos", "showcase"]) {
       await cp(join("assets", dir), join(root, "assets", dir), { recursive: true });
     }
     const recovered = build();
