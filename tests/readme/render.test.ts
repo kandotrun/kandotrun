@@ -64,7 +64,7 @@ describe("showcase", () => {
     expect(readme.replace(/<[^>]+>/g, "").trim()).toBe("");
     expect(readme.match(/<a href=/g)).toHaveLength(41 + feeds.zenn.length);
     expect(labels).toHaveLength(40 + feeds.zenn.length);
-    expect(labels[0]?.after).toBe("closeup");
+    expect(labels[0]?.after).toBe("stack");
     expect(labels.at(-1)?.after).toBe("bye");
     expect(readme.match(/<a href="[^"]+"><picture>/g)).toHaveLength(labels.length + 1);
   });
@@ -73,7 +73,6 @@ describe("showcase", () => {
 describe("sequential delivery", () => {
   it.each(["light", "dark"])("never reveals a %s label or clip before the preceding on-screen element", theme => {
     // Follow the actual README order, not the declaration order of SVG views.
-    // The first image contains four messages and the wireframe sequence.
     const parts = readSheet(theme).split('<view id="').slice(1);
     const reveals = new Map(parts.map(part => [
       part.split('"')[0],
@@ -81,13 +80,13 @@ describe("sequential delivery", () => {
         .map(match => Number(match[1])),
     ]));
     const order = [...committed.matchAll(/<img src="[^"]+\.svg#(\w+)"/g)].map(match => match[1]!);
-    expect(order.slice(0, 3)).toEqual(["opening", "url0", "satoyama"]);
-    expect(reveals.get("opening")).toEqual([625, 2000, 2300, 6250, 8125]);
-    expect(reveals.get("url0")).toEqual([8385]);
+    expect(order.slice(0, 5)).toEqual(["hello", "work", "platform", "stack", "url0"]);
+    expect(order).toHaveLength(28 + 3 + labels.length - (feeds.zenn.length ? 0 : 1));
+    expect(reveals.get("url0")).toEqual([6210]);
     let previous = 0;
     for (const id of order) {
       const times = reveals.get(id) ?? [];
-      expect(times, id).toHaveLength(id === "opening" ? 5 : 1);
+      expect(times, id).toHaveLength(1);
       for (const time of times) {
         expect(time, id).toBeGreaterThanOrEqual(previous);
         previous = time;
@@ -119,7 +118,7 @@ describe("sequential delivery", () => {
       const times = [...sheet.matchAll(/type="translate" values="0 5;0 0" begin="(\d+)ms"/g)].map(m => Number(m[1]));
       expect(times).toEqual(Object.values(arrivesAt).map(time => Math.round(time * 1000)));
       const clips = [...sheet.matchAll(/calcMode="discrete" begin="(\d+)ms"/g)].map(m => Number(m[1]));
-      expect(clips).toEqual([2300, 8425, 17600]);
+      expect(clips).toEqual([35800, 40200, 48650]);
       expect(sheet.match(/repeatCount="indefinite"/g)).toHaveLength(2);
       for (const label of labels) {
         const view = sheet.slice(sheet.indexOf(`<view id="${label.id}"`)).split("</g>", 1)[0]!;

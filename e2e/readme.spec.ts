@@ -26,7 +26,7 @@ const RAW_HEADERS = {
   "x-content-type-options": "nosniff",
 };
 const { zenn } = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds.json", "utf8")));
-const BUBBLES = zenn.length ? 24 : 23;
+const BUBBLES = zenn.length ? 28 : 27;
 const LABELS = 40 + zenn.length;
 const GENERATED_PICTURES = BUBBLES + LABELS + 3;
 

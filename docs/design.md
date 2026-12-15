@@ -8,10 +8,11 @@ video attachments, and the visible text of each anchor. The SVG timeline starts
 when the browser loads the sheet. Bubbles, footage, and captions share that
 clock. Sheet filenames include a content hash to prevent stale captions
 when the feed changes. Clips start 300 ms after their message and captions start 260 ms after
-theirs. The opening holds its final frame. Both gameplay clips repeat.
+theirs. The transcript link follows the fourth bubble. The landscape animation
+in the game section holds its final frame. Both gameplay clips repeat.
 
 The WebP frame grids in `assets/showcase` were exported at 12 fps from the
-existing public WebPs. The opening uses the video area from 2.25 seconds
+existing public WebPs. The landscape uses the video area from 2.25 seconds
 onwards (9 columns, 8 rows). Gameplay grids have 7 columns, with 43 and 40
 frames respectively. Keep the ordering and dimensions in sync with `film`.
 The grid files contain only presentation frames, without audio or metadata.
@@ -19,7 +20,7 @@ The grid files contain only presentation frames, without audio or metadata.
 GitHub must preserve the SVG fragment. Verify the first and last views on
 the branch. GitHub sanitizes README markup, so the outer HTML anchors remain
 active even before the caption becomes visible. Keep their bounds close to
-the caption. Reduced motion uses a static sheet and three still images.
+the caption. Reduced motion fits the three existing posters inside static SVG views.
 The transcript is also available at `assets/generated/conversation.md`.
 
 ---
