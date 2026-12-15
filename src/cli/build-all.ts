@@ -5,8 +5,7 @@ import type { FeedSnapshot, GitHubSnapshot, PhotoMeta, Profile } from "../contra
 import { generatedPath } from "../readme/paths";
 import { renderReadme } from "../readme/render";
 import { renderContrib } from "../render/contrib";
-import { renderFrame } from "../render/frame";
-import { renderHero } from "../render/hero";
+import { renderHarbor } from "../render/harbor";
 import { renderStats } from "../render/stats";
 import { themeNames, themes } from "../render/theme";
 import type { AssetLoader, RenderContext } from "../render/types";
@@ -20,17 +19,13 @@ export interface BuildInput {
 
 /** Repository-relative path → file content. */
 export async function buildAll(input: BuildInput, assets: AssetLoader): Promise<Map<string, string>> {
-  const { profile, photos, github, feeds } = input;
+  const { profile, github, feeds } = input;
   const files = new Map<string, string>();
   for (const name of themeNames) {
     const ctx: RenderContext = { theme: themes[name], assets };
-    files.set(generatedPath("hero", name), await renderHero({ profile, photos }, ctx));
+    files.set(generatedPath("hero", name), await renderHarbor(profile.name, ctx));
     files.set(generatedPath("stats", name), await renderStats(github, ctx));
     files.set(generatedPath("contrib", name), await renderContrib(github, ctx));
-    for (const [index, project] of profile.featured.entries()) {
-      const svg = await renderFrame({ project, index, total: profile.featured.length }, ctx);
-      files.set(generatedPath("frame", name, { index, id: project.id }), svg);
-    }
   }
   files.set("README.md", renderReadme({ profile, feeds }));
   return files;

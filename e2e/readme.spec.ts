@@ -14,7 +14,6 @@ import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { profile } from "../data/profile";
 
 const ROOT = process.cwd();
 const ORIGIN = "https://readme.test";
@@ -24,13 +23,12 @@ const RAW_HEADERS = {
   "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
   "x-content-type-options": "nosniff",
 };
-// hero + one frame per featured project + stats + contrib
-const GENERATED_PICTURES = 3 + profile.featured.length;
+const GENERATED_PICTURES = 3;
 
 const WIDTHS = [
-  { label: "desktop", column: 846, viewport: { width: 1280, height: 900 }, framesPerRow: 3 },
-  { label: "mid", column: 766, viewport: { width: 1200, height: 900 }, framesPerRow: 2 },
-  { label: "phone", column: 311, viewport: { width: 393, height: 852 }, framesPerRow: 1 },
+  { label: "desktop", column: 846, viewport: { width: 1280, height: 900 } },
+  { label: "mid", column: 766, viewport: { width: 1200, height: 900 } },
+  { label: "phone", column: 311, viewport: { width: 393, height: 852 } },
 ] as const;
 
 function token(): string {
@@ -66,23 +64,13 @@ async function open(page: Page, scheme: "dark" | "light", column: number) {
     if (!file.startsWith(join(ROOT, "assets"))) return route.fulfill({ status: 404 });
     const body = await readFile(file).catch(() => null);
     if (!body) return route.fulfill({ status: 404 });
-    const contentType = path.endsWith(".svg") ? "image/svg+xml" : "application/octet-stream";
+    const contentType = path.endsWith(".svg") ? "image/svg+xml" : "image/webp";
     return route.fulfill({ body, headers: { "content-type": contentType, ...RAW_HEADERS } });
   });
   await page.goto(`${ORIGIN}/`);
   await page.waitForFunction(() => [...document.images].every((img) => img.complete));
 }
 
-/** Groups element tops into rows (tops within 2 px are one row) and returns the count per row. */
-function perRow(tops: number[]): number[] {
-  const rows: number[][] = [];
-  for (const top of tops) {
-    const row = rows.find((r) => Math.abs((r[0] ?? 0) - top) <= 2);
-    if (row) row.push(top);
-    else rows.push([top]);
-  }
-  return rows.sort((a, b) => (a[0] ?? 0) - (b[0] ?? 0)).map((r) => r.length);
-}
 
 test("GitHub's sanitizer keeps every theme-aware <picture>", () => {
   const sources = html.match(/<source media="\(prefers-color-scheme: dark\)" srcset="assets\/generated\/[^"]+-dark\.svg">/g) ?? [];
@@ -118,20 +106,21 @@ for (const scheme of ["dark", "light"] as const) {
       expect(overflow, "images wider than the column").toEqual([]);
 
       // Let the animations play a little so the screenshot shows a composed frame.
-      await page.waitForTimeout(6_000);
+      await page.waitForTimeout(1_000);
       await page.screenshot({ path: `.preview/e2e/readme-${info.project.name}-${scheme}-${label}.png`, fullPage: true });
     });
   }
 }
 
-for (const { label, column, viewport, framesPerRow } of WIDTHS) {
-  test(`${label} contact sheet: ${framesPerRow} per row, only the last row may be short`, async ({ page }) => {
-    await page.setViewportSize(viewport);
-    await open(page, "dark", column);
-    const tops = await page.$$eval('img[src*="/frames/"]', (imgs) => imgs.map((img) => img.getBoundingClientRect().top));
-    expect(tops).toHaveLength(profile.featured.length);
-    const rows = perRow(tops);
-    expect(rows.slice(0, -1).every((n) => n === framesPerRow), `frames per row: ${rows.join(",")}`).toBe(true);
-    expect(rows.at(-1) ?? 0).toBeLessThanOrEqual(framesPerRow);
-  });
-}
+test("phone: reduced motion selects stills and pairs stay side by side", async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "light", 311);
+  const clips = await page.locator('img[src*="showcase/"]').evaluateAll(imgs =>
+    imgs.map(el => ({ src: (el as HTMLImageElement).currentSrc, top: el.getBoundingClientRect().top })),
+  );
+  expect(clips).toHaveLength(4);
+  for (const clip of clips) expect(clip.src).toMatch(/-still\.webp$/);
+  expect(clips[0]?.top).toBe(clips[1]?.top);
+  expect(clips[2]?.top).toBe(clips[3]?.top);
+});

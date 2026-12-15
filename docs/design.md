@@ -1,3 +1,20 @@
+# Harbor showcase
+
+The daily workflow builds the profile from `src/readme/render.ts` and `data/profile.ts`.
+Edit those sources and run `just build` before committing. The light and dark
+harbors come from `src/render/harbor.ts`. GitHub activity stays in a disclosure.
+The feed snapshots and legacy camera renderers no longer supply visible projects.
+
+Store approved silent WebP clips and their `-still.webp` first frames in
+`assets/showcase/`. Keep the combined size below 1.6 MB. Never put these files
+in `assets/generated/`, which the build replaces. The Shiomi clip uses the
+public game’s `matsuri` gameplay take. The two puzzles use their public sites.
+Only the exported Satoyama preview and still are distributed here.
+
+---
+
+The following is the historical design record.
+
 # Profile README design — "Viewfinder"
 
 Status: approved 2026-10-21. Owner: Kan Ninomiya (@kandotrun).

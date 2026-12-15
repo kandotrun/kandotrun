@@ -14,8 +14,8 @@ describe("buildAll", () => {
   it("renders every themed SVG and README.md in memory", async () => {
     const files = await buildAll(input, fakeAssets());
     const svgs = [...files.keys()].filter((path) => path.endsWith(".svg"));
-    // hero, stats and contrib plus one frame per featured project, in both themes
-    expect(svgs).toHaveLength(2 * (3 + profile.featured.length));
+    // harbor, stats and contributions, in both themes
+    expect(svgs).toHaveLength(2 * 3);
     for (const path of svgs) {
       expect(path.startsWith("assets/generated/"), path).toBe(true);
       expect(files.get(path)?.startsWith("<svg "), path).toBe(true);
@@ -32,7 +32,8 @@ describe("buildAll", () => {
   });
 
   it("rejects without producing anything when a renderer throws", async () => {
-    const tooLong = { ...profile, roleLine: "x".repeat(400) };
-    await expect(buildAll({ ...input, profile: tooLong }, fakeAssets())).rejects.toThrow();
+    const assets = fakeAssets();
+    assets.fontCss = async () => { throw new Error("missing font"); };
+    await expect(buildAll(input, assets)).rejects.toThrow("missing font");
   });
 });
