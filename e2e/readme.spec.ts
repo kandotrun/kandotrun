@@ -11,6 +11,8 @@
 //   github.com's README rendering does not, so the README must not contain any.
 // playwright.config.ts runs every test in Chromium and WebKit (Safari, iOS).
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { FeedSnapshot } from "../src/contract/schema";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
@@ -23,7 +25,8 @@ const RAW_HEADERS = {
   "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
   "x-content-type-options": "nosniff",
 };
-const GENERATED_PICTURES = 24;
+const { zenn } = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds.json", "utf8")));
+const GENERATED_PICTURES = zenn.length ? 24 : 23;
 
 const WIDTHS = [
   { label: "desktop", column: 846, viewport: { width: 1280, height: 900 } },
@@ -106,7 +109,7 @@ for (const scheme of ["dark", "light"] as const) {
       for (const img of local) expect(new URL(img.src).pathname.endsWith(`-${scheme}.svg`), img.src).toBe(true);
 
       expect(images.some(img => img.src.endsWith(`/chat-${scheme}.webp`))).toBe(true);
-      expect(await page.locator("a[href*='zenn.dev/'][href*='/articles/']:visible").count()).toBe(5);
+      expect(await page.locator("a[href*='zenn.dev/'][href*='/articles/']:visible").count()).toBe(zenn.length);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       expect(await page.locator("a:not(:visible)").count()).toBe(0);
       const overflow = await page.$$eval("article img", (imgs) => {
@@ -134,13 +137,15 @@ for (const scheme of ["dark", "light"] as const) {
     expect(images).toHaveLength(3);
     const bubbles = await page.locator("article img[src*=generated]").evaluateAll(nodes =>
       nodes.map(node => new URL((node as HTMLImageElement).currentSrc).pathname));
-    expect(bubbles).toHaveLength(24);
+    expect(bubbles).toHaveLength(GENERATED_PICTURES);
     expect(bubbles.every(path => path.endsWith(`/chat-still-${scheme}.svg`))).toBe(true);
     expect(images[0]?.src).toMatch(new RegExp(`chat-still-${scheme}.webp$`));
     for (const image of images.slice(1)) expect(image.src).toMatch(/-still\.webp$/);
     const links = await page.locator("a").evaluateAll(nodes => nodes.map(a => a.getAttribute("href")));
     expect(links).toContain("assets/generated/conversation.md");
-    expect(new Set(links).size).toBe(45);
+    // 39 public catalog and profile URLs plus the local transcript.
+    expect(new Set(links).size).toBe(40 + new Set(zenn.map(item => item.url)).size);
+    for (const item of zenn) expect(links).toContain(item.url);
     expect(links.every(url => url === "assets/generated/conversation.md" || url?.startsWith("https://"))).toBe(true);
   });
 }

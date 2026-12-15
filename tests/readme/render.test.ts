@@ -38,7 +38,7 @@ describe("showcase", () => {
   it("keeps the public catalog and articles, without unavailable sites", () => {
     expect(readme.indexOf("里山")).toBeLessThan(readme.indexOf("水底の声"));
     const visible = readme.replace(/<details>[\s\S]*?<\/details>/g, "");
-    expect(new Set(visible.match(/href="https:[^"]+/g)).size).toBe(44);
+    expect(new Set(visible.match(/href="https:[^"]+/g)).size).toBe(39 + new Set(feeds.zenn.map(item => item.url)).size);
     for (const item of profile.featured) expect(visible).toContain(item.url);
     for (const item of profile.products) if (item.demo) expect(visible).toContain(item.demo);
     expect(visible).toContain(">{TRAC}</a>");
@@ -82,11 +82,22 @@ describe("sequential delivery", () => {
       expect(still).not.toMatch(/<set |<animate/);
       for (const suffix of ["", "-still"]) {
         const references = new RegExp(`chat${suffix}-${theme}\\.svg#(\\w+)`, "g");
-        expect([...readme.matchAll(references)].map(m => m[1])).toEqual(views);
+        const used = views.filter(id => id !== "articles" || feeds.zenn.length > 0);
+        expect([...readme.matchAll(references)].map(m => m[1])).toEqual(used);
       }
       const times = [...sheet.matchAll(/<set [^>]*dur="(\d+)ms"/g)].map(m => Number(m[1]));
       expect(times).toHaveLength(views.length);
       times.forEach((t, i) => expect(t - (times[i - 1] ?? 8125)).toBeGreaterThan(1000));
     }
   });
+});
+
+it.each([0, 4, 5])("keeps the catalog and closing message with %i Zenn entries", count => {
+  const zenn = Array.from({ length: count }, (_, i) => ({
+    title: "Article " + i, url: "https://zenn.dev/example/articles/" + i, publishedAt: "2026-01-01T00:00:00Z",
+  }));
+  const page = renderReadme({ profile, feeds: { ...feeds, zenn } });
+  expect(new Set(page.match(/href="https:[^"]+/g)).size).toBe(39 + count);
+  expect(page.includes("chat-light.svg#articles")).toBe(count > 0);
+  expect(page).toContain("chat-light.svg#bye");
 });
