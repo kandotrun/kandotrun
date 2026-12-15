@@ -4,7 +4,7 @@ export type FontRole = "mono" | "mono-bold" | "display" | "display-bold";
 
 /** Injected I/O for renderers. The real implementation is src/assets/loader.ts. */
 export interface AssetLoader {
-  frames(id: string): Promise<string>;
+  frames(id: string, still?: boolean): Promise<string>;
   /**
    * Returns an `@font-face` rule embedding only the glyphs in `text` as woff2.
    * Pair with `fontStack.mono` / `fontStack.display` from theme.ts and the

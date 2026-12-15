@@ -26,7 +26,7 @@ const RAW_HEADERS = {
   "x-content-type-options": "nosniff",
 };
 const { zenn } = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds.json", "utf8")));
-const BUBBLES = zenn.length ? 24 : 23;
+const BUBBLES = zenn.length ? 28 : 27;
 const LABELS = 40 + zenn.length;
 const GENERATED_PICTURES = BUBBLES + LABELS + 3;
 
@@ -133,16 +133,10 @@ for (const scheme of ["dark", "light"] as const) {
     await page.setViewportSize({ width: 393, height: 852 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, scheme, 311);
-    const images = await page.locator('img[src$="#opening"],img[src$="#satoyama"],img[src$="#shiomi"]').evaluateAll(imgs =>
-      imgs.map(el => ({ src: (el as HTMLImageElement).currentSrc, bottom: el.getBoundingClientRect().bottom })),
-    );
-    expect(images).toHaveLength(3);
-    const bubbles = await page.locator('article img:not([src$="#opening"]):not([src$="#satoyama"]):not([src$="#shiomi"])').evaluateAll(nodes =>
+    const images = await page.locator("article img").evaluateAll(nodes =>
       nodes.map(node => new URL((node as HTMLImageElement).currentSrc).pathname));
-    expect(bubbles).toHaveLength(BUBBLES + LABELS);
-    expect(bubbles.every(path => new RegExp(`/chat-[a-f0-9]{16}-still-${scheme}[.]svg$`).test(path))).toBe(true);
-    expect(images[0]?.src).toMatch(new RegExp(`chat-still-${scheme}.webp$`));
-    for (const image of images.slice(1)) expect(image.src).toMatch(/-still\.webp$/);
+    expect(images).toHaveLength(GENERATED_PICTURES);
+    expect(images.every(path => new RegExp(`/chat-[a-f0-9]{16}-still-${scheme}[.]svg$`).test(path))).toBe(true);
     const links = await page.locator("a").evaluateAll(nodes => nodes.map(a => a.getAttribute("href")));
     expect(links).toContain("assets/generated/conversation.md");
     // 39 public catalog and profile URLs plus the local transcript.
