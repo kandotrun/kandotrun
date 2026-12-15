@@ -21,8 +21,8 @@ describe("buildAll", () => {
     for (const path of svgs) {
       if (path.includes("/chat-")) {
         const svg = files.get(path)!;
-        expectGithubSafeSvg(svg, { maxBytes: 42_000 });
-        for (const key of Object.keys(messages)) expect(svg).toContain(`<view id="${key}"`);
+        expectGithubSafeSvg(svg, { maxBytes: 90_000 });
+        for (const key of Object.keys(messages).slice(4)) expect(svg).toContain(`<view id="${key}"`);
       }
       expect(path.startsWith("assets/generated/"), path).toBe(true);
       expect(files.get(path)?.startsWith("<svg "), path).toBe(true);

@@ -2,37 +2,29 @@
 // chat animation and recorded game clips in assets/showcase untouched.
 import type { FeedSnapshot, Profile } from "../contract/schema";
 import { esc } from "../render/svg";
-import { type Message, messages, messagePath } from "./messages";
+import { type Label, type Message, labelFor, messages, sheetPath } from "./messages";
 
 export interface ReadmeInput {
   profile: Profile;
   feeds: FeedSnapshot;
 }
 
-function chat() {
-  const path = "assets/showcase/chat";
-  return [
-    '<p align="center"><picture>',
-    `<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${path}-still-dark.webp">`,
-    `<source media="(prefers-reduced-motion: reduce)" srcset="${path}-still-light.webp">`,
-    `<source media="(prefers-color-scheme: dark)" srcset="${path}-dark.webp">`,
-    `<img src="${path}-light.webp" alt="こんにちは、二宮 貫です！ いま広島で、Mac向けの箱庭ゲーム「里山」を作ってます（格子が立ち上がり、川と街に色が広がります）真ん中の橋、見えますか？ 近くで見るとこんな感じです" width="384">`,
-    "</picture></p>",
-  ].join("");
-}
-
 const center = (body: string) => `<p align="center">${body}</p>`;
-const link = (name: string, url: string) => `<a href="${esc(url)}">${esc(name)}</a>`;
-const row = (...links: string[]) => links.join("　·　");
+const link = (name: string, url: string) => ({ name, url });
+type Link = ReturnType<typeof link>;
+const row = (...links: Link[]) => links;
 
-function bubble(key: Message) {
-  return `<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${messagePath(key, "dark", true)}"><source media="(prefers-reduced-motion: reduce)" srcset="${messagePath(key, "light", true)}"><source media="(prefers-color-scheme: dark)" srcset="${messagePath(key, "dark")}"><img src="${messagePath(key, "light")}" loading="eager" alt="${esc(messages[key].join(" "))}" width="384"></picture>`;
-}
-
-function clip(id: string, alt: string, href?: string, instant = false) {
-  const path = `assets/showcase/${id}`;
-  const picture = instant ? `<img src="../showcase/${id}-still.webp" alt="${esc(alt)}" width="364">` : `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${path}-still.webp"><img src="${path}.webp" alt="${esc(alt)}" width="364"></picture>`;
-  return href ? `<a href="${href}">${picture}</a>` : picture;
+function picture(id: string, alt: string, width: number, height?: number, poster?: string) {
+  const path = (theme: string, still = false) =>
+    still && poster ? `assets/showcase/${poster.replace("{theme}", theme)}.webp` : `${sheetPath(theme, still)}#${id}`;
+  return [
+    "<picture>",
+    `<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${path("dark", true)}">`,
+    `<source media="(prefers-reduced-motion: reduce)" srcset="${path("light", true)}">`,
+    `<source media="(prefers-color-scheme: dark)" srcset="${path("dark")}">`,
+    `<img src="${path("light")}" alt="${esc(alt)}" width="${width}"${height ? ` height="${height}"` : ""}>`,
+    "</picture>",
+  ].join("");
 }
 
 const articleNames = new Map([
@@ -45,34 +37,45 @@ const articleNames = new Map([
 
 export const transcriptPath = "assets/generated/conversation.md";
 
-export function renderReadme({ profile, feeds }: ReadmeInput, instant = false): string {
-  const message = (key: Message | Message[], ...rows: string[]) => {
-    const group = Array.isArray(key) ? key : [key];
-    const lines = group.map(id => instant ? esc(messages[id].join(" ")) : bubble(id));
-    return center([...lines, ...rows].join("<br>"));
+export function renderReadme({ profile, feeds }: ReadmeInput, instant = false, labels: Label[] = []): string {
+  const anchor = ({ name, url }: Link, after: Message) => {
+    const label = labelFor("url" + labels.length, name, after);
+    labels.push(label);
+    const body = instant ? esc(name) : picture(label.id, name, label.width, label.height);
+    return `<a href="${esc(url)}">${body}</a>`;
   };
-  const attachment = (id: string, alt: string, href?: string) => clip(id, alt, href, instant);
+  const message = (key: Message | Message[], ...rows: Link[][]) => {
+    const group = Array.isArray(key) ? key : [key];
+    const lines = group.map(id => instant ? esc(messages[id].join(" ")) : picture(id, messages[id].join(" "), 384));
+    const links = rows.map(line => line.map(item => anchor(item, group[group.length - 1]!)).join(instant ? "　·　" : " "));
+    return center([...lines, ...links].join("<br>"));
+  };
+  const attachment = (id: string, alt: string, href?: string) => {
+    const body = instant ? `<img src="../showcase/${id}-wide-still.webp" alt="${esc(alt)}" width="364">`
+      : picture(id, alt, 364, 205, id + "-wide-still");
+    return href ? `<a href="${esc(href)}">${body}</a>` : body;
+  };
   const repo = `https://github.com/${profile.handle}`;
   const shiomi = "https://shiomi.2-38.com/";
-  const projects = new Map<string, string>();
+  const projects = new Map<string, Link[]>();
   for (const { id, title, url, repo } of profile.featured) {
-    const source = repo && repo !== url ? `（${link("ソース", repo)}）` : "";
-    projects.set(id, link(id === "send" ? "send." : title, id === "send" ? url + "/" : url) + source);
+    const source = repo && repo !== url ? [link("ソース", repo)] : [];
+    projects.set(id, [link(id === "send" ? "send." : title, id === "send" ? url + "/" : url), ...source]);
   }
-  for (const { name, demo } of profile.products) if (demo) projects.set(name, link(name, demo));
+  for (const { name, demo } of profile.products) if (demo) projects.set(name, [link(name, demo)]);
   for (const { name, url, extra } of profile.oss.flatMap(group => group.entries)) {
-    projects.set(name, link(name, url) + (extra ? `（${link("デモ", extra.url)}）` : ""));
+    projects.set(name, extra ? [link(name, url), link("デモ", extra.url)] : [link(name, url)]);
   }
-  projects.set("trac", link("{TRAC}", "https://apps.apple.com/us/app/trac-travel-memories/id6755861910"));
+  projects.set("trac", [link("{TRAC}", "https://apps.apple.com/us/app/trac-travel-memories/id6755861910")]);
   function works(...ids: string[]) {
-    return row(...ids.map(id => {
+    return row(...ids.flatMap(id => {
       const item = projects.get(id);
       if (!item) throw new Error(`Missing public project: ${id}`);
       return item;
     }));
   }
   const articles = [...feeds.zenn].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
-    .map(item => link(articleNames.get(item.url.split("/").pop() ?? "") ?? item.title, item.url));
+    .map(item => [link(articleNames.get(item.url.split("/").pop() ?? "") ?? item.title, item.url)]);
   return [
     "<!-- Generated by src/cli/build.ts. Edit src/readme/render.ts and src/readme/messages.ts. -->",
     instant ? center([
@@ -80,13 +83,13 @@ export function renderReadme({ profile, feeds }: ReadmeInput, instant = false): 
       "いま広島で、Mac向けの箱庭ゲーム「里山」を作ってます",
       "真ん中の橋、見えますか？",
       "近くで見るとこんな感じです",
-    ].join("<br>")) : chat(),
-    !instant && center(link("待たずに全文を読む", transcriptPath)),
-    center(attachment("satoyama-wide", "里山の川辺でサギが魚を狙い、住民が橋を渡る様子")),
+    ].join("<br>")) : center(picture("opening", "こんにちは、二宮 貫です！ いま広島で、Mac向けの箱庭ゲーム「里山」を作ってます（格子が立ち上がり、川と街に色が広がります）真ん中の橋、見えますか？ 近くで見るとこんな感じです", 384, 429, "chat-still-{theme}")),
+    !instant && center(anchor(link("待たずに全文を読む", transcriptPath), "hello")),
+    center(attachment("satoyama", "里山の川辺でサギが魚を狙い、住民が橋を渡る様子")),
     message(["heron", "rain"]),
     message(["residents", "training"]),
     message("horror"),
-    center(attachment("shiomi-wide", "水底の声で夜店の提灯をくぐり、海辺の鳥居へ歩く場面", shiomi)),
+    center(attachment("shiomi", "水底の声で夜店の提灯をくぐり、海辺の鳥居へ歩く場面", shiomi)),
     message(["door", "footsteps"]),
     message(["engine", "light"], row(link("PCで遊ぶ", shiomi), link("ソース", repo + "/shiomi"))),
     message("toolsIntro"),

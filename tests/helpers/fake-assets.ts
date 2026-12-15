@@ -14,6 +14,7 @@ export function fakeAssets(): FakeAssetLoader {
   const requested = new Map<FontRole, string>();
   return {
     requested,
+    async frames() { return TINY_JPEG; },
     async fontCss(role, text) {
       requested.set(role, (requested.get(role) ?? "") + text);
       const family = role.startsWith("mono") ? "KN Mono" : "KN Display";
