@@ -8,8 +8,7 @@ export const profile: Profile = {
   handle: "kandotrun",
   location: "Hiroshima, JP",
   roleLine: "software engineer & product builder",
-  intro:
-    "TypeScript / Next.js / Hono / Cloudflare を主戦場に、AI エージェントと Web プロダクトを 0→1 でつくっています。企画・実装・公開・運用まで一人で通すのが得意です。広島を拠点に、写真・映像・音を扱うクリエイティブなソフトウェアも並行して開発しています。",
+  intro: "広島でWeb・AI・ゲームを開発しています。",
   detections: [
     { label: "software_engineer", confidence: 0.99 },
     { label: "product_builder", confidence: 0.97 },
@@ -85,7 +84,7 @@ export const profile: Profile = {
       title: "Human Required Blog",
       code: "HUMAN-ONLY",
       summary: "World ID で人間だけが読めるブログ",
-      url: "https://human-required-blog.2-38.com",
+      url: "https://github.com/kandotrun/human-required-blog",
       repo: "https://github.com/kandotrun/human-required-blog",
       stack: ["Next.js", "World ID", "SQLite"],
       kind: "oss",
@@ -231,11 +230,6 @@ export const profile: Profile = {
           name: "supercamera",
           url: "https://github.com/kandotrun/supercamera",
           summary: "独自 USB 内視鏡カメラを MJPEG 配信する C++ ツール",
-        },
-        {
-          name: "tamago-muku",
-          url: "https://github.com/mukumo/tamago-muku",
-          summary: "携帯ゲーム機で暮らす Rust 製ペット",
         },
       ],
     },

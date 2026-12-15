@@ -37,7 +37,7 @@ it("keeps the published files through a failed CLI build and removes stale SVGs 
     const recovered = build();
     expect(recovered.status, recovered.stderr).toBe(0);
     expect(await readFile(readme, "utf8")).toContain(GENERATED_DIR);
-    expect(await readFile(join(root, GENERATED_DIR, "hero-dark.svg"), "utf8")).toContain("<svg");
+    expect(await readFile(join(root, GENERATED_DIR, "stats-dark.svg"), "utf8")).toContain("<svg");
     await expect(readFile(stale)).rejects.toMatchObject({ code: "ENOENT" });
   } finally {
     await rm(root, { recursive: true, force: true });

@@ -14,7 +14,6 @@ import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { profile } from "../data/profile";
 
 const ROOT = process.cwd();
 const ORIGIN = "https://readme.test";
@@ -24,13 +23,12 @@ const RAW_HEADERS = {
   "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
   "x-content-type-options": "nosniff",
 };
-// hero + one frame per featured project + stats + contrib
-const GENERATED_PICTURES = 3 + profile.featured.length;
+const GENERATED_PICTURES = 24;
 
 const WIDTHS = [
-  { label: "desktop", column: 846, viewport: { width: 1280, height: 900 }, framesPerRow: 3 },
-  { label: "mid", column: 766, viewport: { width: 1200, height: 900 }, framesPerRow: 2 },
-  { label: "phone", column: 311, viewport: { width: 393, height: 852 }, framesPerRow: 1 },
+  { label: "desktop", column: 846, viewport: { width: 1280, height: 900 } },
+  { label: "mid", column: 766, viewport: { width: 1200, height: 900 } },
+  { label: "phone", column: 311, viewport: { width: 393, height: 852 } },
 ] as const;
 
 function token(): string {
@@ -40,6 +38,11 @@ function token(): string {
 let html = "";
 
 test.beforeAll(async () => {
+  // For offline previews, use HTML rendered locally from this README by cmark-gfm.
+  if (process.env.PROFILE_PREVIEW_HTML) {
+    html = await readFile(process.env.PROFILE_PREVIEW_HTML, "utf8");
+    return;
+  }
   const text = await readFile(join(ROOT, "README.md"), "utf8");
   const res = await fetch("https://api.github.com/markdown", {
     method: "POST",
@@ -66,33 +69,24 @@ async function open(page: Page, scheme: "dark" | "light", column: number) {
     if (!file.startsWith(join(ROOT, "assets"))) return route.fulfill({ status: 404 });
     const body = await readFile(file).catch(() => null);
     if (!body) return route.fulfill({ status: 404 });
-    const contentType = path.endsWith(".svg") ? "image/svg+xml" : "application/octet-stream";
+    const contentType = path.endsWith(".svg") ? "image/svg+xml" : "image/webp";
     return route.fulfill({ body, headers: { "content-type": contentType, ...RAW_HEADERS } });
   });
   await page.goto(`${ORIGIN}/`);
   await page.waitForFunction(() => [...document.images].every((img) => img.complete));
 }
 
-/** Groups element tops into rows (tops within 2 px are one row) and returns the count per row. */
-function perRow(tops: number[]): number[] {
-  const rows: number[][] = [];
-  for (const top of tops) {
-    const row = rows.find((r) => Math.abs((r[0] ?? 0) - top) <= 2);
-    if (row) row.push(top);
-    else rows.push([top]);
-  }
-  return rows.sort((a, b) => (a[0] ?? 0) - (b[0] ?? 0)).map((r) => r.length);
-}
 
-test("GitHub's sanitizer keeps every theme-aware <picture>", () => {
-  const sources = html.match(/<source media="\(prefers-color-scheme: dark\)" srcset="assets\/generated\/[^"]+-dark\.svg">/g) ?? [];
+test("rendered HTML retains every theme-aware <picture>", () => {
+  const sources = html.match(/<source media="\(prefers-color-scheme: dark\)" srcset="assets\/generated\/chat-dark\.svg#[^"]+">/g) ?? [];
   expect(sources.length).toBe(GENERATED_PICTURES);
   expect(html).not.toContain("<script");
 });
 
-test("no soft line breaks: the API renders them as <br>, github.com's README view does not", () => {
+test("only explicit attachment separators", () => {
   const breaks = html.match(/<br(?![^>]*clear)[^>]*>/g) ?? [];
-  expect(breaks).toEqual([]);
+  expect(breaks.length).toBeGreaterThan(0);
+  expect(html).not.toMatch(/<details|<h[1-6]/);
 });
 
 for (const scheme of ["dark", "light"] as const) {
@@ -109,29 +103,44 @@ for (const scheme of ["dark", "light"] as const) {
 
       const local = images.filter((img) => img.src.startsWith(`${ORIGIN}/assets/generated/`));
       expect(local.length).toBe(GENERATED_PICTURES);
-      for (const img of local) expect(img.src.endsWith(`-${scheme}.svg`), img.src).toBe(true);
+      for (const img of local) expect(new URL(img.src).pathname.endsWith(`-${scheme}.svg`), img.src).toBe(true);
 
+      expect(images.some(img => img.src.endsWith(`/chat-${scheme}.webp`))).toBe(true);
+      expect(await page.locator("a[href*='zenn.dev/'][href*='/articles/']:visible").count()).toBe(5);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      expect(await page.locator("a:not(:visible)").count()).toBe(0);
       const overflow = await page.$$eval("article img", (imgs) => {
         const right = document.querySelector("article")?.getBoundingClientRect().right ?? 0;
-        return imgs.filter((img) => img.getBoundingClientRect().right > right + 1).map((img) => img.getAttribute("src"));
+        // GitHub adds 20 px of right padding to left-aligned images.
+        return imgs.filter((img) => img.getBoundingClientRect().right - parseFloat(getComputedStyle(img).paddingRight) > right + 1).map((img) => img.getAttribute("src"));
       });
       expect(overflow, "images wider than the column").toEqual([]);
 
       // Let the animations play a little so the screenshot shows a composed frame.
-      await page.waitForTimeout(6_000);
+      await page.waitForTimeout(1_000);
       await page.screenshot({ path: `.preview/e2e/readme-${info.project.name}-${scheme}-${label}.png`, fullPage: true });
     });
   }
 }
 
-for (const { label, column, viewport, framesPerRow } of WIDTHS) {
-  test(`${label} contact sheet: ${framesPerRow} per row, only the last row may be short`, async ({ page }) => {
-    await page.setViewportSize(viewport);
-    await open(page, "dark", column);
-    const tops = await page.$$eval('img[src*="/frames/"]', (imgs) => imgs.map((img) => img.getBoundingClientRect().top));
-    expect(tops).toHaveLength(profile.featured.length);
-    const rows = perRow(tops);
-    expect(rows.slice(0, -1).every((n) => n === framesPerRow), `frames per row: ${rows.join(",")}`).toBe(true);
-    expect(rows.at(-1) ?? 0).toBeLessThanOrEqual(framesPerRow);
+for (const scheme of ["dark", "light"] as const) {
+  test(`phone: ${scheme} stills and direct links`, async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 852 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, scheme, 311);
+    const images = await page.locator('img[src*="showcase/"]').evaluateAll(imgs =>
+      imgs.map(el => ({ src: (el as HTMLImageElement).currentSrc, bottom: el.getBoundingClientRect().bottom })),
+    );
+    expect(images).toHaveLength(3);
+    const bubbles = await page.locator("article img[src*=generated]").evaluateAll(nodes =>
+      nodes.map(node => new URL((node as HTMLImageElement).currentSrc).pathname));
+    expect(bubbles).toHaveLength(24);
+    expect(bubbles.every(path => path.endsWith(`/chat-still-${scheme}.svg`))).toBe(true);
+    expect(images[0]?.src).toMatch(new RegExp(`chat-still-${scheme}.webp$`));
+    for (const image of images.slice(1)) expect(image.src).toMatch(/-still\.webp$/);
+    const links = await page.locator("a").evaluateAll(nodes => nodes.map(a => a.getAttribute("href")));
+    expect(links).toContain("assets/generated/conversation.md");
+    expect(new Set(links).size).toBe(45);
+    expect(links.every(url => url === "assets/generated/conversation.md" || url?.startsWith("https://"))).toBe(true);
   });
 }
