@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T15:24:53.778Z",
+  "fetchedAt": "2026-12-15T17:32:43.483Z",
   "login": "kandotrun",
   "totals": {
     "publicRepos": 46,
@@ -18,14 +18,14 @@
       "bytes": 27600879
     },
     {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "bytes": 2600680
+    },
+    {
       "name": "Swift",
       "color": "#F05138",
       "bytes": 2593202
-    },
-    {
-      "name": "JavaScript",
-      "color": "#f1e05a",
-      "bytes": 2590836
     },
     {
       "name": "Python",
@@ -40,7 +40,7 @@
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 1324987
+      "bytes": 1333570
     },
     {
       "name": "CSS",
