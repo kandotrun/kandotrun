@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { profile } from "../../data/profile";
-import { arrivesAt, type Label } from "../../src/readme/messages";
+import { arrivesAt, type Label, messages } from "../../src/readme/messages";
+import { demos } from "../../src/readme/agent-demos";
 import { renderReadme } from "../../src/readme/render";
 import { FeedSnapshot } from "../../src/contract/schema";
 
@@ -80,9 +81,14 @@ describe("sequential delivery", () => {
         .map(match => Number(match[1])),
     ]));
     const order = [...committed.matchAll(/<img src="[^"]+\.svg#(\w+)"/g)].map(match => match[1]!);
-    expect(order.slice(0, 5)).toEqual(["hello", "work", "platform", "stack", "url0"]);
-    expect(order).toHaveLength(28 + 3 + labels.length - (feeds.zenn.length ? 0 : 1));
+    expect(order.slice(0, 14)).toEqual([
+      "hello", "work", "platform", "stack", "url0", "sales", "agents",
+      "url1", "url2", "url3", "url4", "url5", "holidays", "voice",
+    ]);
+    expect(order).toHaveLength(28 + 3 + 2 + labels.length - (feeds.zenn.length ? 0 : 1));
     expect(reveals.get("url0")).toEqual([6210]);
+    expect(reveals.get("sales")).toEqual([6720]);
+    expect(reveals.get("holidays")).toEqual([15140]);
     let previous = 0;
     for (const id of order) {
       const times = reveals.get(id) ?? [];
@@ -92,6 +98,36 @@ describe("sequential delivery", () => {
         previous = time;
       }
     }
+  });
+
+  it.each(["light", "dark"])("keeps both %s demos on the conversation clock and leaves the final answer visible", theme => {
+    const animated = readSheet(theme);
+    const still = readSheet("still-" + theme);
+    const transcript = readFileSync("assets/generated/conversation.md", "utf8");
+    const view = (sheet: string, id: string) =>
+      sheet.split(`<view id="${id}"`)[1]!.split("<view ")[0]!;
+    for (const [id, next] of [["sales", "agents"], ["holidays", "voice"]] as const) {
+      const item = demos[id];
+      const start = Math.round(arrivesAt[item.after] * 1000) + item.delayMs;
+      const fragment = view(animated, id);
+      const poster = view(still, id);
+      expect(fragment).toMatch(/<g opacity="0"[^>]*><animate attributeName="opacity"/);
+      const cues = [...fragment.matchAll(/begin="(\d+)ms" dur="(\d+)ms"/g)];
+      expect(cues.length).toBeGreaterThan(1);
+      const end = Math.max(...cues.map(m => Number(m[1]) + Number(m[2])));
+      expect(Math.min(...cues.map(m => Number(m[1])))).toBe(start);
+      expect(end).toBe(start + 5915);
+      expect(end).toBeLessThan(arrivesAt[next] * 1000 - 750);
+      expect(fragment).not.toContain("indefinite");
+      for (const line of [item.prompt, item.reply]) {
+        for (const target of [fragment, poster, transcript, readme]) expect(target).toContain(line);
+      }
+      expect(poster).not.toMatch(/<animate|opacity="0"/);
+      expect(transcript).toContain(item.detail);
+    }
+    expect(view(still, "holidays")).toContain(">有休</text>");
+    expect(view(still, "holidays")).not.toContain(">平日</text>");
+    expect(view(still, "sales")).toContain("架空の売上データ");
   });
 
   it("uses a single ordered sheet per theme and an immediate transcript", () => {
@@ -115,10 +151,11 @@ describe("sequential delivery", () => {
         const used = (suffix ? ids(still) : views).filter(id => id !== "articles" || feeds.zenn.length > 0);
         expect([...readme.matchAll(references)].map(m => m[1]).sort()).toEqual(used.sort());
       }
-      const times = [...sheet.matchAll(/type="translate" values="0 5;0 0" begin="(\d+)ms"/g)].map(m => Number(m[1]));
+      const bubbles = sheet.split('<view id="').slice(1).filter(view => Object.hasOwn(messages, view.split('"')[0]!));
+      const times = bubbles.map(view => Number(view.match(/type="translate" values="0 5;0 0" begin="(\d+)ms"/)?.[1]));
       expect(times).toEqual(Object.values(arrivesAt).map(time => Math.round(time * 1000)));
       const clips = [...sheet.matchAll(/calcMode="discrete" begin="(\d+)ms"/g)].map(m => Number(m[1]));
-      expect(clips).toEqual([35800, 40200, 48650]);
+      expect(clips).toEqual([48320, 52720, 61170]);
       expect(sheet.match(/repeatCount="indefinite"/g)).toHaveLength(2);
       for (const label of labels) {
         const view = sheet.slice(sheet.indexOf(`<view id="${label.id}"`)).split("</g>", 1)[0]!;

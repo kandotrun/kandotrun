@@ -21,7 +21,13 @@ describe("buildAll", () => {
     for (const path of svgs) {
       if (path.includes("/chat-")) {
         const svg = files.get(path)!;
-        expectGithubSafeSvg(svg, { maxBytes: 90_000 });
+        // The fake loader omits footage bytes, but the two vector demos are
+        // rendered in full. Budget them separately from the existing chat.
+        const demoBytes = svg.split('<view id="').slice(1)
+          .filter(part => /^(sales|holidays)"/.test(part))
+          .reduce((bytes, part) => bytes + Buffer.byteLength(part), 0);
+        expect(demoBytes).toBeLessThan(52_000);
+        expectGithubSafeSvg(svg, { maxBytes: 90_000 + demoBytes });
         for (const key of Object.keys(messages)) expect(svg).toContain(`<view id="${key}"`);
       }
       expect(path.startsWith("assets/generated/"), path).toBe(true);

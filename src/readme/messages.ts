@@ -1,4 +1,5 @@
 import { esc } from "../render/svg";
+import { type Demo, demos, demoPauseMs, demoSize, renderDemo } from "./agent-demos";
 
 export const messages = {
   hello: ["こんにちは、二宮 貫です！"],
@@ -40,7 +41,7 @@ export const continues = new Set<Message>([
 ]);
 
 // Named views share one SVG, so every delay is relative to the same load.
-export const arrivesAt: Record<Message, number> = {
+const baseTimes: Record<Message, number> = {
   hello: 0.625, work: 2, platform: 4.05, stack: 5.95,
   agents: 8.1, voice: 10.3, devices: 12.3, speech: 14.1,
   share: 16.5, giga: 18.4, send: 20.3, web: 22,
@@ -49,6 +50,15 @@ export const arrivesAt: Record<Message, number> = {
   rain: 41.7, residents: 44, training: 46.2, horror: 48.35,
   engine: 50.8, light: 52.8, articles: 54.9, bye: 57.3,
 };
+
+// Insert a reading pause after each demo's parent bubble. Use the original
+// times to decide what shifts, so a second insertion cannot move its own cue.
+const demoIds = Object.keys(demos) as Demo[];
+export const arrivesAt = { ...baseTimes };
+for (const key of Object.keys(baseTimes) as Message[]) {
+  const pauses = demoIds.filter(id => baseTimes[key] > baseTimes[demos[id].after]).length;
+  arrivesAt[key] = (Math.round(baseTimes[key] * 1000) + pauses * demoPauseMs) / 1000;
+}
 
 function animation(time: number, ink: string, background: string) {
   const start = Math.round(time * 1000);
@@ -176,6 +186,13 @@ export function renderSheet(theme: string, labels: Label[], frames: Frames, stil
   for (const label of labels) {
     views.push(renderLabel(label, offset, theme, still));
     offset += label.height + 80;
+  }
+  // Keep the taller views away from the captions, including on narrow phones.
+  for (const id of demoIds) {
+    const { after, delayMs } = demos[id];
+    offset += 240;
+    views.push(renderDemo(id, offset, theme, Math.round(arrivesAt[after] * 1000) + delayMs, still));
+    offset += demoSize.height;
   }
   const style = still ? "" : "<style>@media(prefers-reduced-motion:reduce){.t{display:none}}</style>";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="372" height="76" viewBox="0 1700 372 76"><title>二宮 貫の作品紹介</title>${style}${opening}${views.join("\n")}</svg>`;

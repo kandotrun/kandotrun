@@ -28,7 +28,7 @@ const RAW_HEADERS = {
 const { zenn } = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds.json", "utf8")));
 const BUBBLES = zenn.length ? 28 : 27;
 const LABELS = 40 + zenn.length;
-const GENERATED_PICTURES = BUBBLES + LABELS + 3;
+const GENERATED_PICTURES = BUBBLES + LABELS + 3 /* game clips */ + 2 /* agent demos */;
 
 const WIDTHS = [
   { label: "desktop", column: 846, viewport: { width: 1280, height: 900 } },
@@ -111,6 +111,13 @@ for (const scheme of ["dark", "light"] as const) {
       for (const img of local) expect(new URL(img.src).pathname.endsWith(`-${scheme}.svg`), img.src).toBe(true);
 
       expect(new Set(images.map(img => new URL(img.src).pathname)).size).toBe(1);
+      // Chromium can report the first cached fragment (#hello) on currentSrc
+      // for the entire shared sheet. Verify each actual picture candidate.
+      const ids = await page.locator("article picture").evaluateAll(pictures => pictures.map(picture =>
+        [...new Set([...picture.querySelectorAll("img, source")].map(node =>
+          (node.getAttribute("srcset") ?? node.getAttribute("src"))?.split("#")[1]))].join(",")));
+      expect(ids.slice(4, 7)).toEqual(["url0", "sales", "agents"]);
+      expect(ids.slice(11, 14)).toEqual(["url5", "holidays", "voice"]);
       expect(await page.locator("a[href*='zenn.dev/'][href*='/articles/']:visible").count()).toBe(zenn.length);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       expect(await page.locator("a:not(:visible)").count()).toBe(0);
@@ -137,6 +144,8 @@ for (const scheme of ["dark", "light"] as const) {
       nodes.map(node => new URL((node as HTMLImageElement).currentSrc).pathname));
     expect(images).toHaveLength(GENERATED_PICTURES);
     expect(images.every(path => new RegExp(`/chat-[a-f0-9]{16}-still-${scheme}[.]svg$`).test(path))).toBe(true);
+    await expect(page.locator('img[src$="#sales"]')).toHaveAttribute("alt", /架空の売上データ.*4月の売上は24万円/);
+    await expect(page.locator('img[src$="#holidays"]')).toHaveAttribute("alt", /2027年のGW.*7連休/);
     const links = await page.locator("a").evaluateAll(nodes => nodes.map(a => a.getAttribute("href")));
     expect(links).toContain("assets/generated/conversation.md");
     // 39 public catalog and profile URLs plus the local transcript.
