@@ -70,6 +70,8 @@ describe("sequential delivery", () => {
       const still = readFileSync(`assets/generated/chat-still-${theme}.svg`, "utf8");
       const ids = (s: string) => [...s.matchAll(/<view id="(\w+)"/g)].map(m => m[1]);
       const views = ids(sheet);
+      expect(sheet.match(/<svg\b/g)).toHaveLength(1);
+      expect(sheet.match(/<clipPath /g)).toHaveLength(3);
       expect(views).toEqual(["opening", "satoyama", "shiomi", ...ids(still)]);
       expect(still).not.toMatch(/<set |<animate/);
       expect(Buffer.byteLength(sheet)).toBeLessThan(3_800_000);

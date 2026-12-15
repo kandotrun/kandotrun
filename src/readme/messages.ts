@@ -140,7 +140,9 @@ function film(id: keyof Frames, uri: string, y: number, count: number, after: Me
     `${-(i % cols) * w} ${-Math.floor(i / cols) * h}`).join(";");
   const repeat = opening ? 'fill="freeze"' : 'repeatCount="indefinite"';
   const view = opening ? "" : `<view id="${id}" viewBox="0 ${y} ${w} ${h}"/>`;
-  return `${view}<svg x="${opening ? 10 : 0}" y="${y}" width="${w}" height="${h}" overflow="hidden" opacity="0">${fadeIn(start)}<image href="${uri}" width="${w * cols}" height="${h * rows}" preserveAspectRatio="none"><animateTransform attributeName="transform" type="translate" values="${positions}" calcMode="discrete" begin="${start}ms" dur="${Math.round(count * 1000 / 12)}ms" ${repeat}/></image></svg>`;
+  // A nested SVG has its own SMIL time container in Chromium. A clipped
+  // group keeps the reveal and the first frame on the message clock.
+  return `${view}<clipPath id="crop-${id}"><rect width="${w}" height="${h}"/></clipPath><g transform="translate(${opening ? 10 : 0} ${y})" clip-path="url(#crop-${id})" opacity="0">${fadeIn(start)}<image href="${uri}" width="${w * cols}" height="${h * rows}" preserveAspectRatio="none"><animateTransform attributeName="transform" type="translate" values="${positions}" calcMode="discrete" begin="${start}ms" dur="${Math.round(count * 1000 / 12)}ms" ${repeat}/></image></g>`;
 }
 
 export function renderSheet(theme: string, labels: Label[], frames?: Frames) {
