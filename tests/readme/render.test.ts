@@ -149,7 +149,14 @@ describe("sequential delivery", () => {
       for (const suffix of ["", "-still"]) {
         const references = new RegExp(`chat${suffix}-${theme}\\.svg#(\\w+)`, "g");
         const used = (suffix ? ids(still) : views).filter(id => id !== "articles" || feeds.zenn.length > 0);
-        expect([...readme.matchAll(references)].map(m => m[1]).sort()).toEqual(used.sort());
+        const pictures = [...readme.matchAll(/<picture>.*?<\/picture>/g)];
+        const selected = pictures.map(([html]) => {
+          const matches = [...html.matchAll(references)].map(m => m[1]);
+          // Phone sizing may repeat a source, but it must select the same view.
+          expect(new Set(matches).size).toBe(1);
+          return matches[0];
+        });
+        expect(selected.sort()).toEqual(used.sort());
       }
       const bubbles = sheet.split('<view id="').slice(1).filter(view => Object.hasOwn(messages, view.split('"')[0]!));
       const times = bubbles.map(view => Number(view.match(/type="translate" values="0 5;0 0" begin="(\d+)ms"/)?.[1]));

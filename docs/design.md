@@ -18,6 +18,13 @@ keeps its answer visible. `messages.ts` shifts later cues by 6.26 seconds per
 demo. The reduced-motion sheets draw only the finished diagrams. Image alt
 text and the plain transcript include the prompt, steps, and answer.
 
+On phones the profile column is 82px narrower than the viewport. The
+repository page uses 66px. GitHub limits image widths without scaling the
+height attribute, so the agent pictures offer size-specific sources for
+both pages. Every source in a theme and motion setting points at the same
+sheet and fragment. Removing the explicit height gives a diagram the
+intrinsic aspect ratio of the first chat bubble.
+
 The WebP frame grids in `assets/showcase` were exported at 12 fps from the
 existing public WebPs. The landscape uses the video area from 2.25 seconds
 onwards (9 columns, 8 rows). Gameplay grids have 7 columns, with 43 and 40

@@ -136,6 +136,29 @@ for (const scheme of ["dark", "light"] as const) {
 }
 
 for (const scheme of ["dark", "light"] as const) {
+  test(`${scheme}: compact agent demos keep the same sheet and fit narrow screens`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await open(page, scheme, 372);
+    for (const reducedMotion of ["no-preference", "reduce"] as const) {
+      await page.emulateMedia({ reducedMotion });
+      for (const width of [320, 375, 393, 480]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.locator("article").evaluate((article, w) => {
+          article.style.maxWidth = Math.min(w - 82, 372) + "px";
+        }, width);
+        const suffix = (reducedMotion === "reduce" ? "-still" : "") + `-${scheme}.svg`;
+        const diagrams = page.locator('img[src$="#sales"], img[src$="#holidays"]');
+        await expect(diagrams).toHaveCount(2);
+        await expect.poll(() => diagrams.evaluateAll((nodes, suffix) => nodes.every(node => {
+          const img = node as HTMLImageElement;
+          const extra = img.height - img.width * 338 / 372;
+          return img.complete && new URL(img.currentSrc).pathname.endsWith(suffix)
+            && img.width > 230 && extra >= -1 && extra <= 40;
+        }), suffix)).toBe(true);
+      }
+    }
+  });
+
   test(`phone: ${scheme} stills and direct links`, async ({ page }) => {
     await page.setViewportSize({ width: 393, height: 852 });
     await page.emulateMedia({ reducedMotion: "reduce" });

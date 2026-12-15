@@ -18,11 +18,29 @@ const row = (...links: Link[]) => links;
 function picture(id: string, alt: string, width: number, height?: number) {
   const path = (theme: string, still = false) =>
     `${sheetPath(theme, still)}#${id}`;
+  const dark = "(prefers-color-scheme: dark)";
+  const reduce = "(prefers-reduced-motion: reduce)";
+  const variants = [
+    [`${reduce} and ${dark}`, path("dark", true)],
+    [reduce, path("light", true)],
+    [dark, path("dark")],
+    ["", path("light")],
+  ] as const;
+  // GitHub caps width but keeps the img height. The sheet's intrinsic ratio
+  // belongs to a bubble, so omitting height would shrink the whole diagram.
+  // Size the same fragment to the phone column, with no additional downloads.
+  const narrow = Object.hasOwn(demos, id) ? [340, 368, 396, 424].flatMap(limit => {
+    const repoGutters = 66; // The profile has another 16px of horizontal padding.
+    const h = Math.round((limit - repoGutters) * demoSize.height / demoSize.width);
+    return variants.map(([media, src]) => {
+      const query = [`(max-width: ${limit}px)`, media].filter(Boolean).join(" and ");
+      return `<source media="${query}" srcset="${src}" width="${width}" height="${h}">`;
+    });
+  }) : [];
   return [
     "<picture>",
-    `<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${path("dark", true)}">`,
-    `<source media="(prefers-reduced-motion: reduce)" srcset="${path("light", true)}">`,
-    `<source media="(prefers-color-scheme: dark)" srcset="${path("dark")}">`,
+    ...narrow,
+    ...variants.filter(([media]) => media).map(([media, src]) => `<source media="${media}" srcset="${src}">`),
     `<img src="${path("light")}" alt="${esc(alt)}" width="${width}"${height ? ` height="${height}"` : ""}>`,
     "</picture>",
   ].join("");
