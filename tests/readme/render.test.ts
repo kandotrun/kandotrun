@@ -111,6 +111,10 @@ describe("sequential delivery", () => {
       const start = Math.round(arrivesAt[item.after] * 1000) + item.delayMs;
       const fragment = view(animated, id);
       const poster = view(still, id);
+      for (const demo of [fragment, poster]) {
+        expect(demo).toMatch(/<text x="18" y="29"[^>]*>AIエージェント<\/text>/);
+        expect(demo.split("AIエージェント")[0]).not.toMatch(/<path |<circle |type="rotate"/);
+      }
       expect(fragment).toMatch(/<g opacity="0"[^>]*><animate attributeName="opacity"/);
       const cues = [...fragment.matchAll(/begin="(\d+)ms" dur="(\d+)ms"/g)];
       expect(cues.length).toBeGreaterThan(1);

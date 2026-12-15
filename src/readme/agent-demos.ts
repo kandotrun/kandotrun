@@ -186,11 +186,8 @@ export function renderDemo(id: Demo, y: number, theme: string, startMs: number, 
   const { color: c, show, animate } = pen;
   const { tag, prompt, reply } = demos[id];
   const { width, height } = demoSize;
-  const mark = [0, 90, 180, 270].map(angle => el("g", { transform: `rotate(${angle})` },
-    path("M-1 -2L-1 -8A2 2 0 0 1 3 -8V-5L6 -5", c.blue, 1.85))).join("");
   const header = box(1, 1, width - 2, height - 2, 21, c.panel, c.hair)
-    + group(26, 24, el("g", {}, animate("transform", "-110 0 0;0 0 0", 0, 950, "rotate") + mark))
-    + text(44, 29, "AIエージェント", 14, c.ink, 650, "start")
+    + text(18, 29, "AIエージェント", 14, c.ink, 650, "start")
     + text(354, 29, tag, 12.5, c.sub, 500, "end") + path("M17 45H355", c.hair);
   const question = box(60, 59, 292, 41, 19, c.solid)
     + path("M340 92Q344 100 357 99Q352 96 352 84Z", "none", 1, c.solid)
