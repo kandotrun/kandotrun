@@ -1,15 +1,29 @@
 # Chat transcript
 
-Run `just build` after editing `src/readme/messages.ts` or `src/readme/render.ts`.
+Run `just build` after editing the files in `src/readme/`.
 The scheduled update runs the same generator, including the Zenn labels.
 
 Each theme uses a single SVG. Named views select the opening, bubbles, two
-video attachments, and the visible text of each anchor. The SVG timeline starts
+agent demos, three game clips, and the visible text of each anchor. The SVG timeline starts
 when the browser loads the sheet. Bubbles, footage, and captions share that
 clock. Sheet filenames include a content hash to prevent stale captions
 when the feed changes. Clips start 300 ms after their message and captions start 260 ms after
 theirs. The transcript link follows the fourth bubble. The landscape animation
 in the game section holds its final frame. Both gameplay clips repeat.
+
+`agent-demos.ts` draws two examples using sample data. The sales chart follows
+the execution platform and the transcript link. The holiday calendar follows
+the MCP links. Each demo uses the sheet clock, finishes in 5.915 seconds, and
+keeps its answer visible. `messages.ts` shifts later cues by 6.26 seconds per
+demo. The reduced-motion sheets draw only the finished diagrams. Image alt
+text and the plain transcript include the prompt, steps, and answer.
+
+On phones the profile column is 82px narrower than the viewport. The
+repository page uses 66px. GitHub limits image widths without scaling the
+height attribute, so the agent pictures offer size-specific sources for
+both pages. Every source in a theme and motion setting points at the same
+sheet and fragment. Removing the explicit height gives a diagram the
+intrinsic aspect ratio of the first chat bubble.
 
 The WebP frame grids in `assets/showcase` were exported at 12 fps from the
 existing public WebPs. The landscape uses the video area from 2.25 seconds

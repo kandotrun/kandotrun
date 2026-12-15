@@ -5,6 +5,7 @@ data and run the build; never edit the output by hand.
 
 | Change | Edit |
 | --- | --- |
+| Chat text, timing, agent demos, and project links | `src/readme/messages.ts`, `src/readme/agent-demos.ts`, `src/readme/render.ts` |
 | Intro, NOW, WORK, featured projects, products, OSS lists, badges | `data/profile.ts` |
 | Hero photos and their EXIF readout | `assets/photos/*.jpg` + `data/photos.ts` |
 | Colors | `src/render/theme.ts` |
