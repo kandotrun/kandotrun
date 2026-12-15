@@ -83,7 +83,7 @@ async function open(page: Page, scheme: "dark" | "light", column: number) {
 
 
 test("rendered HTML retains every theme-aware <picture>", () => {
-  const sources = html.match(/<source media="\(prefers-color-scheme: dark\)" srcset="assets\/generated\/chat-dark\.svg#[^"]+">/g) ?? [];
+  const sources = html.match(/<source media="\(prefers-color-scheme: dark\)" srcset="assets\/generated\/chat-[a-f0-9]{16}-dark\.svg#[^"]+">/g) ?? [];
   expect(sources.length).toBe(GENERATED_PICTURES);
   expect(html).not.toContain("<script");
 });
@@ -140,7 +140,7 @@ for (const scheme of ["dark", "light"] as const) {
     const bubbles = await page.locator('article img:not([src$="#opening"]):not([src$="#satoyama"]):not([src$="#shiomi"])').evaluateAll(nodes =>
       nodes.map(node => new URL((node as HTMLImageElement).currentSrc).pathname));
     expect(bubbles).toHaveLength(BUBBLES + LABELS);
-    expect(bubbles.every(path => path.endsWith(`/chat-still-${scheme}.svg`))).toBe(true);
+    expect(bubbles.every(path => new RegExp(`/chat-[a-f0-9]{16}-still-${scheme}[.]svg$`).test(path))).toBe(true);
     expect(images[0]?.src).toMatch(new RegExp(`chat-still-${scheme}.webp$`));
     for (const image of images.slice(1)) expect(image.src).toMatch(/-still\.webp$/);
     const links = await page.locator("a").evaluateAll(nodes => nodes.map(a => a.getAttribute("href")));

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { profile } from "../../data/profile";
@@ -6,12 +7,20 @@ import { renderReadme } from "../../src/readme/render";
 import { FeedSnapshot } from "../../src/contract/schema";
 
 const feeds = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds.json", "utf8")));
+const committed = readFileSync("README.md", "utf8");
+function readSheet(variant: string) {
+  const match = committed.match(new RegExp(`assets/generated/chat-([a-f0-9]{16})-${variant}[.]svg`));
+  if (!match) throw new Error("Missing sheet " + variant);
+  const svg = readFileSync(match[0], "utf8");
+  expect(createHash("sha256").update(svg).digest("hex").slice(0, 16)).toBe(match[1]);
+  return svg;
+}
 const labels: Label[] = [];
 const readme = renderReadme({ profile, feeds }, false, labels);
 
 describe("showcase", () => {
   it("keeps the committed profile in sync with scheduled regeneration", () => {
-    expect(readFileSync("README.md", "utf8")).toBe(readme);
+    expect(committed.replaceAll(/chat-[a-f0-9]{16}-/g, "chat-")).toBe(readme);
     expect(readme).toContain(profile.nameJa);
     expect(readme).not.toMatch(/<details|<h[1-6]|^#/m);
     expect(readme).not.toMatch(/shields\.io|assets\/photos|CONTACT SHEET|github.com\/kandotrun\/satoyama/i);
@@ -66,8 +75,8 @@ describe("sequential delivery", () => {
     expect(external(transcript)).toEqual(external(readme));
     expect(transcript).not.toMatch(/\.svg|<source/);
     for (const theme of ["light", "dark"]) {
-      const sheet = readFileSync(`assets/generated/chat-${theme}.svg`, "utf8");
-      const still = readFileSync(`assets/generated/chat-still-${theme}.svg`, "utf8");
+      const sheet = readSheet(theme);
+      const still = readSheet("still-" + theme);
       const ids = (s: string) => [...s.matchAll(/<view id="(\w+)"/g)].map(m => m[1]);
       const views = ids(sheet);
       expect(sheet.match(/<svg\b/g)).toHaveLength(1);

@@ -6,7 +6,8 @@ The scheduled update runs the same generator, including the Zenn labels.
 Each theme uses a single SVG. Named views select the opening, bubbles, two
 video attachments, and the visible text of each anchor. The SVG timeline starts
 when the browser loads the sheet. Bubbles, footage, and captions share that
-clock. Clips start 300 ms after their message and captions start 260 ms after
+clock. Sheet filenames include a content hash to prevent stale captions
+when the feed changes. Clips start 300 ms after their message and captions start 260 ms after
 theirs. The opening holds its final frame. Both gameplay clips repeat.
 
 The WebP frame grids in `assets/showcase` were exported at 12 fps from the

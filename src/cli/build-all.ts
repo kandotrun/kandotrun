@@ -1,6 +1,7 @@
 // Renders every generated file in memory: themed SVGs under assets/generated/
 // and README.md. src/cli/build.ts writes the result only once all of it has
 // rendered, so a renderer that throws leaves the previous output untouched.
+import { createHash } from "node:crypto";
 import type { FeedSnapshot, GitHubSnapshot, PhotoMeta, Profile } from "../contract/schema";
 import { generatedPath } from "../readme/paths";
 import { renderReadme, transcriptPath } from "../readme/render";
@@ -22,11 +23,19 @@ export async function buildAll(input: BuildInput, assets: AssetLoader): Promise<
   const { profile, github, feeds } = input;
   const files = new Map<string, string>();
   const labels: Label[] = [];
-  files.set("README.md", renderReadme({ profile, feeds }, false, labels));
+  let readme = renderReadme({ profile, feeds }, false, labels);
+  // GitHub caches raw files independently of README and its link targets.
+  // A new sheet must never reuse captions from a previous feed or layout.
+  function publishSheet(path: string, svg: string) {
+    const hash = createHash("sha256").update(svg).digest("hex").slice(0, 16);
+    const revision = path.replace("chat-", `chat-${hash}-`);
+    files.set(revision, svg);
+    readme = readme.replaceAll(path + "#", revision + "#");
+  }
   for (const name of themeNames) {
     const ctx: RenderContext = { theme: themes[name], assets };
-    files.set(sheetPath(name, true), renderSheet(name, labels));
-    files.set(sheetPath(name), renderSheet(name, labels, {
+    publishSheet(sheetPath(name, true), renderSheet(name, labels));
+    publishSheet(sheetPath(name), renderSheet(name, labels, {
       opening: await assets.frames("chat-" + name),
       satoyama: await assets.frames("satoyama"),
       shiomi: await assets.frames("shiomi"),
@@ -34,6 +43,7 @@ export async function buildAll(input: BuildInput, assets: AssetLoader): Promise<
     files.set(generatedPath("stats", name), await renderStats(github, ctx));
     files.set(generatedPath("contrib", name), await renderContrib(github, ctx));
   }
+  files.set("README.md", readme);
   files.set(transcriptPath, renderReadme({ profile, feeds }, true));
   return files;
 }
