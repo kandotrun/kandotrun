@@ -25,6 +25,17 @@ describe("mergeFeedSnapshot", () => {
     expect(merged.zenn[0]?.title).toBe("new");
   });
 
+  it("clears a successfully emptied feed while preserving a failed source across refreshes", () => {
+    const emptied = mergeFeedSnapshot(previous, { zenn: [] }, NOW);
+    expect(emptied.zenn).toEqual([]);
+    expect(emptied.youtube).toEqual([video]);
+    const refreshed = mergeFeedSnapshot(emptied, { youtube: [] }, NOW);
+    expect(refreshed.zenn).toEqual([]);
+    expect(refreshed.youtube).toEqual([]);
+    expect(previous.zenn).toEqual([article]);
+    expect(previous.youtube).toEqual([video]);
+  });
+
   it("falls back to an empty list when there is nothing to keep", () => {
     expect(mergeFeedSnapshot(null, {}, NOW)).toEqual({ fetchedAt: "2026-10-21T03:00:00Z", zenn: [], youtube: [] });
   });
