@@ -34,12 +34,13 @@ export async function buildAll(input: BuildInput, assets: AssetLoader): Promise<
   }
   for (const name of themeNames) {
     const ctx: RenderContext = { theme: themes[name], assets };
-    publishSheet(sheetPath(name, true), renderSheet(name, labels));
-    publishSheet(sheetPath(name), renderSheet(name, labels, {
-      opening: await assets.frames("chat-" + name),
-      satoyama: await assets.frames("satoyama"),
-      shiomi: await assets.frames("shiomi"),
-    }));
+    for (const still of [true, false]) {
+      publishSheet(sheetPath(name, still), renderSheet(name, labels, {
+        opening: await assets.frames("chat-" + name, still),
+        satoyama: await assets.frames("satoyama", still),
+        shiomi: await assets.frames("shiomi", still),
+      }, still));
+    }
     files.set(generatedPath("stats", name), await renderStats(github, ctx));
     files.set(generatedPath("contrib", name), await renderContrib(github, ctx));
   }

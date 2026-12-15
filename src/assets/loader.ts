@@ -36,9 +36,11 @@ export function createFsAssetLoader(root: string): AssetLoader {
   };
 
   return {
-    async frames(id) {
+    async frames(id, still = false) {
       if (!/^(chat-(dark|light)|satoyama|shiomi)$/.test(id)) throw new Error("Unknown frame atlas");
-      return dataUri("image/webp", await readFile(join(root, "assets/showcase", id + "-frames.webp")));
+      const poster = id.startsWith("chat-") ? id.replace("chat-", "chat-still-") : id + "-wide-still";
+      const file = still ? poster : id + "-frames";
+      return dataUri("image/webp", await readFile(join(root, "assets/showcase", file + ".webp")));
     },
     async fontCss(role, text) {
       const spec = FONTS[role];

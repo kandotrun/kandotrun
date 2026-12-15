@@ -14,9 +14,9 @@ const link = (name: string, url: string) => ({ name, url });
 type Link = ReturnType<typeof link>;
 const row = (...links: Link[]) => links;
 
-function picture(id: string, alt: string, width: number, height?: number, poster?: string) {
+function picture(id: string, alt: string, width: number, height?: number) {
   const path = (theme: string, still = false) =>
-    still && poster ? `assets/showcase/${poster.replace("{theme}", theme)}.webp` : `${sheetPath(theme, still)}#${id}`;
+    `${sheetPath(theme, still)}#${id}`;
   return [
     "<picture>",
     `<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${path("dark", true)}">`,
@@ -52,7 +52,7 @@ export function renderReadme({ profile, feeds }: ReadmeInput, instant = false, l
   };
   const attachment = (id: string, alt: string, href?: string) => {
     const body = instant ? `<img src="../showcase/${id}-wide-still.webp" alt="${esc(alt)}" width="364">`
-      : picture(id, alt, 364, 205, id + "-wide-still");
+      : picture(id, alt, 364, 205);
     return href ? `<a href="${esc(href)}">${body}</a>` : body;
   };
   const repo = `https://github.com/${profile.handle}`;
@@ -83,8 +83,8 @@ export function renderReadme({ profile, feeds }: ReadmeInput, instant = false, l
       "いま広島で、Mac向けの箱庭ゲーム「里山」を作ってます",
       "真ん中の橋、見えますか？",
       "近くで見るとこんな感じです",
-    ].join("<br>")) : center(picture("opening", "こんにちは、二宮 貫です！ いま広島で、Mac向けの箱庭ゲーム「里山」を作ってます（格子が立ち上がり、川と街に色が広がります）真ん中の橋、見えますか？ 近くで見るとこんな感じです", 384, 429, "chat-still-{theme}")),
-    !instant && center(anchor(link("待たずに全文を読む", transcriptPath), "hello")),
+    ].join("<br>")) : center(picture("opening", "こんにちは、二宮 貫です！ いま広島で、Mac向けの箱庭ゲーム「里山」を作ってます（格子が立ち上がり、川と街に色が広がります）真ん中の橋、見えますか？ 近くで見るとこんな感じです", 384, 429)),
+    !instant && center(anchor(link("待たずに全文を読む", transcriptPath), "closeup")),
     center(attachment("satoyama", "里山の川辺でサギが魚を狙い、住民が橋を渡る様子")),
     message(["heron", "rain"]),
     message(["residents", "training"]),

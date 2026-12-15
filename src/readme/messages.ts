@@ -145,11 +145,21 @@ function film(id: keyof Frames, uri: string, y: number, count: number, after: Me
   return `${view}<clipPath id="crop-${id}"><rect width="${w}" height="${h}"/></clipPath><g transform="translate(${opening ? 10 : 0} ${y})" clip-path="url(#crop-${id})" opacity="0">${fadeIn(start)}<image href="${uri}" width="${w * cols}" height="${h * rows}" preserveAspectRatio="none"><animateTransform attributeName="transform" type="translate" values="${positions}" calcMode="discrete" begin="${start}ms" dur="${Math.round(count * 1000 / 12)}ms" ${repeat}/></image></g>`;
 }
 
-export function renderSheet(theme: string, labels: Label[], frames?: Frames) {
-  const still = !frames;
+// GitHub constrains image width but retains the HTML height on phones.
+// Fit the existing posters inside the same SVG views as the animation.
+function poster(id: keyof Frames, uri: string, y: number) {
+  const [width, height] = id === "opening" ? [372, 416] : [364, 205];
+  return `<view id="${id}" viewBox="0 ${y} ${width} ${height}"/><image y="${y}" width="${width}" height="${height}" preserveAspectRatio="xMidYMid meet" href="${uri}"/>`;
+}
+
+export function renderSheet(theme: string, labels: Label[], frames: Frames, still: boolean) {
   // Leave generous gaps: on narrow screens a fixed-height image can show
   // content beyond its viewBox in the letterboxed margins.
-  const opening = frames ? [
+  const opening = still ? [
+    poster("opening", frames.opening, 0),
+    poster("satoyama", frames.satoyama, 760),
+    poster("shiomi", frames.shiomi, 1250),
+  ].join("") : [
     '<view id="opening" viewBox="0 0 372 416"/>',
     renderMessage("hello", theme, false, 3, 40),
     renderMessage("town", theme, false, 48, 64),
@@ -158,7 +168,7 @@ export function renderSheet(theme: string, labels: Label[], frames?: Frames) {
     renderMessage("closeup", theme, false, 371, 40),
     film("satoyama", frames.satoyama, 760, 43, "closeup"),
     film("shiomi", frames.shiomi, 1250, 40, "horror"),
-  ].join("") : "";
+  ].join("");
   const views = (Object.keys(messages) as Message[]).slice(4).map((key, i) => {
     const y = 1700 + i * 100;
     return `<view id="${key}" viewBox="0 ${y} 372 76"/>` + renderMessage(key, theme, still, y);

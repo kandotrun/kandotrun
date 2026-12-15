@@ -34,13 +34,16 @@ describe("showcase", () => {
   });
 
   it("uses static alternatives for all three recordings", () => {
-    const posters = new Set(readme.match(/assets\/showcase\/[\w-]+\.webp/g));
-    expect(posters.size).toBe(4);
-    for (const path of posters) {
-      expect(path).toContain("-still");
-      const file = readFileSync(path);
-      expect(file.toString("ascii", 8, 12)).toBe("WEBP");
-      expect(file.includes("ANIM")).toBe(false);
+    for (const theme of ["dark", "light"]) {
+      const sheet = readSheet("still-" + theme);
+      const posters = [...sheet.matchAll(/preserveAspectRatio="xMidYMid meet" href="data:image\/webp;base64,([^"]+)"/g)];
+      const files = [`chat-still-${theme}`, "satoyama-wide-still", "shiomi-wide-still"];
+      expect(posters).toHaveLength(files.length);
+      files.forEach((name, index) => {
+        const file = readFileSync(`assets/showcase/${name}.webp`);
+        expect(file.includes("ANIM")).toBe(false);
+        expect(posters[index]?.[1]).toBe(file.toString("base64"));
+      });
     }
   });
 
@@ -61,13 +64,37 @@ describe("showcase", () => {
     expect(readme.replace(/<[^>]+>/g, "").trim()).toBe("");
     expect(readme.match(/<a href=/g)).toHaveLength(41 + feeds.zenn.length);
     expect(labels).toHaveLength(40 + feeds.zenn.length);
-    expect(labels[0]?.after).toBe("hello");
+    expect(labels[0]?.after).toBe("closeup");
     expect(labels.at(-1)?.after).toBe("bye");
     expect(readme.match(/<a href="[^"]+"><picture>/g)).toHaveLength(labels.length + 1);
   });
 });
 
 describe("sequential delivery", () => {
+  it.each(["light", "dark"])("never reveals a %s label or clip before the preceding on-screen element", theme => {
+    // Follow the actual README order, not the declaration order of SVG views.
+    // The first image contains four messages and the wireframe sequence.
+    const parts = readSheet(theme).split('<view id="').slice(1);
+    const reveals = new Map(parts.map(part => [
+      part.split('"')[0],
+      [...part.matchAll(/<animate attributeName="opacity" from="0" to="1" begin="(\d+)ms"/g)]
+        .map(match => Number(match[1])),
+    ]));
+    const order = [...committed.matchAll(/<img src="[^"]+\.svg#(\w+)"/g)].map(match => match[1]!);
+    expect(order.slice(0, 3)).toEqual(["opening", "url0", "satoyama"]);
+    expect(reveals.get("opening")).toEqual([625, 2000, 2300, 6250, 8125]);
+    expect(reveals.get("url0")).toEqual([8385]);
+    let previous = 0;
+    for (const id of order) {
+      const times = reveals.get(id) ?? [];
+      expect(times, id).toHaveLength(id === "opening" ? 5 : 1);
+      for (const time of times) {
+        expect(time, id).toBeGreaterThanOrEqual(previous);
+        previous = time;
+      }
+    }
+  });
+
   it("uses a single ordered sheet per theme and an immediate transcript", () => {
     const transcript = readFileSync("assets/generated/conversation.md", "utf8");
     expect(readme).toContain('href="assets/generated/conversation.md"');
@@ -81,7 +108,7 @@ describe("sequential delivery", () => {
       const views = ids(sheet);
       expect(sheet.match(/<svg\b/g)).toHaveLength(1);
       expect(sheet.match(/<clipPath /g)).toHaveLength(3);
-      expect(views).toEqual(["opening", "satoyama", "shiomi", ...ids(still)]);
+      expect(views).toEqual(ids(still));
       expect(still).not.toMatch(/<set |<animate/);
       expect(Buffer.byteLength(sheet)).toBeLessThan(3_800_000);
       for (const suffix of ["", "-still"]) {
