@@ -28,6 +28,12 @@ describe("staleSnapshotError", () => {
     );
   });
 
+  it("changes the warning at eight full days regardless of the timestamp offset", () => {
+    const snapshot = { fetchedAt: "2026-10-13T12:00:00+09:00" };
+    expect(staleSnapshotError(snapshot, new Date(NOW.getTime() - 1))).toBeNull();
+    expect(staleSnapshotError(snapshot, NOW)).toContain("8 days old");
+  });
+
   it("reports a snapshot without a usable fetchedAt", () => {
     expect(staleSnapshotError({}, NOW)).toMatch(/no valid fetchedAt/);
     expect(staleSnapshotError(null, NOW)).toMatch(/no valid fetchedAt/);
