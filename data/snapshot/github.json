@@ -1,26 +1,26 @@
 {
-  "fetchedAt": "2026-12-15T17:32:43.483Z",
+  "fetchedAt": "2026-12-16T02:48:25.798Z",
   "login": "kandotrun",
   "totals": {
     "publicRepos": 46,
     "stars": 8,
     "followers": 46,
-    "commits": 1156,
-    "pullRequests": 338,
+    "commits": 1207,
+    "pullRequests": 388,
     "issues": 45,
     "reviews": 4,
-    "contributions": 12741
+    "contributions": 12907
   },
   "languages": [
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "bytes": 27600879
+      "bytes": 27627180
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "bytes": 2600680
+      "bytes": 2603824
     },
     {
       "name": "Swift",
@@ -30,12 +30,12 @@
     {
       "name": "Python",
       "color": "#3572A5",
-      "bytes": 2289005
+      "bytes": 2294364
     },
     {
       "name": "Rust",
       "color": "#dea584",
-      "bytes": 2280904
+      "bytes": 2280986
     },
     {
       "name": "HTML",
@@ -50,7 +50,7 @@
     {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 69141
+      "bytes": 69196
     },
     {
       "name": "C++",
@@ -79,15 +79,10 @@
     }
   ],
   "contributions": {
-    "total": 12741,
+    "total": 12907,
     "weeks": [
       {
         "days": [
-          {
-            "date": "2025-12-15",
-            "count": 11,
-            "level": 1
-          },
           {
             "date": "2025-12-16",
             "count": 16,
@@ -2119,6 +2114,11 @@
           {
             "date": "2026-12-15",
             "count": 222,
+            "level": 3
+          },
+          {
+            "date": "2026-12-16",
+            "count": 177,
             "level": 3
           }
         ]
