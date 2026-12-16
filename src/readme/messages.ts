@@ -52,7 +52,7 @@ export const sheetPath = (theme: string, still = false) =>
 // A tail closes each group. A single author can send several short
 // messages before an attachment or a new topic.
 export const continues = new Set<Message>([
-  "hello", "platform", "check", "lina", "share", "dream", "residents", "engine",
+  "hello", "work", "platform", "check", "lina", "share", "dream", "now", "rain", "residents", "engine",
 ]);
 
 // Named views share one SVG, so every delay is relative to the same load.
@@ -80,13 +80,17 @@ for (const key of Object.keys(baseTimes) as Message[]) {
   arrivesAt[key] = (Math.round(baseTimes[key] * 1000) + pauses) / 1000;
 }
 
+const bubbleFont = "-apple-system,BlinkMacSystemFont,Helvetica Neue,Hiragino Sans,Yu Gothic UI,Noto Sans CJK JP,sans-serif";
+// Space to the left of each bubble rect so the bottom-left iMessage tail fits cleanly.
+export const leftGutter = 8;
+
 function animation(time: number, ink: string, background: string) {
   const start = Math.round(time * 1000);
   const typingStart = Math.max(0, start - 750);
   const dots = [0, 1, 2].map(i =>
-    `<circle cx="${29 + 12 * i}" cy="19" r="3.5" opacity=".33"><animate attributeName="opacity" values=".33;.9;.33" begin="${typingStart + 20 + i * 150}ms" dur=".38s"/></circle>`
+    `<circle cx="${leftGutter + 19 + 12 * i}" cy="19.5" r="3.5" opacity=".33"><animate attributeName="opacity" values=".33;.9;.33" begin="${typingStart + 20 + i * 150}ms" dur=".38s"/></circle>`
   ).join("");
-  const typing = `<g class="t" fill="${ink}" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.82;1" begin="${typingStart}ms" dur="${start - typingStart}ms"/><rect x="10" width="63" height="37" rx="18" fill="${background}"/>${dots}</g>`;
+  const typing = `<g class="t" fill="${ink}" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.82;1" begin="${typingStart}ms" dur="${start - typingStart}ms"/><rect x="${leftGutter}" y="1" width="62" height="37" rx="18" fill="${background}"/>${dots}</g>`;
   const enter = fadeIn(start) + `<animateTransform attributeName="transform" type="translate" values="0 5;0 0" begin="${start}ms" dur=".23s"/>`;
   return { typing, enter };
 }
@@ -98,35 +102,42 @@ function fadeIn(ms: number) {
 }
 
 function advance(c: string) {
-  if (c.charCodeAt(0) >= 128) return 17;
-  if (" iljrtf.,!".includes(c)) return 5;
-  if ("MWm".includes(c)) return 15;
-  return /[A-Z]/.test(c) ? 12 : 10;
+  if (c.charCodeAt(0) >= 128) return 16;
+  if (" iljrtf.,!()[]{}:;'".includes(c)) return 5;
+  if ("MWm".includes(c)) return 14;
+  return /[A-Z]/.test(c) ? 11 : 9.4;
+}
+
+export function messageSize(key: Message) {
+  const lines = messages[key];
+  const padding = 14;
+  const h = lines.length === 3 ? 82 : lines.length === 2 ? 60 : 38;
+  const rectWidth = Math.min(352, Math.ceil(padding * 2 + Math.max(...lines.map(line =>
+    [...line].reduce((n, c) => n + advance(c), 0)))));
+  return { width: leftGutter + rectWidth + 2, height: h + 2, rectWidth, h };
 }
 
 function renderMessage(key: Message, theme: string, still: boolean, y: number): string {
   const lines = messages[key];
   const dark = theme === "dark";
-  const padding = 13;
-  const leading = lines.length === 3 ? 22 : 24;
-  const h = lines.length === 3 ? 76 : lines.length === 2 ? 64 : 40;
-  const baseline = lines.length === 3 ? 22 : 26;
-  const width = Math.min(360, padding * 2 + Math.max(...lines.map(line =>
-    [...line].reduce((n, c) => n + advance(c), 0))));
+  const padding = 14;
+  const leading = 22;
+  const { rectWidth, h } = messageSize(key);
+  const baseline = 25;
   const title = esc(lines.join(" "));
   const text = lines.map((line, i) =>
-    `<text x="${10 + padding}" y="${baseline + i * leading}">${esc(line)}</text>`).join("");
+    `<text x="${leftGutter + padding}" y="${baseline + i * leading}">${esc(line)}</text>`).join("");
   const tail = continues.has(key) ? "" :
-    `<path transform="translate(0 ${h})" d="M10 -20C10 -9 10 -4 2 -1C10 1 16 -2 21 -6L27 -14Z"/>`;
-  const background = dark ? "#262c35" : "#eff1f4";
-  const ink = dark ? "#edf1f5" : "#1d2128";
+    `<path transform="translate(0 ${h + 1})" d="M8 -16C8 -6.5 5.2 -1.6 1 0C6.4 0.6 12.6 -0.8 17.5 -5.2L22 -12Z"/>`;
+  const background = dark ? "#2c2c2e" : "#e9e9eb";
+  const ink = dark ? "#f5f5f7" : "#1c1c1e";
   const { typing, enter } = still ? { typing: "", enter: "" } : animation(arrivesAt[key], ink, background);
-  return `<g transform="translate(0 ${y + (76 - h) / 2})"><title>${title}</title>${typing}<g opacity="${still ? 1 : 0}">${enter}<g fill="${background}"><rect x="10" width="${width}" height="${h}" rx="19"/>${tail}</g><g fill="${ink}" font-size="17" font-family="sans-serif" lang="ja">${text}</g></g></g>`;
+  return `<g transform="translate(0 ${y})"><title>${title}</title>${typing}<g opacity="${still ? 1 : 0}">${enter}<g fill="${background}"><rect x="${leftGutter}" y="1" width="${rectWidth}" height="${h}" rx="18"/>${tail}</g><g fill="${ink}" font-size="16" font-family="${bubbleFont}" lang="ja">${text}</g></g></g>`;
 }
 
-export type Label = { id: string; lines: string[]; width: number; height: number; after: Message };
+export type Label = { id: string; lines: string[]; x: number; width: number; height: number; after: Message };
 
-export function labelFor(id: string, text: string, after: Message): Label {
+export function labelFor(id: string, text: string, after: Message, firstInRow = true): Label {
   // Match 14px captions, leaving a small margin for platform font differences.
   const measure = (value: string) => Math.ceil([...value].reduce((sum, ch) =>
     sum + (ch.charCodeAt(0) >= 128 ? 14 : advance(ch) * 0.94), 0));
@@ -147,15 +158,16 @@ export function labelFor(id: string, text: string, after: Message): Label {
     line = [...last].slice(split).join("") + line;
   }
   lines.push(line);
-  return { id, lines, width: Math.max(...lines.map(measure)) + 12, height: lines.length * 20 + 6, after };
+  const x = firstInRow ? leftGutter : 4;
+  return { id, lines, x, width: x + Math.max(...lines.map(measure)) + 6, height: lines.length * 20 + 4, after };
 }
 
 function renderLabel(label: Label, y: number, theme: string, still: boolean) {
-  const { id, width, height, lines, after } = label;
+  const { id, width, height, x, lines, after } = label;
   const text = lines.map((line, i) =>
-    `<text x="${width / 2}" y="${18 + i * 20}">${esc(line)}</text>`).join("");
+    `<text x="${x}" y="${16 + i * 20}">${esc(line)}</text>`).join("");
   const delay = Math.round(arrivesAt[after] * 1000) + 260;
-  return `<view id="${id}" viewBox="0 ${y} ${width} ${height}"/><g transform="translate(0 ${y})" opacity="${still ? 1 : 0}" fill="${theme === "dark" ? "#58a6ff" : "#0969da"}" text-anchor="middle" font-family="sans-serif" font-size="14" text-decoration="underline" lang="ja">${still ? "" : fadeIn(delay)}${text}</g>`;
+  return `<view id="${id}" viewBox="0 ${y} ${width} ${height}"/><g transform="translate(0 ${y})" opacity="${still ? 1 : 0}" fill="${theme === "dark" ? "#0a84ff" : "#007aff"}" text-anchor="start" font-family="${bubbleFont}" font-size="14" text-decoration="underline" lang="ja">${still ? "" : fadeIn(delay)}${text}</g>`;
 }
 
 export type Frames = Record<"opening" | "satoyama" | "shiomi", string>;
@@ -169,10 +181,10 @@ function film(id: keyof Frames, uri: string, y: number, count: number, after: Me
   const positions = Array.from({ length: count }, (_, i) =>
     `${-(i % cols) * w} ${-Math.floor(i / cols) * h}`).join(";");
   const repeat = opening ? 'fill="freeze"' : 'repeatCount="indefinite"';
-  const view = `<view id="${id}" viewBox="0 ${y} ${w} ${h}"/>`;
+  const view = `<view id="${id}" viewBox="0 ${y} ${w + leftGutter} ${h}"/>`;
   // A nested SVG has its own SMIL time container in Chromium. A clipped
   // group keeps the reveal and the first frame on the message clock.
-  return `${view}<clipPath id="crop-${id}"><rect width="${w}" height="${h}"/></clipPath><g transform="translate(0 ${y})" clip-path="url(#crop-${id})" opacity="0">${fadeIn(start)}<image href="${uri}" width="${w * cols}" height="${h * rows}" preserveAspectRatio="none"><animateTransform attributeName="transform" type="translate" values="${positions}" calcMode="discrete" begin="${start}ms" dur="${Math.round(count * 1000 / 12)}ms" ${repeat}/></image></g>`;
+  return `${view}<clipPath id="crop-${id}"><rect width="${w}" height="${h}" rx="18"/></clipPath><g transform="translate(${leftGutter} ${y})" clip-path="url(#crop-${id})" opacity="0">${fadeIn(start)}<image href="${uri}" width="${w * cols}" height="${h * rows}" preserveAspectRatio="none"><animateTransform attributeName="transform" type="translate" values="${positions}" calcMode="discrete" begin="${start}ms" dur="${Math.round(count * 1000 / 12)}ms" ${repeat}/></image></g>`;
 }
 
 // GitHub constrains image width but retains the HTML height on phones.
@@ -180,10 +192,10 @@ function film(id: keyof Frames, uri: string, y: number, count: number, after: Me
 function poster(id: keyof Frames, uri: string, y: number) {
   // Only the 352 × 198 landscape within the original composite is relevant.
   if (id === "opening") {
-    return `<view id="opening" viewBox="0 ${y} 352 198"/><clipPath id="landscape"><rect width="352" height="198"/></clipPath><g transform="translate(0 ${y})" clip-path="url(#landscape)"><image x="-10" y="-120" width="372" height="416" preserveAspectRatio="xMidYMid meet" href="${uri}"/></g>`;
+    return `<view id="opening" viewBox="0 ${y} ${352 + leftGutter} 198"/><clipPath id="crop-opening"><rect width="352" height="198" rx="18"/></clipPath><g transform="translate(${leftGutter} ${y})" clip-path="url(#crop-opening)"><image x="-10" y="-120" width="372" height="416" preserveAspectRatio="xMidYMid meet" href="${uri}"/></g>`;
   }
   const [width, height] = [364, 205];
-  return `<view id="${id}" viewBox="0 ${y} ${width} ${height}"/><image y="${y}" width="${width}" height="${height}" preserveAspectRatio="xMidYMid meet" href="${uri}"/>`;
+  return `<view id="${id}" viewBox="0 ${y} ${width + leftGutter} ${height}"/><clipPath id="crop-${id}"><rect width="${width}" height="${height}" rx="18"/></clipPath><g transform="translate(${leftGutter} ${y})" clip-path="url(#crop-${id})"><image width="${width}" height="${height}" preserveAspectRatio="xMidYMid meet" href="${uri}"/></g>`;
 }
 
 export function renderSheet(theme: string, labels: Label[], frames: Frames, still: boolean) {
@@ -199,10 +211,11 @@ export function renderSheet(theme: string, labels: Label[], frames: Frames, stil
     film("shiomi", frames.shiomi, 1250, 40, "horror"),
   ].join("");
   const views = (Object.keys(messages) as Message[]).map((key, i) => {
-    const y = 1700 + i * 100;
-    return `<view id="${key}" viewBox="0 ${y} 372 76"/>` + renderMessage(key, theme, still, y);
+    const y = 1700 + i * 120;
+    const { width, height } = messageSize(key);
+    return `<view id="${key}" viewBox="0 ${y} ${width} ${height}"/>` + renderMessage(key, theme, still, y);
   });
-  let offset = 1700 + views.length * 100 + 200;
+  let offset = 1700 + views.length * 120 + 200;
   for (const label of labels) {
     views.push(renderLabel(label, offset, theme, still));
     offset += label.height + 80;
@@ -215,5 +228,6 @@ export function renderSheet(theme: string, labels: Label[], frames: Frames, stil
     offset += demos[id].height;
   }
   const style = still ? "" : "<style>@media(prefers-reduced-motion:reduce){.t{display:none}}</style>";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="372" height="76" viewBox="0 1700 372 76"><title>二宮 貫の作品紹介</title>${style}${opening}${views.join("\n")}</svg>`;
+  const first = messageSize("hello");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${first.width}" height="${first.height}" viewBox="0 1700 ${first.width} ${first.height}" preserveAspectRatio="xMinYMid meet"><title>二宮 貫の作品紹介</title>${style}${opening}${views.join("\n")}</svg>`;
 }

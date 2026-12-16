@@ -2,13 +2,13 @@ import { el, esc } from "../render/svg";
 
 function palette(dark: boolean) {
   return dark ? {
-    bg: "#0d1117", panel: "#151a21", hair: "#2b3440", ink: "#f1f5fa", sub: "#a5b1bf",
-    line: "#4a5766", muted: "#262f39", solid: "#e8edf3", inverse: "#151c24", tile: "#202933",
-    blue: "#80bcff", teal: "#8dd8ea", bar: "#6994b8", tint: "#1c3143", bubble: "#262c35", dot: "#48576b",
+    bg: "#0d1117", panel: "#1c1c1e", hair: "#38383a", ink: "#f5f5f7", sub: "#98989d",
+    line: "#545458", muted: "#2c2c2e", solid: "#0a84ff", inverse: "#ffffff", tile: "#2c2c2e",
+    blue: "#0a84ff", teal: "#64d2ff", bar: "#5e9eff", tint: "#1a2f4d", bubble: "#2c2c2e", dot: "#48484a",
   } : {
-    bg: "#fff", panel: "#f8f9fb", hair: "#dfe4eb", ink: "#171e28", sub: "#536274",
-    line: "#a0b0bf", muted: "#e8edf3", solid: "#222b36", inverse: "#fff", tile: "#fff",
-    blue: "#0969da", teal: "#007e95", bar: "#5f87ad", tint: "#e0ecf9", bubble: "#eff1f4", dot: "#b9c8d9",
+    bg: "#ffffff", panel: "#f5f5f7", hair: "#e5e5ea", ink: "#1c1c1e", sub: "#636366",
+    line: "#aeaeb2", muted: "#e5e5ea", solid: "#007aff", inverse: "#ffffff", tile: "#ffffff",
+    blue: "#007aff", teal: "#007e95", bar: "#5a9cf8", tint: "#e5f1ff", bubble: "#e9e9eb", dot: "#c7c7cc",
   };
 }
 
@@ -62,14 +62,15 @@ export function drawing(theme: string, startMs: number, still: boolean) {
 export type Drawing = ReturnType<typeof drawing>;
 
 // Each illustration is a named view on the same clock as the text and links.
-export const demoWidth = 372;
+// The 372px card is offset by 7px so its 1px-inset border aligns with the bubble rect at x = 8.
+export const demoWidth = 380;
 
 export function frame(id: string, y: number, height: number, startMs: number, pen: Drawing, content: string) {
   const reveal = pen.still ? "" : el("animate", {
     attributeName: "opacity", from: 0, to: 1, begin: `${startMs}ms`, dur: "300ms", fill: "freeze",
   }) + pen.animate("transform", "0 4;0 0", 0, 300, "translate");
   return el("view", { id, viewBox: `0 ${y} ${demoWidth} ${height}` })
-    + group(0, y, el("g", {
+    + group(7, y, el("g", {
       opacity: pen.still ? 1 : 0, lang: "ja", "font-family": "-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,Hiragino Sans,Yu Gothic UI,Noto Sans CJK JP,sans-serif",
       "stroke-linecap": "round", "stroke-linejoin": "round", style: "font-variant-numeric:tabular-nums",
     }, reveal + content));

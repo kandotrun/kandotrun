@@ -5,7 +5,7 @@ import { box, circle, type Drawing, path, text } from "./drawing";
 const compact = { height: 202, delayMs: 550, pauseMs: 2750 } as const;
 
 function panel({ color: c }: Drawing, name: string, purpose: string) {
-  return box(1, 1, 370, compact.height - 2, 20, c.panel, c.hair)
+  return box(1, 1, 370, compact.height - 2, 18, c.panel, c.hair)
     + text(18, 28, name, 15, c.ink, 700, "start")
     + text(354, 28, purpose, 13, c.sub, 500, "end");
 }

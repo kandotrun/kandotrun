@@ -4,7 +4,11 @@ Run `just build` after editing the files in `src/readme/`.
 The scheduled update runs the same generator, including the Zenn labels.
 
 Each theme uses a single SVG. Named views select the opening, bubbles, five
-agent demos, three game clips, and the visible text of each anchor. The SVG timeline starts
+agent demos, three game clips, and the visible text of each anchor. All blocks
+in `README.md` and `assets/generated/conversation.md` are left-aligned like
+incoming iMessage bubbles, with every bubble rect, link row, demo card, and
+rounded media clip aligned at `x = 8` (leaving room on the left for the
+bottom-left tail on the last bubble of each consecutive group). The SVG timeline starts
 when the browser loads the sheet. Bubbles, footage, and captions share that
 clock. Sheet filenames include a content hash to prevent stale captions
 when the feed changes. Clips start 300 ms after their message and captions start 260 ms after
@@ -26,10 +30,10 @@ disappears when there are no other articles.
 
 On phones the profile column is 82px narrower than the viewport. The
 repository page uses 66px. GitHub limits image widths without scaling the
-height attribute, so the agent pictures offer size-specific sources for
-both pages. Every source in a theme and motion setting points at the same
-sheet and fragment. Removing the explicit height gives a diagram the
-intrinsic aspect ratio of the first chat bubble.
+height attribute, so wide fragments (> 280px: agent demos, clips, and wide
+bubbles) offer size-specific sources for both pages. Every source in a theme
+and motion setting points at the same sheet and fragment. Removing the explicit
+height gives a diagram the intrinsic aspect ratio of the first chat bubble.
 
 The WebP frame grids in `assets/showcase` were exported at 12 fps from the
 existing public WebPs. The landscape uses the video area from 2.25 seconds

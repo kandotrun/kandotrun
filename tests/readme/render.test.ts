@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { profile } from "../../data/profile";
-import { arrivesAt, type Label, messages } from "../../src/readme/messages";
+import { arrivesAt, continues, type Label, messages } from "../../src/readme/messages";
 import { demos } from "../../src/readme/agent-demos";
 import { renderReadme } from "../../src/readme/render";
 import { FeedSnapshot } from "../../src/contract/schema";
@@ -29,8 +29,23 @@ describe("showcase", () => {
   it("keeps the committed profile in sync with scheduled regeneration", () => {
     expect(committed.replaceAll(/chat-[a-f0-9]{16}-/g, "chat-")).toBe(readme);
     expect(readme).toContain(profile.nameJa);
-    expect(readme).not.toMatch(/<details|<h[1-6]|^#/m);
+    expect(readme).not.toMatch(/<details|<h[1-6]|^#|align="center"/m);
     expect(readme).not.toMatch(/shields\.io|assets\/photos|CONTACT SHEET|github.com\/kandotrun\/satoyama/i);
+  });
+
+  it("uses left-aligned iMessage grouping with tails only on group-ending bubbles", () => {
+    const transcript = readFileSync("assets/generated/conversation.md", "utf8");
+    expect(readme).not.toContain('align="center"');
+    expect(transcript).not.toContain('align="center"');
+    const sheet = readSheet("still-light");
+    for (const key of Object.keys(messages) as (keyof typeof messages)[]) {
+      const fragment = sheet.split(`<view id="${key}"`)[1]!.split("<view ")[0]!;
+      expect(fragment.includes("<path "), key).toBe(!continues.has(key));
+    }
+    expect(sheet).toContain('fill="#e9e9eb"');
+    expect(sheet).toContain('fill="#007aff"');
+    expect(readSheet("still-dark")).toContain('fill="#2c2c2e"');
+    expect(readSheet("still-dark")).toContain('fill="#0a84ff"');
   });
 
   it("links playable games and public tools", () => {

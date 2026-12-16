@@ -130,8 +130,8 @@ export function renderDemo(id: Demo, y: number, theme: string, startMs: number, 
   if ("draw" in scene) return frame(id, y, scene.height, startMs, pen, scene.draw(pen));
   const { color: c, show, animate } = pen;
   const { tag, prompt, reply, height } = scene;
-  const width = demoWidth;
-  const header = box(1, 1, width - 2, height - 2, 21, c.panel, c.hair)
+  const width = 372;
+  const header = box(1, 1, width - 2, height - 2, 18, c.panel, c.hair)
     + text(18, 29, "AIエージェント", 14, c.ink, 650, "start")
     + text(354, 29, tag, 12.5, c.sub, 500, "end") + path("M17 45H355", c.hair);
   const question = box(60, 59, 292, 41, 19, c.solid)
