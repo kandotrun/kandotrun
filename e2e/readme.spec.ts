@@ -29,9 +29,9 @@ const { zenn } = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds
 const otherArticles = zenn.filter(item => ![
   "https://zenn.dev/nixo/articles/0487364330a3bf", "https://zenn.dev/fp16/articles/aa48dcae23974e",
 ].includes(item.url));
-const BUBBLES = otherArticles.length ? 46 : 45;
+const BUBBLES = otherArticles.length ? 44 : 43;
 const LABELS = 47 + otherArticles.length;
-const GENERATED_PICTURES = BUBBLES + LABELS + 3 /* game clips */ + 6 /* agent and project demos */;
+const GENERATED_PICTURES = BUBBLES + LABELS + 3 /* game clips */ + 5 /* agent and project demos */;
 
 const WIDTHS = [
   { label: "desktop", column: 846, viewport: { width: 1440, height: 900 } },
@@ -119,11 +119,13 @@ for (const scheme of ["dark", "light"] as const) {
       const ids = await page.locator("article picture").evaluateAll(pictures => pictures.map(picture =>
         [...new Set([...picture.querySelectorAll("img, source")].map(node =>
           (node.getAttribute("srcset") ?? node.getAttribute("src"))?.split("#")[1]))].join(",")));
-      expect(ids.slice(4, 8)).toEqual(["url0", "personal", "url1", "review"]);
-      expect(ids.slice(10, 14)).toEqual(["linux", "boot", "e2b", "browser"]);
-      expect(ids.slice(14, 19)).toEqual(["example", "sales", "relay", "url2", "mail"]);
-      expect(ids.slice(22, 26)).toEqual(["url4", "trace", "search", "agents"]);
-      expect(ids.slice(29, 33)).toEqual(["holidays", "rag", "url8", "lina"]);
+      expect(ids.slice(4, 9)).toEqual(["url0", "linux", "boot", "e2b", "browser"]);
+      expect(ids.slice(9, 14)).toEqual(["example", "sales", "relay", "url1", "mail"]);
+      expect(ids.slice(17, 21)).toEqual(["url3", "trace", "search", "agents"]);
+      expect(ids.slice(24, 28)).toEqual(["holidays", "rag", "url7", "lina"]);
+      expect(ids.indexOf("personal")).toBeGreaterThan(ids.indexOf("devices"));
+      expect(ids.indexOf("personal")).toBeLessThan(ids.indexOf("speech"));
+      expect(ids).not.toContain("review");
       expect(await page.locator("a[href*='zenn.dev/'][href*='/articles/']:visible").count()).toBe(otherArticles.length + 2);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       expect(await page.locator("a:not(:visible)").count()).toBe(0);
@@ -140,7 +142,7 @@ for (const scheme of ["dark", "light"] as const) {
         const padLeft = parseFloat(getComputedStyle(article).paddingLeft);
         const contentLeft = article.getBoundingClientRect().left + padLeft;
         const rect = (id: string) => document.querySelector(`img[src$="#${id}"]`)!.getBoundingClientRect();
-        const checked = ["hello", "work", "platform", "stack", "url0", "personal", "url1", "review", "linux", "boot", "e2b", "browser", "sales", "holidays", "opening"];
+        const checked = ["hello", "work", "platform", "stack", "url0", "linux", "boot", "e2b", "browser", "sales", "holidays", "devices", "personal", "opening"];
         const offsets = checked.map(id => ({ id, dx: Math.round(rect(id).left - contentLeft) }));
         const intraGap = Math.round(rect("work").top - rect("hello").bottom);
         const e2bIntraGap = Math.round(rect("boot").top - rect("linux").bottom);
@@ -173,8 +175,8 @@ for (const scheme of ["dark", "light"] as const) {
           article.style.maxWidth = Math.min(w - 82, 372) + "px";
         }, width);
         const suffix = (reducedMotion === "reduce" ? "-still" : "") + `-${scheme}.svg`;
-        const diagrams = page.locator('img[src$="#sales"], img[src$="#holidays"], img[src$="#review"], img[src$="#e2b"], img[src$="#trace"], img[src$="#mail"]');
-        await expect(diagrams).toHaveCount(6);
+        const diagrams = page.locator('img[src$="#sales"], img[src$="#holidays"], img[src$="#e2b"], img[src$="#trace"], img[src$="#mail"]');
+        await expect(diagrams).toHaveCount(5);
         await expect.poll(() => diagrams.evaluateAll((nodes, suffix) => nodes.every(node => {
           const img = node as HTMLImageElement;
           const height = /#(sales|holidays)$/.test(img.src) ? 338 : /#e2b$/.test(img.src) ? 236 : 202;
@@ -196,7 +198,7 @@ for (const scheme of ["dark", "light"] as const) {
     expect(images.every(path => new RegExp(`/chat-[a-f0-9]{16}-still-${scheme}[.]svg$`).test(path))).toBe(true);
     await expect(page.locator('img[src$="#sales"]')).toHaveAttribute("alt", /架空の売上データ.*4月の売上は24万円/);
     await expect(page.locator('img[src$="#holidays"]')).toHaveAttribute("alt", /2027年のGW.*7連休/);
-    await expect(page.locator('img[src$="#review"]')).toHaveAttribute("alt", /人がタスク一覧を確認/);
+    await expect(page.locator('img[src$="#review"]')).toHaveCount(0);
     await expect(page.locator('img[src$="#e2b"]')).toHaveAttribute("alt", /E2BでLinuxマシンを起動.*Terminal.*Chrome/);
     await expect(page.locator('img[src$="#mail"]')).toHaveAttribute("alt", /中継サーバー/);
     await expect(page.locator('img[src$="#trace"]')).toHaveAttribute("alt", /模擬ログ100万件.*timeout.*7,327件/);

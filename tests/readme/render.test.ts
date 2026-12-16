@@ -108,19 +108,23 @@ describe("sequential delivery", () => {
         .map(match => Number(match[1])),
     ]));
     const order = [...committed.matchAll(/<img src="[^"]+\.svg#(\w+)"/g)].map(match => match[1]!);
-    expect(order.slice(0, 35)).toEqual([
-      "hello", "work", "platform", "stack", "url0", "personal", "url1", "review", "check", "retry",
+    expect(order.slice(0, 30)).toEqual([
+      "hello", "work", "platform", "stack", "url0",
       "linux", "boot", "e2b", "browser",
-      "example", "sales", "relay", "url2", "mail", "permissions", "logs", "url3", "url4", "trace",
-      "search", "agents", "url5", "url6", "url7", "holidays", "rag", "url8", "lina", "transfer", "url9",
+      "example", "sales", "relay", "url1", "mail", "permissions", "logs", "url2", "url3", "trace",
+      "search", "agents", "url4", "url5", "url6", "holidays", "rag", "url7", "lina", "transfer", "url8",
     ]);
-    expect(order).toHaveLength(46 + 3 + 6 + labels.length - (otherArticles.length ? 0 : 1));
+    expect(order.indexOf("personal")).toBeGreaterThan(order.indexOf("devices"));
+    expect(order.indexOf("personal")).toBeLessThan(order.indexOf("speech"));
+    expect(order).not.toContain("review");
+    expect(order).not.toContain("check");
+    expect(order).not.toContain("retry");
+    expect(order).toHaveLength(44 + 3 + 5 + labels.length - (otherArticles.length ? 0 : 1));
     expect(reveals.get("url0")).toEqual([6210]);
-    expect(reveals.get("url1")).toEqual([8210]);
-    expect(reveals.get("review")).toEqual([8500]);
-    expect(reveals.get("e2b")).toEqual([19650]);
-    expect(reveals.get("sales")).toEqual([27020]);
-    expect(reveals.get("holidays")).toEqual([48940]);
+    expect(reveals.get("linux")).toEqual([7950]);
+    expect(reveals.get("e2b")).toEqual([10550]);
+    expect(reveals.get("sales")).toEqual([17920]);
+    expect(reveals.get("holidays")).toEqual([39840]);
     let previous = 0;
     for (const id of order) {
       const times = reveals.get(id) ?? [];
@@ -139,7 +143,7 @@ describe("sequential delivery", () => {
     const view = (sheet: string, id: string) =>
       sheet.split(`<view id="${id}"`)[1]!.split("<view ")[0]!;
     for (const [id, next] of [
-      ["review", "check"], ["e2b", "browser"], ["sales", "relay"], ["mail", "permissions"],
+      ["e2b", "browser"], ["sales", "relay"], ["mail", "permissions"],
       ["trace", "search"], ["holidays", "rag"],
     ] as const) {
       const item = demos[id];
@@ -171,7 +175,8 @@ describe("sequential delivery", () => {
     expect(view(still, "holidays")).toContain(">有休</text>");
     expect(view(still, "holidays")).not.toContain(">平日</text>");
     expect(view(still, "sales")).toContain("架空の売上データ");
-    expect(view(still, "review")).toContain("タスク一覧を人が確認");
+    expect(animated).not.toContain('<view id="review"');
+    expect(still).not.toContain('<view id="review"');
     expect(view(still, "e2b")).toContain("Linux環境の例");
     expect(view(still, "e2b")).toContain(">起動完了</text>");
     expect(view(still, "e2b")).not.toContain(">起動中...</text>");

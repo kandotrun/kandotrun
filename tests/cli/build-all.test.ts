@@ -26,7 +26,7 @@ describe("buildAll", () => {
           .filter(part => ids.test(part))
           .reduce((bytes, part) => bytes + Buffer.byteLength(part), 0);
         const demoBytes = bytesFor(/^(sales|holidays)"/);
-        const projectBytes = bytesFor(/^(review|e2b|mail|trace)"/);
+        const projectBytes = bytesFor(/^(e2b|mail|trace)"/);
         expect(demoBytes).toBeLessThan(52_000);
         expect(projectBytes).toBeLessThan(30_000);
         expectGithubSafeSvg(svg, { maxBytes: 96_000 + demoBytes + projectBytes });

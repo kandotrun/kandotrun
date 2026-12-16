@@ -3,7 +3,7 @@
 Run `just build` after editing the files in `src/readme/`.
 The scheduled update runs the same generator, including the Zenn labels.
 
-Each theme uses a single SVG. Named views select the opening, bubbles, six
+Each theme uses a single SVG. Named views select the opening, bubbles, five
 agent demos, three game clips, and the visible text of each anchor. All blocks
 in `README.md` and `assets/generated/conversation.md` are left-aligned like
 incoming iMessage bubbles, with every bubble rect, link row, demo card, and
@@ -16,9 +16,9 @@ theirs. The transcript link follows the fourth bubble. The landscape animation
 in the game section holds its final frame. Both gameplay clips repeat.
 
 `agent-demos.ts` draws the sales chart and holiday calendar. Each finishes
-in 5.915 seconds. `work-demos.ts` draws four shorter scenes for by-human,
-E2B Linux, We Are Agents and Traceglass. Traceglass uses the public 1M log sample.
-All six share the drawing
+in 5.915 seconds. `work-demos.ts` draws three shorter scenes for E2B Linux,
+We Are Agents and Traceglass. Traceglass uses the public 1M log sample.
+All five share the drawing
 functions in `drawing.ts`. Each scene specifies its parent message,
 delay, height and reading pause. The pause shifts all later cues in
 `messages.ts`. Reduced-motion sheets draw only the finished diagrams.

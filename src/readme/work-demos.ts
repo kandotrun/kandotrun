@@ -11,23 +11,6 @@ function panel({ color: c }: Drawing, name: string, purpose: string, height: num
     + text(354, 28, purpose, 13, c.sub, 500, "end");
 }
 
-// A stopped request may already have changed state. The user checks the
-// destination and acknowledges the result, without running the tool again.
-function review(pen: Drawing) {
-  const { color: c, show, trace } = pen;
-  return panel(pen, "by-human", "タスク追加の例")
-    + show(box(18, 43, 336, 39, 12, c.tile, c.hair)
-      + text(32, 68, "明日の打ち合わせをタスクに追加して", 15, c.ink, 550, "start"), 160)
-    + trace("M34 82V151", 525, 1230, c.line)
-    + show(circle(34, 111, 10, c.muted) + box(30, 107, 8, 8, 2, c.sub)
-      + text(56, 116, "途中で停止", 15, c.ink, 600, "start"), 845)
-    + show(text(340, 116, "追加できたか不明", 14, c.sub, 520, "end"), 1230)
-    + show(circle(34, 157, 10, c.blue)
-      + text(56, 155, "タスク一覧を人が確認", 15, c.ink, 650, "start")
-      + text(56, 180, "自動で再実行せず、会話に戻る", 14, c.sub, 500, "start"), 1910)
-    + trace("M29.5 157l3 3.2 6-6.5", 2260, 260, c.bg, 1.9);
-}
-
 function mail(pen: Drawing) {
   const { color: c, show, trace, signal } = pen;
   const node = (x: number, width: number, label: string) =>
@@ -148,10 +131,6 @@ function linuxEnv(pen: Drawing) {
 }
 
 export const workDemos = {
-  review: {
-    ...compact, after: "personal", draw: review,
-    detail: "タスクの追加を途中で止めた例。結果が分からなければ、人がタスク一覧を確認してから会話に戻ります。",
-  },
   e2b: {
     height: 236, delayMs: 550, pauseMs: 2950, after: "boot", draw: linuxEnv,
     detail: "E2BでLinuxマシンを起動する例。起動完了後、同じマシンの中でTerminalからコマンドを実行し、Chromeを開いて画面を操作します。",
