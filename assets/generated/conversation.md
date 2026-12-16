@@ -30,10 +30,6 @@
 
 <p align="center">「2027年のGW、有休取るならいつ？」<br>土日祝は休みで、有休は1日。曜日と祝日のMCPで、休みに挟まれた平日を探します。<br>「4/30（金）なら、4/29〜5/5で7連休！」</p>
 
-<p align="center">Reframeは、仕様が変わったときに 誰が何を確認し直すかを追えます<br><a href="https://github.com/kandotrun/reframe">Reframe</a>　·　<a href="https://reframe.2-38.com">デモ</a></p>
-
-<p align="center">架空の注文で検査対象が62個から全620個に変わり、生産管理が納期を、品質保証が検査票を再確認する例です。</p>
-
 <p align="center">日本語のRAG、どの埋め込みモデルが いいのか気になって、6通りの構成を 2,000問で比べてみました<br><a href="https://zenn.dev/fp16/articles/aa48dcae23974e">日本語RAGの比較記事</a></p>
 
 <p align="center">少しさかのぼると、高校生だった 2022年にLINEでAIと話せる 「Lina」を作りました<br>LINEの友だちは1万人以上に！ Linaの事業はすでに譲渡してます<br><a href="https://fp16.co.jp/member/">LinaとFP16の紹介</a></p>

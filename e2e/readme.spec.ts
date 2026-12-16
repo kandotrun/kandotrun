@@ -29,9 +29,9 @@ const { zenn } = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds
 const otherArticles = zenn.filter(item => ![
   "https://zenn.dev/nixo/articles/0487364330a3bf", "https://zenn.dev/fp16/articles/aa48dcae23974e",
 ].includes(item.url));
-const BUBBLES = otherArticles.length ? 44 : 43;
-const LABELS = 49 + otherArticles.length;
-const GENERATED_PICTURES = BUBBLES + LABELS + 3 /* game clips */ + 6 /* agent and project demos */;
+const BUBBLES = otherArticles.length ? 43 : 42;
+const LABELS = 47 + otherArticles.length;
+const GENERATED_PICTURES = BUBBLES + LABELS + 3 /* game clips */ + 5 /* agent and project demos */;
 
 const WIDTHS = [
   { label: "desktop", column: 846, viewport: { width: 1280, height: 900 } },
@@ -122,7 +122,7 @@ for (const scheme of ["dark", "light"] as const) {
       expect(ids.slice(4, 8)).toEqual(["url0", "personal", "url1", "review"]);
       expect(ids.slice(10, 15)).toEqual(["example", "sales", "relay", "url2", "mail"]);
       expect(ids.slice(18, 22)).toEqual(["url4", "trace", "search", "agents"]);
-      expect(ids.slice(25, 31)).toEqual(["holidays", "spec", "url8", "url9", "revision", "rag"]);
+      expect(ids.slice(25, 29)).toEqual(["holidays", "rag", "url8", "lina"]);
       expect(await page.locator("a[href*='zenn.dev/'][href*='/articles/']:visible").count()).toBe(otherArticles.length + 2);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       expect(await page.locator("a:not(:visible)").count()).toBe(0);
@@ -152,8 +152,8 @@ for (const scheme of ["dark", "light"] as const) {
           article.style.maxWidth = Math.min(w - 82, 372) + "px";
         }, width);
         const suffix = (reducedMotion === "reduce" ? "-still" : "") + `-${scheme}.svg`;
-        const diagrams = page.locator('img[src$="#sales"], img[src$="#holidays"], img[src$="#review"], img[src$="#trace"], img[src$="#mail"], img[src$="#revision"]');
-        await expect(diagrams).toHaveCount(6);
+        const diagrams = page.locator('img[src$="#sales"], img[src$="#holidays"], img[src$="#review"], img[src$="#trace"], img[src$="#mail"]');
+        await expect(diagrams).toHaveCount(5);
         await expect.poll(() => diagrams.evaluateAll((nodes, suffix) => nodes.every(node => {
           const img = node as HTMLImageElement;
           const height = /#(sales|holidays)$/.test(img.src) ? 338 : 202;
@@ -178,11 +178,11 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(page.locator('img[src$="#review"]')).toHaveAttribute("alt", /人がタスク一覧を確認/);
     await expect(page.locator('img[src$="#mail"]')).toHaveAttribute("alt", /中継サーバー/);
     await expect(page.locator('img[src$="#trace"]')).toHaveAttribute("alt", /模擬ログ100万件.*timeout.*7,327件/);
-    await expect(page.locator('img[src$="#revision"]')).toHaveAttribute("alt", /架空の注文.*62個.*620個/);
+    expect(html).not.toMatch(/reframe|星あて|カタチIQ/i);
     const links = await page.locator("a").evaluateAll(nodes => nodes.map(a => a.getAttribute("href")));
     expect(links).toContain("assets/generated/conversation.md");
-    // 48 permanent destinations plus the local transcript.
-    expect(new Set(links).size).toBe(49 + new Set(otherArticles.map(item => item.url)).size);
+    // 46 permanent destinations plus the local transcript.
+    expect(new Set(links).size).toBe(47 + new Set(otherArticles.map(item => item.url)).size);
     for (const item of zenn) expect(links).toContain(item.url);
     expect(links.every(url => url === "assets/generated/conversation.md" || url?.startsWith("https://"))).toBe(true);
   });

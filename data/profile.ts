@@ -150,12 +150,6 @@ export const profile: Profile = {
       title: "AI / AGENTS",
       entries: [
         {
-          name: "reframe",
-          url: "https://github.com/kandotrun/reframe",
-          summary: "変化を追える根拠と意思決定のワークスペース。PyTorch で学習し、ブラウザの WASM で推論",
-          extra: { label: "Live", url: "https://reframe.2-38.com" },
-        },
-        {
           name: "r1-hermes",
           url: "https://github.com/kandotrun/r1-hermes",
           summary: "Rabbit R1 から Hermes Agent を安全に使うためのゲートウェイアダプター",

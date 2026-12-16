@@ -11,7 +11,9 @@ const feeds = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds.js
 const featuredStories = ["https://zenn.dev/nixo/articles/0487364330a3bf", "https://zenn.dev/fp16/articles/aa48dcae23974e"];
 const otherArticles = feeds.zenn.filter(item => !featuredStories.includes(item.url));
 // Public catalog, two permanent articles, FP16, two contributions and the trailer.
-const permanentLinks = 48;
+const permanentLinks = 46;
+const omittedProjects = /星あて|カタチIQ|(?:uranai|iq|reframe)\.2-38|reframe/i;
+const excludedWorks = /human-required-blog\.2-38|tamago-muku|oura-arena|星あて|カタチIQ|(?:uranai|iq|reframe)\.2-38|reframe/i;
 const committed = readFileSync("README.md", "utf8");
 function readSheet(variant: string) {
   const match = committed.match(new RegExp(`assets/generated/chat-([a-f0-9]{16})-${variant}[.]svg`));
@@ -60,7 +62,12 @@ describe("showcase", () => {
     for (const item of profile.products) if (item.demo) expect(visible).toContain(item.demo);
     expect(visible).toContain('alt="{TRAC}"');
     expect(readme).toContain("https://github.com/kandotrun/human-required-blog");
-    expect(readme).not.toMatch(/human-required-blog\.2-38|tamago-muku|oura-arena|星あて|カタチIQ|(?:uranai|iq)\.2-38/);
+    expect(readme).not.toMatch(excludedWorks);
+    expect(JSON.stringify(profile)).not.toMatch(omittedProjects);
+    expect(readFileSync("assets/generated/conversation.md", "utf8")).not.toMatch(excludedWorks);
+    for (const variant of ["light", "dark", "still-light", "still-dark"]) {
+      expect(readSheet(variant)).not.toMatch(excludedWorks);
+    }
     for (const item of profile.oss.flatMap(group => group.entries)) expect(visible).toContain(item.url);
     for (const item of feeds.zenn) expect(visible).toContain(item.url);
   });
@@ -86,12 +93,12 @@ describe("sequential delivery", () => {
         .map(match => Number(match[1])),
     ]));
     const order = [...committed.matchAll(/<img src="[^"]+\.svg#(\w+)"/g)].map(match => match[1]!);
-    expect(order.slice(0, 30)).toEqual([
+    expect(order.slice(0, 31)).toEqual([
       "hello", "work", "platform", "stack", "url0", "personal", "url1", "review", "check", "retry",
       "example", "sales", "relay", "url2", "mail", "permissions", "logs", "url3", "url4", "trace",
-      "search", "agents", "url5", "url6", "url7", "holidays", "spec", "url8", "url9", "revision",
+      "search", "agents", "url5", "url6", "url7", "holidays", "rag", "url8", "lina", "transfer", "url9",
     ]);
-    expect(order).toHaveLength(44 + 3 + 6 + labels.length - (otherArticles.length ? 0 : 1));
+    expect(order).toHaveLength(43 + 3 + 5 + labels.length - (otherArticles.length ? 0 : 1));
     expect(reveals.get("url0")).toEqual([6210]);
     expect(reveals.get("url1")).toEqual([8210]);
     expect(reveals.get("review")).toEqual([8500]);
@@ -116,7 +123,7 @@ describe("sequential delivery", () => {
       sheet.split(`<view id="${id}"`)[1]!.split("<view ")[0]!;
     for (const [id, next] of [
       ["review", "check"], ["sales", "relay"], ["mail", "permissions"],
-      ["trace", "search"], ["holidays", "spec"], ["revision", "rag"],
+      ["trace", "search"], ["holidays", "rag"],
     ] as const) {
       const item = demos[id];
       const start = Math.round(arrivesAt[item.after] * 1000) + item.delayMs;
@@ -151,7 +158,6 @@ describe("sequential delivery", () => {
     expect(view(still, "mail")).toContain("こっちでも動きました！");
     expect(view(still, "trace")).toMatch(/100万件.*>timeout<.*7,327 件.*5,692 ms/);
     expect(view(still, "trace")).not.toContain(">time<");
-    expect(view(still, "revision")).toMatch(/変更前.*62 個.*変更後.*620 個/);
   });
 
   it("uses a single ordered sheet per theme and an immediate transcript", () => {
