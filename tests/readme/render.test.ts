@@ -11,7 +11,7 @@ const feeds = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds.js
 const featuredStories = ["https://zenn.dev/nixo/articles/0487364330a3bf", "https://zenn.dev/fp16/articles/aa48dcae23974e"];
 const otherArticles = feeds.zenn.filter(item => !featuredStories.includes(item.url));
 // Public catalog, two permanent articles, FP16, two contributions and the trailer.
-const permanentLinks = 46;
+const permanentLinks = 47;
 const omittedProjects = /星あて|カタチIQ|(?:uranai|iq|reframe)\.2-38|reframe/i;
 const excludedWorks = /human-required-blog\.2-38|tamago-muku|oura-arena|星あて|カタチIQ|(?:uranai|iq|reframe)\.2-38|reframe/i;
 const committed = readFileSync("README.md", "utf8");
@@ -30,7 +30,7 @@ describe("showcase", () => {
     expect(committed.replaceAll(/chat-[a-f0-9]{16}-/g, "chat-")).toBe(readme);
     expect(readme).toContain(profile.nameJa);
     expect(readme).not.toMatch(/<details|<h[1-6]|^#|align="center"/m);
-    expect(readme).not.toMatch(/shields\.io|assets\/photos|CONTACT SHEET|github.com\/kandotrun\/satoyama/i);
+    expect(readme).not.toMatch(/shields\.io|assets\/photos|CONTACT SHEET/i);
   });
 
   it("uses left-aligned iMessage grouping with tails only on group-ending bubbles", () => {
@@ -52,7 +52,7 @@ describe("showcase", () => {
     for (const host of ["shiomi", "mcp-hub", "send"]) {
       expect(readme).toContain(`https://${host}.2-38.com/`);
     }
-    for (const repo of ["shiomi", "mcp-hub", "send"]) expect(readme).toContain(`https://github.com/kandotrun/${repo}`);
+    for (const repo of ["satoyama", "shiomi", "mcp-hub", "send"]) expect(readme).toContain(`https://github.com/kandotrun/${repo}`);
   });
 
   it("uses static alternatives for all three recordings", () => {
@@ -110,21 +110,21 @@ describe("sequential delivery", () => {
     const order = [...committed.matchAll(/<img src="[^"]+\.svg#(\w+)"/g)].map(match => match[1]!);
     expect(order.slice(0, 30)).toEqual([
       "hello", "work", "platform", "stack", "url0",
-      "linux", "boot", "e2b", "browser",
+      "linux", "boot", "e2b", "browser", "residential",
       "example", "sales", "relay", "url1", "mail", "permissions", "logs", "url2", "url3", "trace",
-      "search", "agents", "url4", "url5", "url6", "holidays", "rag", "url7", "lina", "transfer", "url8",
+      "search", "agents", "url4", "url5", "url6", "holidays", "rag", "url7", "lina", "transfer",
     ]);
     expect(order.indexOf("personal")).toBeGreaterThan(order.indexOf("devices"));
     expect(order.indexOf("personal")).toBeLessThan(order.indexOf("speech"));
     expect(order).not.toContain("review");
     expect(order).not.toContain("check");
     expect(order).not.toContain("retry");
-    expect(order).toHaveLength(44 + 3 + 5 + labels.length - (otherArticles.length ? 0 : 1));
+    expect(order).toHaveLength(45 + 3 + 5 + labels.length - (otherArticles.length ? 0 : 1));
     expect(reveals.get("url0")).toEqual([6210]);
     expect(reveals.get("linux")).toEqual([7950]);
     expect(reveals.get("e2b")).toEqual([10550]);
-    expect(reveals.get("sales")).toEqual([17920]);
-    expect(reveals.get("holidays")).toEqual([39840]);
+    expect(reveals.get("sales")).toEqual([20070]);
+    expect(reveals.get("holidays")).toEqual([41990]);
     let previous = 0;
     for (const id of order) {
       const times = reveals.get(id) ?? [];
@@ -257,6 +257,7 @@ it("keeps permanent links with the right stories even when every feed article is
     ["contributions", "https://github.com/Shudesu/line-harness-oss/pull/151"],
     ["devices", "https://github.com/kandotrun/oh-my-openclaw-macos"],
     ["society", "https://github.com/kandotrun/happiness-lab"],
+    ["training", "https://github.com/kandotrun/satoyama"],
     ["light", "https://shiomi.2-38.com/trailer/"],
   ] as const) {
     expect(page.split(`href="${url}"`)).toHaveLength(2);

@@ -29,8 +29,8 @@ const { zenn } = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds
 const otherArticles = zenn.filter(item => ![
   "https://zenn.dev/nixo/articles/0487364330a3bf", "https://zenn.dev/fp16/articles/aa48dcae23974e",
 ].includes(item.url));
-const BUBBLES = otherArticles.length ? 44 : 43;
-const LABELS = 47 + otherArticles.length;
+const BUBBLES = otherArticles.length ? 45 : 44;
+const LABELS = 48 + otherArticles.length;
 const GENERATED_PICTURES = BUBBLES + LABELS + 3 /* game clips */ + 5 /* agent and project demos */;
 
 const WIDTHS = [
@@ -119,10 +119,10 @@ for (const scheme of ["dark", "light"] as const) {
       const ids = await page.locator("article picture").evaluateAll(pictures => pictures.map(picture =>
         [...new Set([...picture.querySelectorAll("img, source")].map(node =>
           (node.getAttribute("srcset") ?? node.getAttribute("src"))?.split("#")[1]))].join(",")));
-      expect(ids.slice(4, 9)).toEqual(["url0", "linux", "boot", "e2b", "browser"]);
-      expect(ids.slice(9, 14)).toEqual(["example", "sales", "relay", "url1", "mail"]);
-      expect(ids.slice(17, 21)).toEqual(["url3", "trace", "search", "agents"]);
-      expect(ids.slice(24, 28)).toEqual(["holidays", "rag", "url7", "lina"]);
+      expect(ids.slice(4, 10)).toEqual(["url0", "linux", "boot", "e2b", "browser", "residential"]);
+      expect(ids.slice(10, 15)).toEqual(["example", "sales", "relay", "url1", "mail"]);
+      expect(ids.slice(18, 22)).toEqual(["url3", "trace", "search", "agents"]);
+      expect(ids.slice(25, 29)).toEqual(["holidays", "rag", "url7", "lina"]);
       expect(ids.indexOf("personal")).toBeGreaterThan(ids.indexOf("devices"));
       expect(ids.indexOf("personal")).toBeLessThan(ids.indexOf("speech"));
       expect(ids).not.toContain("review");
@@ -142,7 +142,7 @@ for (const scheme of ["dark", "light"] as const) {
         const padLeft = parseFloat(getComputedStyle(article).paddingLeft);
         const contentLeft = article.getBoundingClientRect().left + padLeft;
         const rect = (id: string) => document.querySelector(`img[src$="#${id}"]`)!.getBoundingClientRect();
-        const checked = ["hello", "work", "platform", "stack", "url0", "linux", "boot", "e2b", "browser", "sales", "holidays", "devices", "personal", "opening"];
+        const checked = ["hello", "work", "platform", "stack", "url0", "linux", "boot", "e2b", "browser", "residential", "sales", "holidays", "devices", "personal", "opening"];
         const offsets = checked.map(id => ({ id, dx: Math.round(rect(id).left - contentLeft) }));
         const intraGap = Math.round(rect("work").top - rect("hello").bottom);
         const e2bIntraGap = Math.round(rect("boot").top - rect("linux").bottom);
@@ -205,8 +205,8 @@ for (const scheme of ["dark", "light"] as const) {
     expect(html).not.toMatch(/reframe|星あて|カタチIQ/i);
     const links = await page.locator("a").evaluateAll(nodes => nodes.map(a => a.getAttribute("href")));
     expect(links).toContain("assets/generated/conversation.md");
-    // 46 permanent destinations plus the local transcript.
-    expect(new Set(links).size).toBe(47 + new Set(otherArticles.map(item => item.url)).size);
+    // 47 permanent destinations plus the local transcript.
+    expect(new Set(links).size).toBe(48 + new Set(otherArticles.map(item => item.url)).size);
     for (const item of zenn) expect(links).toContain(item.url);
     expect(links.every(url => url === "assets/generated/conversation.md" || url?.startsWith("https://"))).toBe(true);
   });
