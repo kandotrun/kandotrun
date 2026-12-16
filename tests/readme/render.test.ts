@@ -8,6 +8,10 @@ import { renderReadme } from "../../src/readme/render";
 import { FeedSnapshot } from "../../src/contract/schema";
 
 const feeds = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds.json", "utf8")));
+const featuredStories = ["https://zenn.dev/nixo/articles/0487364330a3bf", "https://zenn.dev/fp16/articles/aa48dcae23974e"];
+const otherArticles = feeds.zenn.filter(item => !featuredStories.includes(item.url));
+// Public catalog, two permanent articles, FP16, two contributions and the trailer.
+const permanentLinks = 48;
 const committed = readFileSync("README.md", "utf8");
 function readSheet(variant: string) {
   const match = committed.match(new RegExp(`assets/generated/chat-([a-f0-9]{16})-${variant}[.]svg`));
@@ -51,20 +55,21 @@ describe("showcase", () => {
   it("keeps the public catalog and articles, without unavailable sites", () => {
     expect(readme.indexOf("里山")).toBeLessThan(readme.indexOf("水底の声"));
     const visible = readme.replace(/<details>[\s\S]*?<\/details>/g, "");
-    expect(new Set(visible.match(/href="https:[^"]+/g)).size).toBe(39 + new Set(feeds.zenn.map(item => item.url)).size);
+    expect(new Set(visible.match(/href="https:[^"]+/g)).size).toBe(permanentLinks + new Set(otherArticles.map(item => item.url)).size);
     for (const item of profile.featured) expect(visible).toContain(item.url);
     for (const item of profile.products) if (item.demo) expect(visible).toContain(item.demo);
     expect(visible).toContain('alt="{TRAC}"');
     expect(readme).toContain("https://github.com/kandotrun/human-required-blog");
-    expect(readme).not.toMatch(/human-required-blog\.2-38|tamago-muku|oura-arena/);
+    expect(readme).not.toMatch(/human-required-blog\.2-38|tamago-muku|oura-arena|星あて|カタチIQ|(?:uranai|iq)\.2-38/);
     for (const item of profile.oss.flatMap(group => group.entries)) expect(visible).toContain(item.url);
     for (const item of feeds.zenn) expect(visible).toContain(item.url);
   });
 
   it("has no visible link punctuation, text or independent animations", () => {
     expect(readme.replace(/<[^>]+>/g, "").trim()).toBe("");
-    expect(readme.match(/<a href=/g)).toHaveLength(41 + feeds.zenn.length);
-    expect(labels).toHaveLength(40 + feeds.zenn.length);
+    // The transcript is local. One game links from both a clip and a label.
+    expect(readme.match(/<a href=/g)).toHaveLength(permanentLinks + 2 + otherArticles.length);
+    expect(labels).toHaveLength(permanentLinks + 1 + otherArticles.length);
     expect(labels[0]?.after).toBe("stack");
     expect(labels.at(-1)?.after).toBe("bye");
     expect(readme.match(/<a href="[^"]+"><picture>/g)).toHaveLength(labels.length + 1);
@@ -81,14 +86,17 @@ describe("sequential delivery", () => {
         .map(match => Number(match[1])),
     ]));
     const order = [...committed.matchAll(/<img src="[^"]+\.svg#(\w+)"/g)].map(match => match[1]!);
-    expect(order.slice(0, 14)).toEqual([
-      "hello", "work", "platform", "stack", "url0", "sales", "agents",
-      "url1", "url2", "url3", "url4", "url5", "holidays", "voice",
+    expect(order.slice(0, 30)).toEqual([
+      "hello", "work", "platform", "stack", "url0", "personal", "url1", "review", "check", "retry",
+      "example", "sales", "relay", "url2", "mail", "permissions", "logs", "url3", "url4", "trace",
+      "search", "agents", "url5", "url6", "url7", "holidays", "spec", "url8", "url9", "revision",
     ]);
-    expect(order).toHaveLength(28 + 3 + 2 + labels.length - (feeds.zenn.length ? 0 : 1));
+    expect(order).toHaveLength(44 + 3 + 6 + labels.length - (otherArticles.length ? 0 : 1));
     expect(reveals.get("url0")).toEqual([6210]);
-    expect(reveals.get("sales")).toEqual([6720]);
-    expect(reveals.get("holidays")).toEqual([15140]);
+    expect(reveals.get("url1")).toEqual([8210]);
+    expect(reveals.get("review")).toEqual([8500]);
+    expect(reveals.get("sales")).toEqual([17820]);
+    expect(reveals.get("holidays")).toEqual([39740]);
     let previous = 0;
     for (const id of order) {
       const times = reveals.get(id) ?? [];
@@ -100,18 +108,21 @@ describe("sequential delivery", () => {
     }
   });
 
-  it.each(["light", "dark"])("keeps both %s demos on the conversation clock and leaves the final answer visible", theme => {
+  it.each(["light", "dark"])("keeps all %s demos on the conversation clock and leaves the final answer visible", theme => {
     const animated = readSheet(theme);
     const still = readSheet("still-" + theme);
     const transcript = readFileSync("assets/generated/conversation.md", "utf8");
     const view = (sheet: string, id: string) =>
       sheet.split(`<view id="${id}"`)[1]!.split("<view ")[0]!;
-    for (const [id, next] of [["sales", "agents"], ["holidays", "voice"]] as const) {
+    for (const [id, next] of [
+      ["review", "check"], ["sales", "relay"], ["mail", "permissions"],
+      ["trace", "search"], ["holidays", "spec"], ["revision", "rag"],
+    ] as const) {
       const item = demos[id];
       const start = Math.round(arrivesAt[item.after] * 1000) + item.delayMs;
       const fragment = view(animated, id);
       const poster = view(still, id);
-      for (const demo of [fragment, poster]) {
+      if ("prompt" in item) for (const demo of [fragment, poster]) {
         expect(demo).toMatch(/<text x="18" y="29"[^>]*>AIエージェント<\/text>/);
         expect(demo.split("AIエージェント")[0]).not.toMatch(/<path |<circle |type="rotate"/);
       }
@@ -120,18 +131,27 @@ describe("sequential delivery", () => {
       expect(cues.length).toBeGreaterThan(1);
       const end = Math.max(...cues.map(m => Number(m[1]) + Number(m[2])));
       expect(Math.min(...cues.map(m => Number(m[1])))).toBe(start);
-      expect(end).toBe(start + 5915);
+      if ("prompt" in item) expect(end).toBe(start + 5915);
+      else expect(end - start).toBeGreaterThan(2000);
       expect(end).toBeLessThan(arrivesAt[next] * 1000 - 750);
       expect(fragment).not.toContain("indefinite");
-      for (const line of [item.prompt, item.reply]) {
-        for (const target of [fragment, poster, transcript, readme]) expect(target).toContain(line);
+      if ("prompt" in item) {
+        for (const line of [item.prompt, item.reply]) {
+          for (const target of [fragment, poster, transcript, readme]) expect(target).toContain(line);
+        }
       }
       expect(poster).not.toMatch(/<animate|opacity="0"/);
       expect(transcript).toContain(item.detail);
+      expect(readme).toContain(item.detail);
     }
     expect(view(still, "holidays")).toContain(">有休</text>");
     expect(view(still, "holidays")).not.toContain(">平日</text>");
     expect(view(still, "sales")).toContain("架空の売上データ");
+    expect(view(still, "review")).toContain("タスク一覧を人が確認");
+    expect(view(still, "mail")).toContain("こっちでも動きました！");
+    expect(view(still, "trace")).toMatch(/100万件.*>timeout<.*7,327 件.*5,692 ms/);
+    expect(view(still, "trace")).not.toContain(">time<");
+    expect(view(still, "revision")).toMatch(/変更前.*62 個.*変更後.*620 個/);
   });
 
   it("uses a single ordered sheet per theme and an immediate transcript", () => {
@@ -152,7 +172,7 @@ describe("sequential delivery", () => {
       expect(Buffer.byteLength(sheet)).toBeLessThan(3_800_000);
       for (const suffix of ["", "-still"]) {
         const references = new RegExp(`chat${suffix}-${theme}\\.svg#(\\w+)`, "g");
-        const used = (suffix ? ids(still) : views).filter(id => id !== "articles" || feeds.zenn.length > 0);
+        const used = (suffix ? ids(still) : views).filter(id => id !== "articles" || otherArticles.length > 0);
         const pictures = [...readme.matchAll(/<picture>.*?<\/picture>/g)];
         const selected = pictures.map(([html]) => {
           const matches = [...html.matchAll(references)].map(m => m[1]);
@@ -166,7 +186,7 @@ describe("sequential delivery", () => {
       const times = bubbles.map(view => Number(view.match(/type="translate" values="0 5;0 0" begin="(\d+)ms"/)?.[1]));
       expect(times).toEqual(Object.values(arrivesAt).map(time => Math.round(time * 1000)));
       const clips = [...sheet.matchAll(/calcMode="discrete" begin="(\d+)ms"/g)].map(m => Number(m[1]));
-      expect(clips).toEqual([48320, 52720, 61170]);
+      expect(clips).toEqual([arrivesAt.town, arrivesAt.closeup, arrivesAt.horror].map(time => Math.round(time * 1000) + 300));
       expect(sheet.match(/repeatCount="indefinite"/g)).toHaveLength(2);
       for (const label of labels) {
         const view = sheet.slice(sheet.indexOf(`<view id="${label.id}"`)).split("</g>", 1)[0]!;
@@ -182,7 +202,28 @@ it.each([0, 4, 5])("keeps the catalog and closing message with %i Zenn entries",
     title: "Article " + i, url: "https://zenn.dev/example/articles/" + i, publishedAt: "2026-01-01T00:00:00Z",
   }));
   const page = renderReadme({ profile, feeds: { ...feeds, zenn } });
-  expect(new Set(page.match(/href="https:[^"]+/g)).size).toBe(39 + count);
+  expect(new Set(page.match(/href="https:[^"]+/g)).size).toBe(permanentLinks + count);
   expect(page.includes("chat-light.svg#articles")).toBe(count > 0);
   expect(page).toContain("chat-light.svg#bye");
+});
+
+it("keeps permanent links with the right stories even when every feed article is already featured", () => {
+  const zenn = featuredStories.map(url => ({ title: "Article", url, publishedAt: "2026-02-01T10:00:00Z" }));
+  const page = renderReadme({ profile, feeds: { ...feeds, zenn } });
+  const rows = page.split("\n\n");
+  expect(page).not.toContain("chat-light.svg#articles");
+  for (const [id, url] of [
+    ["personal", "https://github.com/kandotrun/by-human"],
+    ["rag", featuredStories[1]!], ["teen", featuredStories[0]!],
+    ["transfer", "https://fp16.co.jp/member/"],
+    ["broadcast", "https://prtimes.jp/main/html/rd/p/000000001.000143111.html"],
+    ["contributions", "https://github.com/Shudesu/line-harness-oss/pull/150"],
+    ["contributions", "https://github.com/Shudesu/line-harness-oss/pull/151"],
+    ["devices", "https://github.com/kandotrun/oh-my-openclaw-macos"],
+    ["society", "https://github.com/kandotrun/happiness-lab"],
+    ["light", "https://shiomi.2-38.com/trailer/"],
+  ] as const) {
+    expect(page.split(`href="${url}"`)).toHaveLength(2);
+    expect(rows.find(row => row.includes(`chat-light.svg#${id}"`))).toContain(`href="${url}"`);
+  }
 });

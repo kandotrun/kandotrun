@@ -21,13 +21,15 @@ describe("buildAll", () => {
     for (const path of svgs) {
       if (path.includes("/chat-")) {
         const svg = files.get(path)!;
-        // The fake loader omits footage bytes, but the two vector demos are
-        // rendered in full. Budget them separately from the existing chat.
-        const demoBytes = svg.split('<view id="').slice(1)
-          .filter(part => /^(sales|holidays)"/.test(part))
+        // The fake loader omits footage but renders the diagrams in full.
+        const bytesFor = (ids: RegExp) => svg.split('<view id="').slice(1)
+          .filter(part => ids.test(part))
           .reduce((bytes, part) => bytes + Buffer.byteLength(part), 0);
+        const demoBytes = bytesFor(/^(sales|holidays)"/);
+        const projectBytes = bytesFor(/^(review|mail|trace|revision)"/);
         expect(demoBytes).toBeLessThan(52_000);
-        expectGithubSafeSvg(svg, { maxBytes: 90_000 + demoBytes });
+        expect(projectBytes).toBeLessThan(18_000);
+        expectGithubSafeSvg(svg, { maxBytes: 90_000 + demoBytes + projectBytes });
         for (const key of Object.keys(messages)) expect(svg).toContain(`<view id="${key}"`);
       }
       expect(path.startsWith("assets/generated/"), path).toBe(true);

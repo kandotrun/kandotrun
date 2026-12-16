@@ -1,87 +1,30 @@
 // Inline vector demonstrations. Every begin time is on the parent SVG clock.
 // No live requests, customer data, or embedded scripts are needed at view time.
-import { el, esc } from "../render/svg";
+import { el } from "../render/svg";
+import { box, circle, demoWidth, type Drawing, drawing, frame, group, path, text } from "./drawing";
+import { workDemos } from "./work-demos";
 
-export const demoSize = { width: 372, height: 338 };
-export const demoPauseMs = 6260;
+export { demoWidth };
+
+const chatSize = { height: 338, pauseMs: 6260 } as const;
 const monthlySales = [12, 18, 15, 24] as const; // Sample amounts in 10,000 yen.
 export const demos = {
+  ...workDemos,
   sales: {
-    after: "stack", delayMs: 770, tag: "架空の売上データ",
+    ...chatSize, after: "example", delayMs: 770, tag: "架空の売上データ",
     prompt: "このCSV、月ごとのグラフにして！",
     detail: "架空の売上データを月ごとに集計して棒グラフにしました。"
       + monthlySales.map((value, i) => `${i + 1}月は${value}万円`).join("、") + "です。",
     reply: "4月の売上は24万円で、1月の2倍です！",
   },
   holidays: {
-    after: "agents", delayMs: 780, tag: "MCPの使用例",
+    ...chatSize, after: "agents", delayMs: 780, tag: "MCPの使用例",
     prompt: "2027年のGW、有休取るならいつ？",
     detail: "土日祝は休みで、有休は1日。曜日と祝日のMCPで、休みに挟まれた平日を探します。",
     reply: "4/30（金）なら、4/29〜5/5で7連休！",
   },
 } as const;
 export type Demo = keyof typeof demos;
-
-function palette(dark: boolean) {
-  return dark ? {
-    bg: "#0d1117", panel: "#151a21", hair: "#2b3440", ink: "#f1f5fa", sub: "#a5b1bf",
-    line: "#4a5766", muted: "#262f39", solid: "#e8edf3", inverse: "#151c24", tile: "#202933",
-    blue: "#80bcff", teal: "#8dd8ea", bar: "#6994b8", tint: "#1c3143", bubble: "#262c35", dot: "#48576b",
-  } : {
-    bg: "#fff", panel: "#f8f9fb", hair: "#dfe4eb", ink: "#171e28", sub: "#536274",
-    line: "#a0b0bf", muted: "#e8edf3", solid: "#222b36", inverse: "#fff", tile: "#fff",
-    blue: "#0969da", teal: "#007e95", bar: "#5f87ad", tint: "#e0ecf9", bubble: "#eff1f4", dot: "#b9c8d9",
-  };
-}
-
-const group = (x: number, y: number, body: string) => el("g", { transform: `translate(${x} ${y})` }, body);
-const circle = (cx: number, cy: number, r: number, fill: string) => el("circle", { cx, cy, r, fill });
-const box = (x: number, y: number, width: number, height: number, rx: number, fill: string, stroke?: string) =>
-  el("rect", { x, y, width, height, rx, fill, stroke });
-const path = (d: string, stroke: string, width = 1, fill = "none", body?: string) =>
-  el("path", { d, stroke, "stroke-width": width, fill }, body);
-const text = (x: number, y: number, value: string | number, size: number, fill: string, weight = 500, anchor = "middle") =>
-  el("text", { x, y, fill, "font-size": size, "font-weight": weight, "text-anchor": anchor }, esc(value));
-
-// Unlike the moving version, a still contains only the final state. In particular,
-// it must not paint the typing indicator or the working day under the PTO marker.
-function drawing(theme: string, startMs: number, still: boolean) {
-  const color = palette(theme === "dark");
-  function timing(t: number, duration: number) {
-    return { begin: `${startMs + t}ms`, dur: `${duration}ms`, fill: "freeze" };
-  }
-  function animate(name: string, values: string, t: number, duration: number, type?: "translate" | "rotate") {
-    if (still) return "";
-    const ease = values.split(";").length === 2 && name !== "stroke-dashoffset" && type !== "rotate";
-    return el(type ? "animateTransform" : "animate", {
-      attributeName: name, type, values, ...timing(t, duration),
-      ...(ease ? { calcMode: "spline", keyTimes: "0;1", keySplines: ".22 .76 .28 1" } : {}),
-    });
-  }
-  function show(content: string, t: number, duration = 340, dy = 5, until?: number, dx = 0) {
-    if (still) return until === undefined ? content : "";
-    return el("g", { opacity: 0 },
-      animate("opacity", "0;1", t, duration)
-      + (dx || dy ? animate("transform", `${dx} ${dy};0 0`, t, duration, "translate") : "")
-      + (until === undefined ? "" : animate("opacity", "1;0", until, 160))
-      + content);
-  }
-  function trace(d: string, t: number, duration: number, stroke = color.blue, width = 1.65) {
-    if (still) return path(d, stroke, width);
-    return el("path", {
-      d, stroke, "stroke-width": width, fill: "none", opacity: 0, pathLength: 100,
-      "stroke-dasharray": "100 100", "stroke-dashoffset": 100,
-    }, animate("opacity", "0;1", t, 50) + animate("stroke-dashoffset", "100;0", t, duration));
-  }
-  function signal(d: string, t: number, duration: number, r = 2.7) {
-    if (still) return "";
-    return el("circle", { r, fill: color.blue, opacity: 0 },
-      animate("opacity", "0;1;1;1;1;0", t, duration)
-      + el("animateMotion", { path: d, ...timing(t, duration) }));
-  }
-  return { color, still, animate, show, trace, signal };
-}
-type Drawing = ReturnType<typeof drawing>;
 
 function tool(label: string, x: number, t: number, done: number, { color: c, show, trace, animate, signal }: Drawing) {
   const spinner = circle(21, 14.5, 6.8, c.muted) + path("M21 8a6.5 6.5 0 0 1 6.5 6.5", c.blue, 2, "none",
@@ -183,9 +126,11 @@ function sales({ color: c, animate, show, trace, signal, still }: Drawing) {
 
 export function renderDemo(id: Demo, y: number, theme: string, startMs: number, still: boolean) {
   const pen = drawing(theme, startMs, still);
+  const scene = demos[id];
+  if ("draw" in scene) return frame(id, y, scene.height, startMs, pen, scene.draw(pen));
   const { color: c, show, animate } = pen;
-  const { tag, prompt, reply } = demos[id];
-  const { width, height } = demoSize;
+  const { tag, prompt, reply, height } = scene;
+  const width = demoWidth;
   const header = box(1, 1, width - 2, height - 2, 21, c.panel, c.hair)
     + text(18, 29, "AIエージェント", 14, c.ink, 650, "start")
     + text(354, 29, tag, 12.5, c.sub, 500, "end") + path("M17 45H355", c.hair);
@@ -197,15 +142,8 @@ export function renderDemo(id: Demo, y: number, theme: string, startMs: number, 
       animate("opacity", ".28;1;.28", 4920 + i * 105, 390))).join("");
   const answer = box(17, 281, 313, 41, 19, c.bubble)
     + path("M30 314Q24 322 11 321Q17 318 17 306Z", "none", 1, c.bubble) + text(173.5, 307, reply, 16, c.ink);
-  const reveal = still ? "" : el("animate", {
-    attributeName: "opacity", from: 0, to: 1, begin: `${startMs}ms`, dur: "300ms", fill: "freeze",
-  }) + animate("transform", "0 4;0 0", 0, 300, "translate");
-  const content = reveal + header + show(question, 180, 360, 3, undefined, 10)
+  const content = header + show(question, 180, 360, 3, undefined, 10)
     + (id === "sales" ? sales(pen) : holidays(pen))
     + show(typing, 4860, 150, 3, 5460) + show(answer, 5550, 365, 6);
-  return el("view", { id, viewBox: `0 ${y} ${width} ${height}` })
-    + group(0, y, el("g", {
-      opacity: still ? 1 : 0, lang: "ja", "font-family": "-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,Hiragino Sans,Yu Gothic UI,Noto Sans CJK JP,sans-serif",
-      "stroke-linecap": "round", "stroke-linejoin": "round", style: "font-variant-numeric:tabular-nums",
-    }, content));
+  return frame(id, y, height, startMs, pen, content);
 }

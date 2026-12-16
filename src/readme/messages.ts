@@ -1,15 +1,30 @@
 import { esc } from "../render/svg";
-import { type Demo, demos, demoPauseMs, demoSize, renderDemo } from "./agent-demos";
+import { type Demo, demos, renderDemo } from "./agent-demos";
 
 export const messages = {
   hello: ["こんにちは、二宮 貫です！"],
   work: ["いま広島で、AIエージェントを", "作ってます"],
   platform: ["あと、エージェントを動かす基盤も"],
   stack: ["こっちはベアメタルサーバーと", "E2Bを使ってます"],
+  personal: ["個人で作ってるby-humanは", "自分のPCで動かして、iPhoneからも", "話しかけられます"],
+  check: ["これ、もう1回やると同じタスクが", "2個できるかもしれないんですよね"],
+  retry: ["なので結果が分からないときは", "自動でやり直さずに人に聞きます"],
+  example: ["ほかにも、エージェントには", "こんなことを頼めます"],
+  relay: ["We Are Agentsでは、僕のPCのAIから", "別の人のPCのAIに質問できます"],
+  permissions: ["どこまでAIに任せるかは", "それぞれの持ち主が決めます"],
+  logs: ["AIがどこで止まったかを追えるのが", "Traceglassです"],
+  search: ["これ、デモ用のログが100万件あります", "検索部分はRustで書いて", "WebAssemblyで動かしてます"],
   agents: ["法令や天気をAIで調べられるように", "11のMCPサーバーをまとめた", "mcp-hubを公開してます"],
+  spec: ["Reframeは、仕様が変わったときに", "誰が何を確認し直すかを追えます"],
+  rag: ["日本語のRAG、どの埋め込みモデルが", "いいのか気になって、6通りの構成を", "2,000問で比べてみました"],
+  lina: ["少しさかのぼると、高校生だった", "2022年にLINEでAIと話せる", "「Lina」を作りました"],
+  transfer: ["LINEの友だちは1万人以上に！", "Linaの事業はすでに譲渡してます"],
+  teen: ["17歳のときにはAIと声で話せる", "Webアプリも作ってました"],
+  broadcast: ["2024年には、僕が共同創業したFP16が", "テレビ朝日の番組にAIボイスクローンと", "AIアバターの生成技術を提供しました"],
   voice: ["話した言葉を文字にして", "AIへの指示にするのがVoice2Agent"],
-  devices: ["AI同士をつないだり、iPhoneから", "話しかけたりもできます"],
+  devices: ["Oh My OpenClawはiPhone版に続いて", "Mac版も開発中です"],
   speech: ["「辛いラーメン」の「辛い」は", "「つらい」じゃなくて「からい」", "読みを推定するモデルも作ってます"],
+  contributions: ["LINE関連のOSS、line-harness-ossにも", "変更を2つ取り込んでもらいました"],
   share: ["AIで作ったHTML、特定の人にだけ", "見せたいことありませんか？"],
   giga: ["ギガサイト便なら、パスワード付きの", "URLでそのまま渡せます"],
   send: ["ファイルを送るならsend.", "名前ごと手元で暗号化します"],
@@ -18,6 +33,7 @@ export const messages = {
   photos: ["横向きに撮った写真の向きを", "自動で直すのがKururi AI"],
   cameras: ["車載カメラ6台分の映像を", "同時に再生するものも作りました"],
   maps: ["旅の記録を残すなら{TRAC}", "移動履歴を地図で見るならlife-atlas"],
+  society: ["税率や労働時間を変えたら", "暮らしはどう変わるんだろうと思って", "180人の仮想社会も作ってみました"],
   dream: ["小学生の頃、ゲームクリエイターに", "なりたかったんですよ"],
   now: ["今ならなれそうだなと思って、", "最近はゲームも作ってます"],
   town: ["これが今作ってるMac向けの", "箱庭ゲーム「里山」です"],
@@ -28,7 +44,7 @@ export const messages = {
   horror: ["ブラウザで遊べるホラー「水底の声」", "通話中だけ、扉の向こうに", "昔の台所が現れます"],
   engine: ["両方の部屋を同時に描くエンジンは", "WebGL 2で自作しました"],
   light: ["光が壁や床で2回反射するところまで", "Embree 4で先に計算してます"],
-  articles: ["どう作ったかはZennにも書いてます"],
+  articles: ["ほかにもZennに開発の話を書いてます"],
   bye: ["ここまで見てくれてありがとう！"],
 } as const;
 export type Message = keyof typeof messages;
@@ -37,18 +53,22 @@ export const sheetPath = (theme: string, still = false) =>
 // A tail closes each group. A single author can send several short
 // messages before an attachment or a new topic.
 export const continues = new Set<Message>([
-  "hello", "platform", "share", "dream", "residents", "engine",
+  "hello", "platform", "check", "lina", "share", "dream", "residents", "engine",
 ]);
 
 // Named views share one SVG, so every delay is relative to the same load.
 const baseTimes: Record<Message, number> = {
   hello: 0.625, work: 2, platform: 4.05, stack: 5.95,
-  agents: 8.1, voice: 10.3, devices: 12.3, speech: 14.1,
-  share: 16.5, giga: 18.4, send: 20.3, web: 22,
-  tools: 23.9, photos: 25.8, cameras: 27.55, maps: 29.3,
-  dream: 31.2, now: 33.35, town: 35.5, closeup: 39.9,
-  rain: 41.7, residents: 44, training: 46.2, horror: 48.35,
-  engine: 50.8, light: 52.8, articles: 54.9, bye: 57.3,
+  personal: 7.95, check: 10.25, retry: 12.25, example: 14.3,
+  relay: 16.4, permissions: 18.55, logs: 20.25, search: 22.2,
+  agents: 24.45, spec: 26.65, rag: 28.8,
+  lina: 30.85, transfer: 33.1, teen: 35.25, broadcast: 37.6,
+  voice: 40, devices: 42, speech: 43.95, contributions: 46.35,
+  share: 48.35, giga: 50.25, send: 52.15, web: 53.85,
+  tools: 55.75, photos: 57.65, cameras: 59.4, maps: 61.15, society: 63.1,
+  dream: 65.55, now: 67.7, town: 69.85, closeup: 74.25,
+  rain: 76.05, residents: 78.35, training: 80.55, horror: 82.7,
+  engine: 85.15, light: 87.15, articles: 89.25, bye: 91.65,
 };
 
 // Insert a reading pause after each demo's parent bubble. Use the original
@@ -56,8 +76,9 @@ const baseTimes: Record<Message, number> = {
 const demoIds = Object.keys(demos) as Demo[];
 export const arrivesAt = { ...baseTimes };
 for (const key of Object.keys(baseTimes) as Message[]) {
-  const pauses = demoIds.filter(id => baseTimes[key] > baseTimes[demos[id].after]).length;
-  arrivesAt[key] = (Math.round(baseTimes[key] * 1000) + pauses * demoPauseMs) / 1000;
+  const pauses = demoIds.reduce((ms, id) =>
+    ms + (baseTimes[key] > baseTimes[demos[id].after] ? demos[id].pauseMs : 0), 0);
+  arrivesAt[key] = (Math.round(baseTimes[key] * 1000) + pauses) / 1000;
 }
 
 function animation(time: number, ink: string, background: string) {
@@ -182,7 +203,7 @@ export function renderSheet(theme: string, labels: Label[], frames: Frames, stil
     const y = 1700 + i * 100;
     return `<view id="${key}" viewBox="0 ${y} 372 76"/>` + renderMessage(key, theme, still, y);
   });
-  let offset = 4700;
+  let offset = 1700 + views.length * 100 + 200;
   for (const label of labels) {
     views.push(renderLabel(label, offset, theme, still));
     offset += label.height + 80;
@@ -192,7 +213,7 @@ export function renderSheet(theme: string, labels: Label[], frames: Frames, stil
     const { after, delayMs } = demos[id];
     offset += 240;
     views.push(renderDemo(id, offset, theme, Math.round(arrivesAt[after] * 1000) + delayMs, still));
-    offset += demoSize.height;
+    offset += demos[id].height;
   }
   const style = still ? "" : "<style>@media(prefers-reduced-motion:reduce){.t{display:none}}</style>";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="372" height="76" viewBox="0 1700 372 76"><title>二宮 貫の作品紹介</title>${style}${opening}${views.join("\n")}</svg>`;
