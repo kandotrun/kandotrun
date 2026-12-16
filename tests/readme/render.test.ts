@@ -108,17 +108,19 @@ describe("sequential delivery", () => {
         .map(match => Number(match[1])),
     ]));
     const order = [...committed.matchAll(/<img src="[^"]+\.svg#(\w+)"/g)].map(match => match[1]!);
-    expect(order.slice(0, 31)).toEqual([
+    expect(order.slice(0, 35)).toEqual([
       "hello", "work", "platform", "stack", "url0", "personal", "url1", "review", "check", "retry",
+      "linux", "boot", "e2b", "browser",
       "example", "sales", "relay", "url2", "mail", "permissions", "logs", "url3", "url4", "trace",
       "search", "agents", "url5", "url6", "url7", "holidays", "rag", "url8", "lina", "transfer", "url9",
     ]);
-    expect(order).toHaveLength(43 + 3 + 5 + labels.length - (otherArticles.length ? 0 : 1));
+    expect(order).toHaveLength(46 + 3 + 6 + labels.length - (otherArticles.length ? 0 : 1));
     expect(reveals.get("url0")).toEqual([6210]);
     expect(reveals.get("url1")).toEqual([8210]);
     expect(reveals.get("review")).toEqual([8500]);
-    expect(reveals.get("sales")).toEqual([17820]);
-    expect(reveals.get("holidays")).toEqual([39740]);
+    expect(reveals.get("e2b")).toEqual([19650]);
+    expect(reveals.get("sales")).toEqual([27020]);
+    expect(reveals.get("holidays")).toEqual([48940]);
     let previous = 0;
     for (const id of order) {
       const times = reveals.get(id) ?? [];
@@ -137,7 +139,7 @@ describe("sequential delivery", () => {
     const view = (sheet: string, id: string) =>
       sheet.split(`<view id="${id}"`)[1]!.split("<view ")[0]!;
     for (const [id, next] of [
-      ["review", "check"], ["sales", "relay"], ["mail", "permissions"],
+      ["review", "check"], ["e2b", "browser"], ["sales", "relay"], ["mail", "permissions"],
       ["trace", "search"], ["holidays", "rag"],
     ] as const) {
       const item = demos[id];
@@ -170,6 +172,14 @@ describe("sequential delivery", () => {
     expect(view(still, "holidays")).not.toContain(">平日</text>");
     expect(view(still, "sales")).toContain("架空の売上データ");
     expect(view(still, "review")).toContain("タスク一覧を人が確認");
+    expect(view(still, "e2b")).toContain("Linux環境の例");
+    expect(view(still, "e2b")).toContain(">起動完了</text>");
+    expect(view(still, "e2b")).not.toContain(">起動中...</text>");
+    expect(view(still, "e2b")).toContain(">Terminal</text>");
+    expect(view(still, "e2b")).toContain(">Chrome</text>");
+    expect(view(still, "e2b")).toContain(">コマンド実行完了</text>");
+    expect(view(still, "e2b")).toContain(">操作完了</text>");
+    expect(view(still, "e2b")).not.toContain(">操作する</text>");
     expect(view(still, "mail")).toContain("こっちでも動きました！");
     expect(view(still, "trace")).toMatch(/100万件.*>timeout<.*7,327 件.*5,692 ms/);
     expect(view(still, "trace")).not.toContain(">time<");
