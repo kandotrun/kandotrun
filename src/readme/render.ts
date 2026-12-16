@@ -52,7 +52,6 @@ const ragStory = "https://zenn.dev/fp16/articles/aa48dcae23974e";
 const projectNames = new Map([
   ["we-are-agents", "We Are Agents"],
   ["traceglass", "Traceglass"],
-  ["reframe", "Reframe"],
   ["happiness-lab", "豊かさと幸福の実験室"],
   ["oh-my-openclaw-ios", "iOS版"],
   ["oh-my-openclaw-macos", "Mac版（開発中）"],
@@ -130,8 +129,6 @@ export function renderReadme({ profile, feeds }: ReadmeInput, instant = false, l
     message("search"),
     message("agents", row(link("mcp-hub", "https://mcp-hub.2-38.com/"), link("ソース", repo + "/mcp-hub")), works("x-mcp")),
     demo("holidays"),
-    message("spec", works("reframe")),
-    demo("revision"),
     message("rag", row(link("日本語RAGの比較記事", ragStory))),
     message(["lina", "transfer"], row(link("LinaとFP16の紹介", "https://fp16.co.jp/member/"))),
     message("teen", row(link("17歳のときの開発記事", voiceStory))),

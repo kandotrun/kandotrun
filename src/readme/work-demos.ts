@@ -1,6 +1,5 @@
 // Compact illustrations of public projects. Durations are relative to the
 // containing view. All numbers come from the public samples, not private logs.
-import { el } from "../render/svg";
 import { box, circle, type Drawing, path, text } from "./drawing";
 
 const compact = { height: 202, delayMs: 550, pauseMs: 2750 } as const;
@@ -62,23 +61,6 @@ function traceSearch(pen: Drawing) {
       + text(31, 169, "Upstream request timeout", 14.5, c.sub, 500, "start"), 2050, 355);
 }
 
-// Reframe PO-1042, clause 4.2, before and after the sample revision.
-function revision(pen: Drawing) {
-  const { color: c, show, animate, still } = pen;
-  const bar = (y: number, count: number, t: number, fill: string) =>
-    show(text(18, y + 13, count === 62 ? "変更前" : "変更後", 14, c.ink, 560, "start")
-      + box(83, y, 188, 15, 5, c.muted)
-      + el("rect", { x: 83, y, width: still ? 188 * count / 620 : 0, height: 15, rx: 5, fill },
-        animate("width", "0;" + (188 * count / 620), t, 690))
-      + text(354, y + 13, count + " 個", 14.5, c.ink, 600, "end"), t, 200, 0);
-  return panel(pen, "Reframe", "架空の注文 620個")
-    + text(18, 60, "抜き取り検査から全数検査へ", 16, c.ink, 600, "start")
-    + bar(78, 62, 350, c.line) + bar(111, 620, 1150, c.blue)
-    + path("M18 145H354", c.hair)
-    + show(text(18, 176, "生産管理は納期を確認", 14, c.ink, 530, "start"), 2020)
-    + show(text(354, 176, "品質保証は検査票を確認", 14, c.blue, 600, "end"), 2350);
-}
-
 export const workDemos = {
   review: {
     ...compact, after: "personal", draw: review,
@@ -91,9 +73,5 @@ export const workDemos = {
   trace: {
     ...compact, after: "logs", draw: traceSearch,
     detail: "模擬ログ100万件を「timeout」で検索すると7,327件。最初の1件はgatewayで起きたタイムアウトで、処理に5,692ミリ秒かかっています。",
-  },
-  revision: {
-    ...compact, after: "spec", draw: revision,
-    detail: "架空の注文で検査対象が62個から全620個に変わり、生産管理が納期を、品質保証が検査票を再確認する例です。",
   },
 } as const;
