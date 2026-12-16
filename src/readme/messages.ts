@@ -6,9 +6,10 @@ export const messages = {
   work: ["いま広島で、AIエージェントを", "作ってます"],
   platform: ["あと、エージェントを動かす基盤も"],
   stack: ["こっちはベアメタルサーバーと", "E2Bを使ってます"],
-  linux: ["E2BではChromeも入れた", "普通のLinuxマシンを用意してます"],
+  linux: ["E2BではフルのChromeも入れた", "普通のLinuxマシンを用意してます"],
   boot: ["必要なときに一瞬で起動して、", "そのまま使い始められます"],
   browser: ["コマンドを打つだけじゃなくて、", "Chromeを開いて操作するところまで", "同じマシンでできます"],
+  residential: ["レジデンシャルIPを通してるので、", "エージェントもbot判定されずに動けます"],
   example: ["ほかにも、エージェントには", "こんなことを頼めます"],
   relay: ["We Are Agentsでは、僕のPCのAIから", "別の人のPCのAIに質問できます"],
   permissions: ["どこまでAIに任せるかは", "それぞれの持ち主が決めます"],
@@ -53,23 +54,23 @@ export const sheetPath = (theme: string, still = false) =>
 // A tail closes each group. A single author can send several short
 // messages before an attachment or a new topic.
 export const continues = new Set<Message>([
-  "hello", "work", "platform", "linux", "lina", "share", "dream", "now", "rain", "residents", "engine",
+  "hello", "work", "platform", "linux", "browser", "lina", "share", "dream", "now", "rain", "residents", "engine",
 ]);
 
 // Named views share one SVG, so every delay is relative to the same load.
 const baseTimes: Record<Message, number> = {
   hello: 0.625, work: 2, platform: 4.05, stack: 5.95,
-  linux: 7.95, boot: 10, browser: 12.05,
-  example: 14.2,
-  relay: 16.3, permissions: 18.45, logs: 20.15, search: 22.1,
-  agents: 24.35, rag: 26.55,
-  lina: 28.6, transfer: 30.85, teen: 33, broadcast: 35.35,
-  voice: 37.75, devices: 39.75, personal: 41.75, speech: 43.95, contributions: 46.35,
-  share: 48.35, giga: 50.25, send: 52.15, web: 53.85,
-  tools: 55.75, photos: 57.65, cameras: 59.4, maps: 61.15, society: 63.1,
-  dream: 65.55, now: 67.7, town: 69.85, closeup: 74.25,
-  rain: 76.05, residents: 78.35, training: 80.55, horror: 82.7,
-  engine: 85.15, light: 87.15, articles: 89.25, bye: 91.65,
+  linux: 7.95, boot: 10, browser: 12.05, residential: 14.2,
+  example: 16.35,
+  relay: 18.45, permissions: 20.6, logs: 22.3, search: 24.25,
+  agents: 26.5, rag: 28.7,
+  lina: 30.75, transfer: 33, teen: 35.15, broadcast: 37.5,
+  voice: 39.9, devices: 41.9, personal: 43.9, speech: 46.1, contributions: 48.5,
+  share: 50.5, giga: 52.4, send: 54.3, web: 56,
+  tools: 57.9, photos: 59.8, cameras: 61.55, maps: 63.3, society: 65.25,
+  dream: 67.7, now: 69.85, town: 72, closeup: 76.4,
+  rain: 78.2, residents: 80.5, training: 82.7, horror: 84.85,
+  engine: 87.3, light: 89.3, articles: 91.4, bye: 93.8,
 };
 
 // Insert a reading pause after each demo's parent bubble. Use the original

@@ -133,7 +133,7 @@ function linuxEnv(pen: Drawing) {
 export const workDemos = {
   e2b: {
     height: 236, delayMs: 550, pauseMs: 2950, after: "boot", draw: linuxEnv,
-    detail: "E2BでLinuxマシンを起動する例。起動完了後、同じマシンの中でTerminalからコマンドを実行し、Chromeを開いて画面を操作します。",
+    detail: "E2BでLinuxマシンを起動する例。起動完了後、同じマシンの中でTerminalからコマンドを実行し、レジデンシャルIP経由のChromeを開いて画面を操作します。",
   },
   mail: {
     ...compact, after: "relay", draw: mail,
