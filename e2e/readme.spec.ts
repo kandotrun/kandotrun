@@ -26,9 +26,12 @@ const RAW_HEADERS = {
   "x-content-type-options": "nosniff",
 };
 const { zenn } = FeedSnapshot.parse(JSON.parse(readFileSync("data/snapshot/feeds.json", "utf8")));
-const BUBBLES = zenn.length ? 28 : 27;
-const LABELS = 40 + zenn.length;
-const GENERATED_PICTURES = BUBBLES + LABELS + 3 /* game clips */ + 2 /* agent demos */;
+const otherArticles = zenn.filter(item => ![
+  "https://zenn.dev/nixo/articles/0487364330a3bf", "https://zenn.dev/fp16/articles/aa48dcae23974e",
+].includes(item.url));
+const BUBBLES = otherArticles.length ? 44 : 43;
+const LABELS = 49 + otherArticles.length;
+const GENERATED_PICTURES = BUBBLES + LABELS + 3 /* game clips */ + 6 /* agent and project demos */;
 
 const WIDTHS = [
   { label: "desktop", column: 846, viewport: { width: 1280, height: 900 } },
@@ -116,9 +119,11 @@ for (const scheme of ["dark", "light"] as const) {
       const ids = await page.locator("article picture").evaluateAll(pictures => pictures.map(picture =>
         [...new Set([...picture.querySelectorAll("img, source")].map(node =>
           (node.getAttribute("srcset") ?? node.getAttribute("src"))?.split("#")[1]))].join(",")));
-      expect(ids.slice(4, 7)).toEqual(["url0", "sales", "agents"]);
-      expect(ids.slice(11, 14)).toEqual(["url5", "holidays", "voice"]);
-      expect(await page.locator("a[href*='zenn.dev/'][href*='/articles/']:visible").count()).toBe(zenn.length);
+      expect(ids.slice(4, 8)).toEqual(["url0", "personal", "url1", "review"]);
+      expect(ids.slice(10, 15)).toEqual(["example", "sales", "relay", "url2", "mail"]);
+      expect(ids.slice(18, 22)).toEqual(["url4", "trace", "search", "agents"]);
+      expect(ids.slice(25, 31)).toEqual(["holidays", "spec", "url8", "url9", "revision", "rag"]);
+      expect(await page.locator("a[href*='zenn.dev/'][href*='/articles/']:visible").count()).toBe(otherArticles.length + 2);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       expect(await page.locator("a:not(:visible)").count()).toBe(0);
       const overflow = await page.$$eval("article img", (imgs) => {
@@ -147,11 +152,12 @@ for (const scheme of ["dark", "light"] as const) {
           article.style.maxWidth = Math.min(w - 82, 372) + "px";
         }, width);
         const suffix = (reducedMotion === "reduce" ? "-still" : "") + `-${scheme}.svg`;
-        const diagrams = page.locator('img[src$="#sales"], img[src$="#holidays"]');
-        await expect(diagrams).toHaveCount(2);
+        const diagrams = page.locator('img[src$="#sales"], img[src$="#holidays"], img[src$="#review"], img[src$="#trace"], img[src$="#mail"], img[src$="#revision"]');
+        await expect(diagrams).toHaveCount(6);
         await expect.poll(() => diagrams.evaluateAll((nodes, suffix) => nodes.every(node => {
           const img = node as HTMLImageElement;
-          const extra = img.height - img.width * 338 / 372;
+          const height = /#(sales|holidays)$/.test(img.src) ? 338 : 202;
+          const extra = img.height - img.width * height / 372;
           return img.complete && new URL(img.currentSrc).pathname.endsWith(suffix)
             && img.width > 230 && extra >= -1 && extra <= 40;
         }), suffix)).toBe(true);
@@ -169,10 +175,14 @@ for (const scheme of ["dark", "light"] as const) {
     expect(images.every(path => new RegExp(`/chat-[a-f0-9]{16}-still-${scheme}[.]svg$`).test(path))).toBe(true);
     await expect(page.locator('img[src$="#sales"]')).toHaveAttribute("alt", /架空の売上データ.*4月の売上は24万円/);
     await expect(page.locator('img[src$="#holidays"]')).toHaveAttribute("alt", /2027年のGW.*7連休/);
+    await expect(page.locator('img[src$="#review"]')).toHaveAttribute("alt", /人がタスク一覧を確認/);
+    await expect(page.locator('img[src$="#mail"]')).toHaveAttribute("alt", /中継サーバー/);
+    await expect(page.locator('img[src$="#trace"]')).toHaveAttribute("alt", /模擬ログ100万件.*timeout.*7,327件/);
+    await expect(page.locator('img[src$="#revision"]')).toHaveAttribute("alt", /架空の注文.*62個.*620個/);
     const links = await page.locator("a").evaluateAll(nodes => nodes.map(a => a.getAttribute("href")));
     expect(links).toContain("assets/generated/conversation.md");
-    // 39 public catalog and profile URLs plus the local transcript.
-    expect(new Set(links).size).toBe(40 + new Set(zenn.map(item => item.url)).size);
+    // 48 permanent destinations plus the local transcript.
+    expect(new Set(links).size).toBe(49 + new Set(otherArticles.map(item => item.url)).size);
     for (const item of zenn) expect(links).toContain(item.url);
     expect(links.every(url => url === "assets/generated/conversation.md" || url?.startsWith("https://"))).toBe(true);
   });

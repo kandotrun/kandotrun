@@ -124,14 +124,14 @@ export const profile: Profile = {
     },
     {
       id: "by-human",
-      title: "BY (HUMAN)",
+      title: "by-human",
       code: "BY-HUMAN",
-      summary: "OpenClaw の 8 か月前に作った自律 AI エージェント",
+      summary: "自分のPCで動かし、ブラウザとiPhoneから使うAIエージェント",
       url: "https://github.com/kandotrun/by-human",
       repo: "https://github.com/kandotrun/by-human",
-      stack: ["Python", "TypeScript", "MCP"],
+      stack: ["Rust", "PostgreSQL", "MCP"],
       kind: "oss",
-      status: "2025.03",
+      status: "OSS",
     },
     {
       id: "kururi-ai",
@@ -220,6 +220,16 @@ export const profile: Profile = {
           name: "oh-my-openclaw-ios",
           url: "https://github.com/kandotrun/oh-my-openclaw-ios",
           summary: "OpenClaw と話すネイティブ iOS アプリ",
+        },
+        {
+          name: "oh-my-openclaw-macos",
+          url: "https://github.com/kandotrun/oh-my-openclaw-macos",
+          summary: "開発中のOpenClaw用Macアプリ",
+        },
+        {
+          name: "happiness-lab",
+          url: "https://github.com/kandotrun/happiness-lab",
+          summary: "税率や労働時間を変えて180人の暮らしを追う仮想社会",
         },
         {
           name: "r2-mountain",
