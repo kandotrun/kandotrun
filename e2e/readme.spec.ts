@@ -34,7 +34,7 @@ const LABELS = 47 + otherArticles.length;
 const GENERATED_PICTURES = BUBBLES + LABELS + 3 /* game clips */ + 5 /* agent and project demos */;
 
 const WIDTHS = [
-  { label: "desktop", column: 846, viewport: { width: 1280, height: 900 } },
+  { label: "desktop", column: 846, viewport: { width: 1440, height: 900 } },
   { label: "mid", column: 766, viewport: { width: 1200, height: 900 } },
   { label: "phone", column: 311, viewport: { width: 393, height: 852 } },
 ] as const;
@@ -94,7 +94,7 @@ test("rendered HTML retains every theme-aware <picture>", () => {
 test("only explicit attachment separators", () => {
   const breaks = html.match(/<br(?![^>]*clear)[^>]*>/g) ?? [];
   expect(breaks.length).toBeGreaterThan(0);
-  expect(html).not.toMatch(/<details|<h[1-6]/);
+  expect(html).not.toMatch(/<details|<h[1-6]|align="center"/);
 });
 
 for (const scheme of ["dark", "light"] as const) {
@@ -133,6 +133,24 @@ for (const scheme of ["dark", "light"] as const) {
       });
       expect(overflow, "images wider than the column").toEqual([]);
 
+      // Verify left-aligned iMessage layout (no centering) and tight intra-group spacing.
+      const alignment = await page.evaluate(() => {
+        const article = document.querySelector("article")!;
+        const padLeft = parseFloat(getComputedStyle(article).paddingLeft);
+        const contentLeft = article.getBoundingClientRect().left + padLeft;
+        const rect = (id: string) => document.querySelector(`img[src$="#${id}"]`)!.getBoundingClientRect();
+        const checked = ["hello", "work", "platform", "stack", "url0", "personal", "url1", "review", "sales", "holidays", "opening"];
+        const offsets = checked.map(id => ({ id, dx: Math.round(rect(id).left - contentLeft) }));
+        const intraGap = Math.round(rect("work").top - rect("hello").bottom);
+        const interGap = Math.round(rect("url0").top - rect("stack").bottom);
+        return { offsets, intraGap, interGap };
+      });
+      for (const { id, dx } of alignment.offsets) {
+        expect(Math.abs(dx), `${id} left offset`).toBeLessThanOrEqual(2);
+      }
+      expect(alignment.intraGap, "intra-group bubble gap").toBeLessThanOrEqual(8);
+      expect(alignment.interGap, "inter-group gap larger than intra-group").toBeGreaterThan(alignment.intraGap);
+
       // Let the animations play a little so the screenshot shows a composed frame.
       await page.waitForTimeout(1_000);
       await page.screenshot({ path: `.preview/e2e/readme-${info.project.name}-${scheme}-${label}.png`, fullPage: true });
@@ -157,7 +175,7 @@ for (const scheme of ["dark", "light"] as const) {
         await expect.poll(() => diagrams.evaluateAll((nodes, suffix) => nodes.every(node => {
           const img = node as HTMLImageElement;
           const height = /#(sales|holidays)$/.test(img.src) ? 338 : 202;
-          const extra = img.height - img.width * height / 372;
+          const extra = img.height - img.width * height / 380;
           return img.complete && new URL(img.currentSrc).pathname.endsWith(suffix)
             && img.width > 230 && extra >= -1 && extra <= 40;
         }), suffix)).toBe(true);
