@@ -2,12 +2,6 @@
 
 <p>こんにちは、二宮 貫です！<br>いま広島で、AIエージェントを 作ってます<br>あと、エージェントを動かす基盤も<br>こっちはベアメタルサーバーと E2Bを使ってます</p>
 
-<p>個人で作ってるby-humanは 自分のPCで動かして、iPhoneからも 話しかけられます<br><a href="https://github.com/kandotrun/by-human">by-human</a></p>
-
-<p>タスクの追加を途中で止めた例。結果が分からなければ、人がタスク一覧を確認してから会話に戻ります。</p>
-
-<p>これ、もう1回やると同じタスクが 2個できるかもしれないんですよね<br>なので結果が分からないときは 自動でやり直さずに人に聞きます</p>
-
 <p>E2BではChromeも入れた 普通のLinuxマシンを用意してます<br>必要なときに一瞬で起動して、 そのまま使い始められます</p>
 
 <p>E2BでLinuxマシンを起動する例。起動完了後、同じマシンの中でTerminalからコマンドを実行し、Chromeを開いて画面を操作します。</p>
@@ -45,6 +39,8 @@
 <p>話した言葉を文字にして AIへの指示にするのがVoice2Agent<br><a href="https://voice2agent.2-38.com/">Voice2Agent</a>　·　<a href="https://voice.2-38.com/demo">Tashika</a>　·　<a href="https://github.com/kandotrun/voiceinput">voiceinput</a></p>
 
 <p>Oh My OpenClawはiPhone版に続いて Mac版も開発中です<br><a href="https://github.com/kandotrun/oh-my-openclaw-ios">iOS版</a>　·　<a href="https://github.com/kandotrun/oh-my-openclaw-macos">Mac版（開発中）</a><br><a href="https://github.com/kandotrun/r1-hermes">r1-hermes</a></p>
+
+<p>個人で作ってるby-humanは 自分のPCで動かして、iPhoneからも 話しかけられます<br><a href="https://github.com/kandotrun/by-human">by-human</a></p>
 
 <p>「辛いラーメン」の「辛い」は 「つらい」じゃなくて「からい」 読みを推定するモデルも作ってます<br><a href="https://jrm-demo.2-38.com/">Japanese Reading Model</a></p>
 

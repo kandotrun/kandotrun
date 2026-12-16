@@ -6,9 +6,6 @@ export const messages = {
   work: ["いま広島で、AIエージェントを", "作ってます"],
   platform: ["あと、エージェントを動かす基盤も"],
   stack: ["こっちはベアメタルサーバーと", "E2Bを使ってます"],
-  personal: ["個人で作ってるby-humanは", "自分のPCで動かして、iPhoneからも", "話しかけられます"],
-  check: ["これ、もう1回やると同じタスクが", "2個できるかもしれないんですよね"],
-  retry: ["なので結果が分からないときは", "自動でやり直さずに人に聞きます"],
   linux: ["E2BではChromeも入れた", "普通のLinuxマシンを用意してます"],
   boot: ["必要なときに一瞬で起動して、", "そのまま使い始められます"],
   browser: ["コマンドを打つだけじゃなくて、", "Chromeを開いて操作するところまで", "同じマシンでできます"],
@@ -25,6 +22,7 @@ export const messages = {
   broadcast: ["2024年には、僕が共同創業したFP16が", "テレビ朝日の番組にAIボイスクローンと", "AIアバターの生成技術を提供しました"],
   voice: ["話した言葉を文字にして", "AIへの指示にするのがVoice2Agent"],
   devices: ["Oh My OpenClawはiPhone版に続いて", "Mac版も開発中です"],
+  personal: ["個人で作ってるby-humanは", "自分のPCで動かして、iPhoneからも", "話しかけられます"],
   speech: ["「辛いラーメン」の「辛い」は", "「つらい」じゃなくて「からい」", "読みを推定するモデルも作ってます"],
   contributions: ["LINE関連のOSS、line-harness-ossにも", "変更を2つ取り込んでもらいました"],
   share: ["AIで作ったHTML、特定の人にだけ", "見せたいことありませんか？"],
@@ -55,24 +53,23 @@ export const sheetPath = (theme: string, still = false) =>
 // A tail closes each group. A single author can send several short
 // messages before an attachment or a new topic.
 export const continues = new Set<Message>([
-  "hello", "work", "platform", "check", "linux", "lina", "share", "dream", "now", "rain", "residents", "engine",
+  "hello", "work", "platform", "linux", "lina", "share", "dream", "now", "rain", "residents", "engine",
 ]);
 
 // Named views share one SVG, so every delay is relative to the same load.
 const baseTimes: Record<Message, number> = {
   hello: 0.625, work: 2, platform: 4.05, stack: 5.95,
-  personal: 7.95, check: 10.25, retry: 12.25,
-  linux: 14.3, boot: 16.35, browser: 18.4,
-  example: 20.55,
-  relay: 22.65, permissions: 24.8, logs: 26.5, search: 28.45,
-  agents: 30.7, rag: 32.9,
-  lina: 34.95, transfer: 37.2, teen: 39.35, broadcast: 41.7,
-  voice: 44.1, devices: 46.1, speech: 48.05, contributions: 50.45,
-  share: 52.45, giga: 54.35, send: 56.25, web: 57.95,
-  tools: 59.85, photos: 61.75, cameras: 63.5, maps: 65.25, society: 67.2,
-  dream: 69.65, now: 71.8, town: 73.95, closeup: 78.35,
-  rain: 80.15, residents: 82.45, training: 84.65, horror: 86.8,
-  engine: 89.25, light: 91.25, articles: 93.35, bye: 95.75,
+  linux: 7.95, boot: 10, browser: 12.05,
+  example: 14.2,
+  relay: 16.3, permissions: 18.45, logs: 20.15, search: 22.1,
+  agents: 24.35, rag: 26.55,
+  lina: 28.6, transfer: 30.85, teen: 33, broadcast: 35.35,
+  voice: 37.75, devices: 39.75, personal: 41.75, speech: 43.95, contributions: 46.35,
+  share: 48.35, giga: 50.25, send: 52.15, web: 53.85,
+  tools: 55.75, photos: 57.65, cameras: 59.4, maps: 61.15, society: 63.1,
+  dream: 65.55, now: 67.7, town: 69.85, closeup: 74.25,
+  rain: 76.05, residents: 78.35, training: 80.55, horror: 82.7,
+  engine: 85.15, light: 87.15, articles: 89.25, bye: 91.65,
 };
 
 // Insert a reading pause after each demo's parent bubble. Use the original
