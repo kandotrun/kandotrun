@@ -152,6 +152,46 @@ describe("fetchZennFeed", () => {
     await expect(fetchZennFeed({ ...base, fetch })).rejects.toThrow(/403/);
     expect(calls).toHaveLength(1);
   });
+
+  it("retries when reading an ok response body fails mid-stream", async () => {
+    let attempts = 0;
+    const flakyBody = (async () => {
+      attempts += 1;
+      if (attempts === 1) {
+        return {
+          ok: true,
+          status: 200,
+          text: async () => {
+            throw new TypeError("terminated");
+          },
+        } as unknown as Response;
+      }
+      return new Response(zennXml, { status: 200 });
+    }) as unknown as typeof fetch;
+
+    const items = await fetchZennFeed({ ...base, fetch: flakyBody });
+    expect(attempts).toBe(2);
+    expect(items).toHaveLength(5);
+  });
+
+  it("names the URL when every response body read fails", async () => {
+    let attempts = 0;
+    const brokenBody = (async () => {
+      attempts += 1;
+      return {
+        ok: true,
+        status: 200,
+        text: async () => {
+          throw new TypeError("body stream aborted");
+        },
+      } as unknown as Response;
+    }) as unknown as typeof fetch;
+
+    await expect(fetchZennFeed({ ...base, fetch: brokenBody })).rejects.toThrow(
+      /GET https:\/\/zenn\.dev\/nixo\/feed failed: body stream aborted/,
+    );
+    expect(attempts).toBe(3);
+  });
 });
 
 describe("committed snapshot", () => {

@@ -117,18 +117,17 @@ async function getText(url: string, fetchImpl: typeof fetch, retry: Retry): Prom
     if (attempt > 1 && retry.delayMs > 0) {
       await new Promise((resolve) => setTimeout(resolve, retry.delayMs * (attempt - 1)));
     }
-    let response: Response;
     try {
-      response = await fetchImpl(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+      const response = await fetchImpl(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (response.ok) return await response.text();
+      await response.body?.cancel().catch(() => {});
+      lastError = new Error(`feeds: GET ${url} → HTTP ${response.status}`);
+      if (!isTransient(response.status)) break;
     } catch (error) {
       lastError = new Error(`feeds: GET ${url} failed: ${error instanceof Error ? error.message : String(error)}`, {
         cause: error,
       });
-      continue;
     }
-    if (response.ok) return response.text();
-    lastError = new Error(`feeds: GET ${url} → HTTP ${response.status}`);
-    if (!isTransient(response.status)) break;
   }
   throw lastError;
 }
