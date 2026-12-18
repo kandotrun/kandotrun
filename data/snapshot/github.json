@@ -1,61 +1,61 @@
 {
-  "fetchedAt": "2026-12-17T02:26:16.442Z",
+  "fetchedAt": "2026-12-18T00:32:48.407Z",
   "login": "kandotrun",
   "totals": {
     "publicRepos": 47,
-    "stars": 8,
+    "stars": 9,
     "followers": 46,
-    "commits": 1828,
-    "pullRequests": 433,
+    "commits": 2076,
+    "pullRequests": 542,
     "issues": 45,
     "reviews": 5,
-    "contributions": 13292
+    "contributions": 13674
   },
   "languages": [
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "bytes": 27646283
+      "bytes": 27690757
     },
     {
       "name": "Swift",
       "color": "#F05138",
-      "bytes": 5746472
+      "bytes": 6021497
     },
     {
       "name": "Rust",
       "color": "#dea584",
-      "bytes": 2902210
+      "bytes": 4135135
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "bytes": 2647056
+      "bytes": 3169526
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "bytes": 2213709
+      "bytes": 2379777
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 1333570
+      "bytes": 1402804
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "bytes": 478683
+      "bytes": 518368
     },
     {
       "name": "C++",
       "color": "#f34b7d",
-      "bytes": 101443
+      "bytes": 103082
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 86423
+      "bytes": 94451
     },
     {
       "name": "C",
@@ -84,15 +84,10 @@
     }
   ],
   "contributions": {
-    "total": 13292,
+    "total": 13674,
     "weeks": [
       {
         "days": [
-          {
-            "date": "2025-12-17",
-            "count": 11,
-            "level": 1
-          },
           {
             "date": "2025-12-18",
             "count": 17,
@@ -915,7 +910,7 @@
           {
             "date": "2026-05-14",
             "count": 238,
-            "level": 3
+            "level": 4
           },
           {
             "date": "2026-05-15",
@@ -2123,8 +2118,13 @@
           },
           {
             "date": "2026-12-17",
-            "count": 67,
-            "level": 1
+            "count": 315,
+            "level": 4
+          },
+          {
+            "date": "2026-12-18",
+            "count": 145,
+            "level": 2
           }
         ]
       }
