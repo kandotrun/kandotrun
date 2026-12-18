@@ -36,6 +36,16 @@ describe("mergeFeedSnapshot", () => {
     expect(previous.youtube).toEqual([video]);
   });
 
+  it("isolates retained articles and new videos from later edits to the merged snapshot", () => {
+    const cached = structuredClone(previous);
+    const fresh = { youtube: [{ ...video, viewCount: 72000 }] };
+    const merged = mergeFeedSnapshot(cached, fresh, NOW);
+    merged.zenn[0]!.title = "edited";
+    merged.youtube[0]!.viewCount = 0;
+    expect(cached).toEqual(previous);
+    expect(fresh.youtube[0]?.viewCount).toBe(72000);
+  });
+
   it("falls back to an empty list when there is nothing to keep", () => {
     expect(mergeFeedSnapshot(null, {}, NOW)).toEqual({ fetchedAt: "2026-10-21T03:00:00Z", zenn: [], youtube: [] });
   });
