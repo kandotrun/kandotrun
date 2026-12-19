@@ -1,61 +1,61 @@
 {
-  "fetchedAt": "2026-12-18T00:32:48.407Z",
+  "fetchedAt": "2026-12-19T00:28:36.081Z",
   "login": "kandotrun",
   "totals": {
     "publicRepos": 47,
     "stars": 9,
     "followers": 46,
-    "commits": 2076,
-    "pullRequests": 542,
+    "commits": 2224,
+    "pullRequests": 586,
     "issues": 45,
     "reviews": 5,
-    "contributions": 13674
+    "contributions": 13858
   },
   "languages": [
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "bytes": 27690757
+      "bytes": 27707647
     },
     {
       "name": "Swift",
       "color": "#F05138",
-      "bytes": 6021497
+      "bytes": 6943370
     },
     {
       "name": "Rust",
       "color": "#dea584",
-      "bytes": 4135135
+      "bytes": 4138163
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "bytes": 3169526
+      "bytes": 3539263
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "bytes": 2379777
+      "bytes": 2392484
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 1402804
+      "bytes": 1472325
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "bytes": 518368
+      "bytes": 562763
     },
     {
       "name": "C++",
       "color": "#f34b7d",
-      "bytes": 103082
+      "bytes": 103142
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 94451
+      "bytes": 98713
     },
     {
       "name": "C",
@@ -84,15 +84,10 @@
     }
   ],
   "contributions": {
-    "total": 13674,
+    "total": 13858,
     "weeks": [
       {
         "days": [
-          {
-            "date": "2025-12-18",
-            "count": 17,
-            "level": 1
-          },
           {
             "date": "2025-12-19",
             "count": 7,
@@ -2123,8 +2118,13 @@
           },
           {
             "date": "2026-12-18",
-            "count": 145,
-            "level": 2
+            "count": 286,
+            "level": 4
+          },
+          {
+            "date": "2026-12-19",
+            "count": 60,
+            "level": 1
           }
         ]
       }
