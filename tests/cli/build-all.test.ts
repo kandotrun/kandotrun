@@ -46,6 +46,29 @@ describe("buildAll", () => {
     expect([...referenced].sort()).toEqual([...built].sort());
   });
 
+  it("refreshes every cached chat sheet when only an article caption changes", async () => {
+    const render = (title: string) => buildAll({
+      ...input,
+      feeds: {
+        ...feeds,
+        zenn: [{ title, url: "https://zenn.dev/example/articles/abc", publishedAt: "2026-01-01T00:00:00Z" }],
+      },
+    }, fakeAssets());
+
+    const previous = await render("Caption A");
+    const updated = await render("Caption B");
+    const readme = updated.get("README.md")!;
+    const sheets = [...updated.keys()].filter(path => path.includes("/chat-"));
+    expect(sheets).toHaveLength(4);
+    for (const path of sheets) {
+      expect(previous.has(path), path).toBe(false);
+      expect(readme).toContain(path + "#");
+    }
+    for (const path of previous.keys()) {
+      if (path.includes("/chat-")) expect(readme).not.toContain(path + "#");
+    }
+  });
+
   it("rejects without producing anything when a renderer throws", async () => {
     const assets = fakeAssets();
     assets.fontCss = async () => { throw new Error("missing font"); };
